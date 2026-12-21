@@ -2,698 +2,972 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Zachary Barandino — Mechatronics Engineering</title>
-<meta name="description" content="Zachary Barandino — Mechatronics Engineering at the University of Waterloo. Machine vision, precision tooling, embedded systems, and mechanism design." />
-
+<meta name="description" content="Zachary Barandino, Mechatronics Engineering at the University of Waterloo. Machine vision, precision tooling, embedded systems, and mechanism design." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239c4a1d'/%3E%3Ctext x='32' y='43.5' font-family='Arial, Helvetica, sans-serif' font-weight='700' font-size='28' fill='%23eeede7' text-anchor='middle' letter-spacing='-1.5'%3EZB%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
+
+<!--
+  UNFINISHED SLOTS
+  Anything marked  data-todo  is hidden from visitors until you fill it in.
+  To see every open slot, open the page with ?todo on the end:  index.html?todo
+  When you've written one, delete the data-todo attribute and it goes live.
+-->
 
 <style>
 :root{
-  --paper:#EEEDE7;
-  --paper-2:#E7E5DD;
+  color-scheme:light;
+  --paper:#ECEBE6;
+  --paper-2:#E1E0DA;
   --ink:#1a1a16;
   --ink-soft:#46453d;
-  --grey:#76746b;
-  --faint:#a7a59a;
-  --line:rgba(26,26,22,.16);
-  --line-2:rgba(26,26,22,.08);
-  --corten:#9c4a1d;
-  --corten-soft:rgba(156,74,29,.10);
+  --grey:#605e56;
+  --line:rgba(26,26,22,.18);
+
+  /* one accent per section: used by the nav pill and that section's controls */
+  --acc-work:#2e5c8a;
+  --acc-projects:#2f6b5e;
+  --acc-education:#6a3f7a;
+  --acc-off:#9c4a1d;
+  --acc-contact:#8a3b3b;
+  --accent:#9c4a1d;
+
   --maxw:1180px;
-  --ease:cubic-bezier(.22,.7,.2,1);
+  --gut:max(5vw,20px);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+
+  /* Real spring curves, sampled. SPRING overshoots ~5% and settles; SOFT is critically damped. */
+  --spring:cubic-bezier(.3,1.3,.5,1);
+  --soft:cubic-bezier(.22,.8,.3,1);
+}
+@supports (transition-timing-function:linear(0,1)){
+  :root{
+    --spring:linear(0,.03,.106,.21,.328,.449,.565,.671,.764,.843,.907,.957,.995,1.022,1.04,1.05,1.054,1.054,1.051,1.046,1.04,1.033,1.027,1.02,1.015,1.01,1);
+    --soft:linear(0,.027,.093,.177,.27,.362,.45,.53,.602,.666,.721,.768,.808,.841,.87,.893,.913,.929,.942,.953,.962,.969,.975,.98,.984,.987,1);
+  }
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  background:var(--paper);
-  color:var(--ink);
-  font-family:"Hanken Grotesk",system-ui,sans-serif;
-  line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img,video,iframe{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ul{list-style:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+:root:not(.todo) [data-todo]{display:none!important}
+.todo [data-todo]{outline:1px dashed var(--acc-off);outline-offset:4px;color:var(--grey);font-style:italic}
+.skip{position:absolute;left:-999px;top:0;z-index:100;background:var(--ink);color:#fff;padding:12px 18px}
+.skip:focus{left:12px;top:12px}
+:root:not(.js) :is(.dial,.snd,.more,.drop,.motion){display:none}
+.wrap{max-width:calc(var(--maxw) + 2*var(--gut));margin-inline:auto;padding-inline:var(--gut)}
+
+/* ───────── Top bar: pill glide with toggle squash ───────── */
+.nav{position:fixed;z-index:50;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+.track{position:relative;pointer-events:auto;background:var(--paper);border-radius:99px;box-shadow:0 0 0 1px var(--line),0 6px 20px -8px rgba(26,26,22,.28);will-change:transform}
+.track ul{display:flex;padding:5px}
+.track li{display:flex;position:relative}
+.track a,.track .t{display:block;padding:9px 17px;font-size:15px;font-weight:500;line-height:24px;text-decoration:none;white-space:nowrap;border-radius:99px}
+.track li.has a,.track li.has .t{padding-right:32px}
+.track>ul{position:relative;z-index:1}
+.track a{color:var(--ink-soft)}
+.track a:hover{color:var(--ink)}
+.drop{position:absolute;right:3px;top:4px;width:30px;height:34px;display:grid;place-items:center;border-radius:99px;color:var(--ink-soft)}
+.drop .chev,.track-on .chev{width:10px;height:10px}
+.track-on .chev{position:absolute;right:13px;top:16px;transform:none}
+.track li.open .chev{transform:rotate(180deg)}
+.ghost,.track-on{position:absolute;inset:0;border-radius:99px;pointer-events:none;opacity:0}
+.ghost{background:var(--paper-2);clip-path:inset(5px 100% 5px 0 round 99px);transition:opacity .18s}
+.track-on{z-index:2;color:#fff;background:var(--accent);clip-path:inset(5px 100% 5px 0 round 99px);transition:opacity .16s,background-color .3s}
+.ghost.on,.track-on.on{opacity:1}
+
+/* ───────── Origin-aware menus: top bar and phone ───────── */
+.menu-btn{display:none;pointer-events:auto;height:46px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500;font-size:16px;align-items:center;gap:10px;transition:transform .3s var(--spring)}
+.menu-btn:active{transform:scale(.95)}
+.menu-btn i{position:relative;width:14px;height:10px}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .36s var(--spring)}
+.menu-btn i::before{top:1px}.menu-btn i::after{bottom:1px}
+.menu-btn[aria-expanded=true] i::before{transform:translateY(3px) rotate(45deg)}
+.menu-btn[aria-expanded=true] i::after{transform:translateY(-3px) rotate(-45deg)}
+.menu{position:absolute;z-index:-1;top:58px;pointer-events:auto;background:var(--ink);color:#fff;border-radius:22px;padding:8px;box-shadow:0 18px 44px -14px rgba(26,26,22,.55)}
+.menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+#menu{right:var(--gut);width:min(260px,calc(100vw - 2*var(--gut)))}
+.menu a{display:block;padding:11px 15px;border-radius:14px;text-decoration:none;font-size:18px;font-weight:500}
+.sub{width:max-content;min-width:200px}
+.sub a{font-size:16px;padding:9px 14px}
+.menu a:hover,.menu a:focus-visible{background:rgba(255,255,255,.13)}
+.menu a:focus-visible{outline-color:#fff;outline-offset:-3px}
+
+/* ───────── Animations switch ───────── */
+.motion{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:15px;font-weight:500}
+.nav .motion{display:none;position:absolute;right:var(--gut);top:1px;height:46px;padding:0 10px 0 16px;border-radius:99px;pointer-events:auto;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 6px 20px -8px rgba(26,26,22,.28)}
+.os-calm .nav .motion{display:inline-flex}
+
+/* ───────── Hero ───────── */
+.hero{padding-top:104px;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);column-gap:clamp(24px,4vw,56px)}
+.hero-text{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding-bottom:4px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(50px,10.3vw,134px);line-height:.93;letter-spacing:-.03em;margin-left:-.04em}
+h1 span{display:block;transform-origin:0 86%}
+.role{font-size:clamp(18px,1.75vw,21px);line-height:1.5;max-width:33em;color:var(--ink-soft)}
+.role b{color:var(--ink);font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:16px 44px;margin-top:30px}
+.facts dt{font-size:15px;color:var(--grey)}
+.facts dd{font-weight:600}
+.hero .ph{aspect-ratio:4/5}
+.hero img{object-position:58% 78%}
+/* the name is extruded up from its baseline, one line then the other */
+.js:not(.calm) h1 span{animation:extrude .52s var(--spring) both}
+.js:not(.calm) h1 span+span{animation-delay:.09s}
+@keyframes extrude{from{transform:scaleY(0)}to{transform:none}}
+
+/* ───────── Sections ───────── */
+section{padding-block:clamp(72px,9vw,120px) 0;background:var(--paper)}
+#work{--accent:var(--acc-work)}#projects{--accent:var(--acc-projects)}#education{--accent:var(--acc-education)}#off{--accent:var(--acc-off)}#contact{--accent:var(--acc-contact)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(36px,5vw,58px);line-height:1;letter-spacing:-.035em;margin-bottom:clamp(28px,4vw,48px)}
+h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.7vw,33px);line-height:1.08;letter-spacing:-.025em}
+.muted{color:var(--grey)}
+.tnum{font-variant-numeric:tabular-nums}
+.about{font-size:clamp(20px,2.3vw,26px);line-height:1.45;max-width:32em}
+
+/* ───────── Experience ───────── */
+.xp li{display:grid;grid-template-columns:190px minmax(0,1.25fr) minmax(0,1fr);gap:4px 32px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}
+.xp li:last-child{border-bottom:1px solid var(--line)}
+.xp p{grid-column:2/-1;max-width:62ch;color:var(--ink-soft)}
+
+/* ───────── Projects ───────── */
+.pj-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.pj{background:var(--paper);padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.pj:nth-child(odd){padding-right:clamp(20px,3.4vw,44px);border-right:1px solid var(--line)}
+.pj:nth-child(even){padding-left:clamp(20px,3.4vw,44px)}
+.pj .spec{margin-top:8px;font-weight:600;color:var(--accent)}
+.pj .txt{margin-top:14px;color:var(--ink-soft);max-width:58ch}
+.pj .with{margin-top:12px;font-size:15px;color:var(--grey)}
+.more{display:inline-flex;align-items:center;gap:10px;margin-top:18px;height:44px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;font-weight:500;transition:transform .3s var(--spring),background-color .2s}
+.more:hover{background:var(--paper-2)}
+.more:active{transform:scale(.96)}
+.chev{width:12px;height:12px;flex:none;transition:transform .42s var(--spring)}
+[aria-expanded=true]>.chev{transform:rotate(180deg)}
+.pj-body{padding-top:20px}
+.pj-body p{margin-top:16px;max-width:62ch}
+.pj-body .ph{aspect-ratio:4/3}
+.pm{background:var(--paper);border-bottom:1px solid var(--line)}
+.pm-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 20px;gap:4px 24px;align-items:center;width:100%;min-height:68px;padding:14px 4px 14px 0;text-align:left}
+.pm-head .n{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.015em}
+.pm-head .chev{justify-self:end}
+button.pm-head:hover .n{color:var(--accent)}
+.pm .pj-body{padding:4px 0 28px}
+.pm .pj-body .ph{max-width:640px}
+
+/* ───────── Education ───────── */
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:44px clamp(32px,6vw,88px);border-top:1px solid var(--line);padding-top:32px}
+.edu dl>div,.stack>div{padding:14px 0;border-top:1px solid var(--line)}
+.edu dl{margin-top:26px}
+.edu dl>div{display:flex;justify-content:space-between;gap:20px}
+.edu dt{color:var(--grey)}
+.edu dd{font-weight:600;text-align:right}
+.stack>div:first-child{border-top:0;padding-top:4px}
+.stack h4{font-size:17px;font-weight:600}
+.stack p{color:var(--ink-soft)}
+.link{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.link:hover{color:var(--accent)}
+.awards{margin-top:48px}
+.awards ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:18px}
+
+/* ───────── Off the clock: the dial ───────── */
+.off{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(28px,4.5vw,64px);align-items:start}
+.dial{position:relative;width:300px;height:290px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.dial.drag{cursor:grabbing}
+.dial svg.ring{position:absolute;left:36px;top:12px;width:228px;height:228px;overflow:visible}
+.ring line{stroke:var(--ink);stroke-width:1.5;opacity:.34}
+.ring line.det{opacity:1;stroke-width:3}
+.ring path{fill:var(--accent)}
+.gond{position:absolute;left:150px;top:126px;height:44px;padding:0 15px;margin-top:0;border-radius:99px;font-size:16px;font-weight:600;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);transform-origin:50% 0;will-change:transform;transition:background-color .18s,color .18s,box-shadow .18s;cursor:inherit}
+.gond::before{content:"";position:absolute;left:50%;top:-4px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--ink)}
+.gond[aria-selected=true]{background:var(--accent);color:#fff;box-shadow:none}
+.hub{position:absolute;left:150px;top:126px;transform:translate(-50%,-50%);display:flex;gap:4px}
+.hub button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:transform .3s var(--spring),background-color .2s}
+.hub button:hover{background:var(--paper-2)}
+.hub button:active{transform:scale(.88)}
+.hub svg{width:16px;height:16px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr)}
+.panel{background:var(--paper)}
+.js .stage>.panel{grid-area:1/1}
+.js .panel:not(.live){visibility:hidden}
+.panel h3{margin-bottom:6px}
+.panel>p{color:var(--grey);max-width:56ch;margin-bottom:26px}
+.big{display:block;padding:20px 0;border-top:1px solid var(--line);text-decoration:none}
+.big:last-of-type,.big.only{border-bottom:1px solid var(--line)}
+.big strong{display:block;font-family:var(--display);font-weight:700;font-size:clamp(32px,4.6vw,56px);line-height:1.04;letter-spacing:-.035em}
+a.big:hover strong{color:var(--accent)}
+
+/* Beli board */
+.board{margin-bottom:22px}
+.seg{position:relative;display:inline-flex;margin-bottom:14px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{position:relative;z-index:1;height:44px;padding:0 18px;border-radius:99px;font-size:16px;font-weight:500;transition:color .2s}
+.seg button[aria-selected=true]{color:#fff}
+.seg i{position:absolute;inset:0;border-radius:99px;background:var(--accent)}
+.board ol{list-style:none}
+.board li{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(60px,26%) 40px;gap:2px 14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.board li>b{font-family:var(--display);font-size:20px}
+.board .pl{font-weight:600;line-height:1.3}
+.board .pl small{display:block;font-size:15px;font-weight:400;color:var(--grey)}
+.board .bar{height:8px;border-radius:9px;background:var(--paper-2);overflow:hidden}
+.board .bar i{display:block;height:100%;border-radius:9px;background:var(--accent);transform-origin:0 50%}
+.board .sc{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.asof{font-size:15px;margin-top:12px}
+@media (max-width:520px){.board li{grid-template-columns:28px minmax(0,1fr) 40px}.board .bar{display:none}}
+
+/* clips */
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.reel .ph{aspect-ratio:9/16}
+.reel .tap{position:absolute;inset:0;z-index:3;display:grid;place-items:center}
+.reel .tap:focus-visible{outline-offset:-4px;outline-color:#fff}
+.reel .tap svg{width:64px;height:64px;padding:20px;border-radius:50%;background:rgba(26,26,22,.72);fill:#fff;transform:scale(0);transition:transform .34s var(--spring)}
+.reel.paused .tap svg{transform:none}
+.snd{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;font-size:16px;font-weight:500}
+
+/* ───────── Toggle squash ───────── */
+.sw{position:relative;width:46px;height:26px;border-radius:99px;background:#8b897f;transition:background-color .25s;flex:none}
+.sw i{position:absolute;inset:0;background:#fff;clip-path:inset(3px 23px 3px 3px round 99px)}
+[aria-checked=true] .sw{background:var(--accent)}
+.snd:hover .sw{box-shadow:0 0 0 4px rgba(26,26,22,.09)}
+
+/* ───────── Skeleton handoff ───────── */
+.ph{position:relative;isolation:isolate;overflow:hidden;background-color:var(--paper-2);background-size:100% 100%}
+.ph>img,.ph>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph::after{content:"";position:absolute;z-index:2;inset:0;width:44%;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55) 72%,rgba(255,255,255,.9) 98%,transparent)}
+.ph.loading>.real{clip-path:inset(0 100% 0 0)}
+.ph.loading::after{opacity:1;animation:shim 1.25s cubic-bezier(.45,.1,.5,.95) infinite}
+.ph.handoff>.real{animation:wipe .44s cubic-bezier(.45,.1,.4,1) both}
+.ph.handoff::after{opacity:1;animation:lastshim .44s cubic-bezier(.45,.1,.4,1) both}
+@keyframes shim{from{transform:translateX(-100%)}to{transform:translateX(228%)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes lastshim{from{transform:translateX(-100%)}to{transform:translateX(128%)}}
+/* player skeleton mirrors the Spotify embed: cover, title, track rows */
+.player{height:352px;border-radius:12px}
+.player>iframe{position:absolute;z-index:1;inset:0;width:100%;height:100%;border:0}
+.bones{position:absolute;inset:0;padding:16px;display:grid;grid-template-columns:96px 1fr;grid-auto-rows:min-content;gap:10px 16px;align-content:start}
+.bones b{height:18px;border-radius:5px;background:#c9c7bf}
+.bones b:first-child{grid-row:1/3;height:96px;border-radius:6px}
+.bones b:nth-child(2){width:58%;margin-top:22px}
+.bones b:nth-child(3){width:34%;height:14px}
+.bones b:nth-child(n+4){grid-column:1/-1;height:26px;margin-top:8px}
+.bones b:nth-child(4){width:92%}.bones b:nth-child(5){width:78%}.bones b:nth-child(6){width:86%}.bones b:nth-child(7){width:70%}.bones b:nth-child(8){width:82%}
+.player+p{margin-top:14px}
+
+/* ───────── Contact: magnetic button ───────── */
+#contact{padding-bottom:clamp(72px,9vw,120px)}
+.big-line{font-size:clamp(52px,9.6vw,124px);font-weight:800;line-height:.93;letter-spacing:-.03em;margin-bottom:28px;margin-left:-.03em}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:36px}
+.mag{display:inline-flex;align-items:center;justify-content:center;height:68px;padding:0 38px;border-radius:99px;background:var(--accent);color:#fff;font-size:20px;font-weight:600;text-decoration:none;will-change:transform}
+.mag span{display:block;will-change:transform}
+.mag:focus-visible{border-radius:99px}
+.mag:active{background:var(--ink)}
+footer{border-top:1px solid var(--line);padding-block:24px calc(28px + env(safe-area-inset-bottom,0px));background:var(--paper);color:var(--grey);font-size:15px}
+footer .wrap{align-items:center;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
+
+/* ───────── Narrower screens ───────── */
+@media (max-width:980px){
+  .off{grid-template-columns:minmax(0,1fr)}
+  .dial{margin-inline:auto}
 }
-a{color:inherit;text-decoration:none}
-img,video{display:block;max-width:100%}
-
-.columns{
-  position:fixed;inset:0;z-index:0;pointer-events:none;
-  max-width:var(--maxw);margin:0 auto;
-  background-image:repeating-linear-gradient(90deg,var(--line-2) 0 1px,transparent 1px calc(100%/6));
-  opacity:0;animation:colsIn 2s var(--ease) .3s forwards;
+@media (max-width:1140px){.nav .motion span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nav .motion{padding:0 10px}}
+@media (max-width:900px){
+  .track{display:none}
+  .js .menu-btn{display:inline-flex}
+  .nav{justify-content:flex-end;padding-right:var(--gut)}
+  .nav .motion{right:auto;left:var(--gut);padding:0 10px 0 16px}
+  .nav .motion span:first-child{position:static;width:auto;height:auto;clip-path:none}
 }
-@keyframes colsIn{to{opacity:1}}
-
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px;position:relative;z-index:2}
-
-/* ---------- NAV ---------- */
-.nav{position:sticky;top:0;z-index:50;background:rgba(238,237,231,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav-inner{max-width:var(--maxw);margin:0 auto;padding:18px 40px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-family:"Bricolage Grotesque";font-weight:700;font-size:16px;letter-spacing:-.01em}
-.nav-links{display:flex;gap:30px;font-family:"DM Mono";font-size:12px;letter-spacing:.02em;color:var(--grey)}
-.nav-links a{position:relative;transition:color .25s}
-.nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:var(--corten);transition:width .3s var(--ease)}
-.nav-links a:hover{color:var(--ink)}
-.nav-links a:hover::after{width:100%}
-
-/* ---------- HERO ---------- */
-.hero{padding:90px 0 70px;position:relative}
-.hero-top{font-family:"DM Mono";font-size:12px;letter-spacing:.12em;color:var(--grey);display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;
-  opacity:0;animation:rise .8s var(--ease) .2s forwards}
-.hero h1{
-  font-family:"Bricolage Grotesque";font-weight:800;line-height:.94;letter-spacing:-.035em;
-  font-size:clamp(56px,13vw,168px);margin:36px 0 0;text-indent:-.02em;
+@media (max-width:760px){
+  html{scroll-padding-top:76px}
+  .hero{padding-top:84px;grid-template-columns:minmax(0,1fr);row-gap:32px}
+  h1{font-size:clamp(50px,17.4vw,120px)}
+  .hero .ph{aspect-ratio:1/1;order:-1}
+  .hero-text{gap:24px}
+  .xp li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .xp p{grid-column:auto}
+  .pj-grid,.edu{grid-template-columns:minmax(0,1fr)}
+  .pj:nth-child(n){padding-inline:0;border-right:0}
+  .pm-head{grid-template-columns:minmax(0,1fr) 20px}
+  .pm-head .d{grid-row:2;grid-column:1}
+  .pm-head .chev{grid-row:1/3;grid-column:2}
 }
-.hero h1 .a{display:block;overflow:hidden}
-.hero h1 .a span{display:block;transform:translateY(110%);animation:reveal 1s var(--ease) forwards}
-.hero h1 .a:nth-child(1) span{animation-delay:.34s}
-.hero h1 .a:nth-child(2) span{animation-delay:.46s;color:var(--ink-soft)}
-.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:40px;flex-wrap:wrap}
-.hero-role{max-width:560px;font-size:clamp(16px,1.9vw,20px);color:var(--ink-soft);
-  opacity:0;animation:rise .9s var(--ease) .7s forwards}
-.hero-role b{color:var(--ink);font-weight:600}
-
-.titleblock{font-family:"DM Mono";font-size:11.5px;border:1px solid var(--line);min-width:260px;
-  opacity:0;animation:rise .9s var(--ease) .85s forwards}
-.tb-row{display:flex;border-bottom:1px solid var(--line)}
-.tb-row:last-child{border-bottom:none}
-.tb-k{width:96px;padding:8px 12px;color:var(--grey);border-right:1px solid var(--line);letter-spacing:.04em}
-.tb-v{padding:8px 12px;color:var(--ink);flex:1}
-.tb-v .mark{color:var(--corten)}
-
-@keyframes reveal{to{transform:translateY(0)}}
-@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-
-/* ---------- SECTION FRAME ---------- */
-.sheet{padding:84px 0;border-top:1px solid var(--line)}
-.sheet-head{display:flex;align-items:baseline;gap:22px;margin-bottom:50px}
-.sheet-id{font-family:"DM Mono";font-size:13px;color:var(--corten);letter-spacing:.04em}
-.sheet-title{font-family:"Bricolage Grotesque";font-weight:700;font-size:clamp(28px,4.4vw,46px);letter-spacing:-.02em;line-height:1}
-.sheet-note{font-family:"DM Mono";font-size:11.5px;color:var(--faint);margin-left:auto;letter-spacing:.03em}
-
-/* ---------- ABOUT ---------- */
-.about{max-width:720px;font-size:clamp(18px,2.3vw,24px);line-height:1.5;letter-spacing:-.01em;color:var(--ink)}
-.about .dim{color:var(--grey)}
-.about .mark{color:var(--corten)}
-
-/* ---------- EXPERIENCE ---------- */
-.xp-row{display:grid;grid-template-columns:150px 1fr;gap:36px;padding:28px 0;border-top:1px solid var(--line-2);position:relative}
-.xp-row:first-child{border-top:none}
-.xp-when{font-family:"DM Mono";font-size:12px;color:var(--grey);letter-spacing:.02em}
-.xp-when .term{display:block;color:var(--faint);font-size:11px;margin-top:6px}
-.xp-co{font-family:"Bricolage Grotesque";font-weight:700;font-size:22px;letter-spacing:-.015em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.xp-ro{font-family:"DM Mono";font-size:12px;color:var(--ink-soft);margin-top:5px;letter-spacing:.02em}
-.xp-row p{color:var(--grey);font-size:15px;margin-top:12px;max-width:660px}
-.xp-row p b{color:var(--ink);font-weight:600}
-.incoming{font-family:"DM Mono";font-size:10.5px;letter-spacing:.08em;color:var(--corten);border:1px solid var(--corten);padding:2px 8px}
-.xp-row.up::before{content:"";position:absolute;left:-40px;top:34px;width:7px;height:7px;background:var(--corten)}
-
-/* ---------- PROJECTS ---------- */
-.pj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2)}
-.pj{background:var(--paper);padding:34px;position:relative;transition:background .3s}
-.pj:hover{background:var(--paper-2)}
-.pj .pj-top{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}
-.pj .spec{font-family:"Bricolage Grotesque";font-weight:700;font-size:clamp(34px,5vw,52px);letter-spacing:-.03em;line-height:.9}
-.pj .spec em{font-style:normal;font-size:.42em;color:var(--grey);font-weight:500}
-.pj .fig{font-family:"DM Mono";font-size:11px;color:var(--corten);letter-spacing:.04em}
-.pj .cap{font-family:"DM Mono";font-size:11px;color:var(--grey);margin-top:14px;letter-spacing:.01em}
-.pj h3{font-family:"Bricolage Grotesque";font-weight:700;font-size:21px;margin-top:8px;letter-spacing:-.015em}
-.pj p{color:var(--grey);font-size:14.5px;margin-top:10px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.tags span{font-family:"DM Mono";font-size:10.5px;color:var(--ink-soft);border:1px solid var(--line);padding:4px 8px}
-
-/* expandable project panels */
-.pj-toggle{margin-top:18px;width:100%;background:none;border:1px solid var(--line);padding:8px 14px;font-family:"DM Mono";font-size:11px;letter-spacing:.06em;color:var(--grey);cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .2s,color .2s}
-.pj-toggle:hover{background:var(--paper-2);color:var(--ink)}
-.pj-toggle .arr{display:inline-block;transition:transform .35s var(--ease)}
-.pj.open .pj-toggle .arr{transform:rotate(180deg)}
-.pj-panel{max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
-.pj.open .pj-panel{max-height:900px}
-.pj-img{margin-top:18px;aspect-ratio:16/9;background:var(--paper-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.pj-img img{width:100%;height:100%;object-fit:cover}
-.img-ph{font-family:"DM Mono";font-size:11px;color:var(--faint);text-align:center;padding:20px;line-height:1.9}
-.pj-pdesc{font-size:14px;color:var(--grey);margin-top:14px;padding-bottom:4px;line-height:1.65;font-style:italic}
-
-/* expandable minor project rows */
-.pj-more{margin-top:1px;display:flex;flex-direction:column;gap:1px;background:var(--line-2);border:1px solid var(--line-2);border-top:none}
-.pm{background:var(--paper);transition:background .25s}
-.pm:hover{background:var(--paper-2)}
-.pm-header{padding:20px 28px;display:flex;justify-content:space-between;gap:18px;align-items:center;cursor:pointer}
-.pm .pm-n{font-family:"Bricolage Grotesque";font-weight:600;font-size:15px}
-.pm .pm-d{font-family:"DM Mono";font-size:11px;color:var(--grey);flex:1;text-align:right;max-width:50%}
-.pm-arr{font-family:"DM Mono";font-size:11px;color:var(--faint);display:inline-block;transition:transform .35s var(--ease);flex-shrink:0;margin-left:10px}
-.pm.open .pm-arr{transform:rotate(180deg)}
-.pm-panel{max-height:0;overflow:hidden;transition:max-height .45s var(--ease)}
-.pm.open .pm-panel{max-height:700px}
-.pm-inner{padding:0 28px 24px}
-.pm-inner .pj-img{margin-top:0}
-
-/* ---------- EDUCATION ---------- */
-.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-2);border:1px solid var(--line-2)}
-.panel{background:var(--paper);padding:34px}
-.panel .lbl{font-family:"DM Mono";font-size:11px;letter-spacing:.1em;color:var(--corten);text-transform:uppercase;margin-bottom:22px}
-.edu-school{font-family:"Bricolage Grotesque";font-weight:700;font-size:26px;letter-spacing:-.02em}
-.edu-deg{color:var(--grey);margin-top:8px;font-size:15px}
-.edu-meta{display:flex;justify-content:space-between;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-family:"DM Mono";font-size:12px}
-.edu-meta .gpa{color:var(--corten)}
-.cert{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.cert .badge{font-family:"DM Mono";font-weight:500;font-size:12px;color:var(--corten);border:1px solid var(--corten);padding:6px 10px;letter-spacing:.04em}
-.cert a{font-size:13.5px;color:var(--ink);border-bottom:1px solid var(--corten);padding-bottom:1px;transition:color .2s}
-.cert a:hover{color:var(--corten)}
-.skills .grp{margin-top:20px}
-.skills .grp:first-of-type{margin-top:0}
-.skills .gt{font-family:"DM Mono";font-size:11px;letter-spacing:.06em;color:var(--ink-soft);text-transform:uppercase}
-.skills .gl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.skills .gl span{font-family:"DM Mono";font-size:11px;color:var(--grey);border:1px solid var(--line);padding:4px 8px}
-
-/* awards — horizontal swipe carousel */
-.awards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:1px;background:var(--line-2);border:1px solid var(--line-2);margin-top:42px}
-.awards::-webkit-scrollbar{display:none}
-.award{background:var(--paper);padding:26px;flex:0 0 min(280px,78vw);scroll-snap-align:start}
-.award .yr{font-family:"DM Mono";font-size:11px;color:var(--corten);letter-spacing:.04em}
-.award .nm{font-family:"Bricolage Grotesque";font-weight:700;font-size:18px;margin-top:12px;letter-spacing:-.015em}
-.award .ds{font-size:13px;color:var(--grey);margin-top:8px}
-.edit{color:var(--faint);font-style:italic}
-
-/* ---------- OFF THE CLOCK ---------- */
-.block{padding:56px 0;border-top:1px solid var(--line-2)}
-.block:first-of-type{border-top:none;padding-top:6px}
-.block-kick{font-family:"DM Mono";font-size:11.5px;letter-spacing:.1em;color:var(--corten);text-transform:uppercase;display:flex;align-items:center;gap:14px;margin-bottom:10px}
-.block-kick .ln{height:1px;flex:1;background:var(--line)}
-.block-title{font-family:"Bricolage Grotesque";font-weight:700;font-size:clamp(24px,3.6vw,34px);letter-spacing:-.02em;margin-bottom:8px}
-.block-sub{color:var(--grey);max-width:620px;margin-bottom:30px;font-size:15px}
-
-/* climbing reels */
-.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.reel{position:relative;aspect-ratio:9/16;overflow:hidden;background:var(--paper-2);border:1px solid var(--line)}
-.reel video{width:100%;height:100%;object-fit:cover}
-.reel .rcap{position:absolute;left:0;bottom:0;right:0;padding:12px 14px;font-family:"DM Mono";font-size:11px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55));letter-spacing:.02em;display:flex;justify-content:space-between;align-items:center}
-.reel .snd{cursor:pointer;border:1px solid rgba(255,255,255,.6);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;color:#fff;transition:background .2s}
-.reel .snd:hover{background:rgba(255,255,255,.18)}
-
-/* beli leaderboard */
-.beli{border:1px solid var(--line)}
-.beli-row{display:grid;grid-template-columns:42px 1fr auto;gap:18px;align-items:center;padding:16px 22px;border-top:1px solid var(--line-2);transition:background .25s}
-.beli-row:first-child{border-top:none}
-.beli-row:hover{background:var(--paper-2)}
-.beli-row .rk{font-family:"Bricolage Grotesque";font-weight:700;font-size:20px;color:var(--corten)}
-.beli-row .pl{font-family:"Bricolage Grotesque";font-weight:600;font-size:16px;letter-spacing:-.01em}
-.beli-row .ct{font-family:"DM Mono";font-size:11px;color:var(--faint);margin-top:2px}
-.beli-row .sc{font-family:"DM Mono";font-size:14px;color:var(--ink)}
-.tlink{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-family:"DM Mono";font-size:12.5px;color:var(--ink);border-bottom:1px solid var(--corten);padding-bottom:2px;transition:color .2s}
-.tlink:hover{color:var(--corten)}
-
-/* music */
-.music-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:start}
-.embed-slot{border:1px solid var(--line);overflow:hidden;background:var(--paper-2)}
-.embed-slot iframe{width:100%;border:0;display:block}
-.rotation .rt-h{font-family:"DM Mono";font-size:11px;letter-spacing:.08em;color:var(--ink-soft);text-transform:uppercase;margin-bottom:14px}
-.rot-row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid var(--line-2)}
-.rot-row:first-of-type{border-top:none}
-.rot-row .ar{font-family:"Bricolage Grotesque";font-weight:600;font-size:15px}
-.rot-row .al{font-family:"DM Mono";font-size:11px;color:var(--faint)}
-
-/* faith */
-.recs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2)}
-.rec{background:var(--paper);padding:28px;transition:background .3s}
-.rec:hover{background:var(--paper-2)}
-.rec .rt{font-family:"DM Mono";font-size:10.5px;letter-spacing:.08em;color:var(--corten);text-transform:uppercase}
-.rec h4{font-family:"Bricolage Grotesque";font-weight:700;font-size:20px;margin-top:14px;letter-spacing:-.02em;line-height:1.15}
-.rec .au{font-family:"DM Mono";font-size:12px;color:var(--ink-soft);margin-top:7px}
-.rec p{font-size:14px;color:var(--grey);margin-top:13px;line-height:1.6}
-
-/* ---------- CONTACT ---------- */
-.contact{padding:100px 0 86px;border-top:1px solid var(--line)}
-.contact h2{font-family:"Bricolage Grotesque";font-weight:800;font-size:clamp(40px,8vw,104px);letter-spacing:-.04em;line-height:.92}
-.contact h2 .o{color:var(--ink-soft)}
-.contact .sub{color:var(--grey);margin-top:24px;font-size:17px;max-width:520px}
-.links{display:flex;gap:30px;margin-top:36px;flex-wrap:wrap;font-family:"DM Mono";font-size:14px}
-.links a{display:inline-flex;align-items:center;gap:8px;position:relative;padding-bottom:4px}
-.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--line)}
-.links a span{position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--corten);transition:width .3s var(--ease)}
-.links a:hover span{width:100%}
-
-footer{border-top:1px solid var(--line);padding:26px 0}
-.foot{max-width:var(--maxw);margin:0 auto;padding:0 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:"DM Mono";font-size:11px;color:var(--faint);letter-spacing:.03em}
-
-/* ---------- REVEAL ---------- */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-
-/* ---------- RESPONSIVE ---------- */
-@media (max-width:860px){
-  .wrap{padding:0 24px}
-  .nav-inner,.foot{padding-left:24px;padding-right:24px}
-  .nav-links{display:none}
-  .pj-grid,.edu-grid,.recs,.music-grid{grid-template-columns:1fr}
-  .reels{grid-template-columns:1fr 1fr}
-  .xp-row{grid-template-columns:1fr;gap:6px}
-  .xp-row.up::before{display:none}
-  .sheet-note{display:none}
-  .columns{background-image:repeating-linear-gradient(90deg,var(--line-2) 0 1px,transparent 1px calc(100%/3))}
+@media (max-width:620px){
+  .reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .reels::-webkit-scrollbar{display:none}
+  .reel{flex:0 0 64vw;scroll-snap-align:start}
 }
-@media (max-width:520px){
-  .reels{grid-template-columns:1fr}
+@media (scripting:none) and (max-width:900px){
+  .nav{position:static;justify-content:flex-start;padding:16px var(--gut)}
+  .track{display:block;overflow-x:auto}
 }
-@media (prefers-reduced-motion:reduce){
-  *{animation:none !important;transition:none !important}
-  .reveal{opacity:1;transform:none}
-  .columns{opacity:1}
-  .hero h1 .a span{transform:none}
-}
+.calm{scroll-behavior:auto}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
+.calm .ph.loading::after{opacity:0}
 </style>
 </head>
 <body>
+<script>
+document.documentElement.classList.add('js');
+/* Animations follow the visitor's system setting until they flip the switch on the page. */
+(() => {
+  const c = document.documentElement.classList, os = matchMedia('(prefers-reduced-motion: reduce)'); let pref = null;
+  try { pref = localStorage.getItem('motion'); } catch {}
+  const apply = () => { c.toggle('calm', pref ? pref === 'off' : os.matches); c.toggle('os-calm', os.matches); };
+  apply(); os.addEventListener('change', () => { apply(); dispatchEvent(new Event('motionchange')); });
+  window.setMotion = on => { pref = on ? 'on' : 'off'; try { localStorage.setItem('motion', pref); } catch {} apply(); dispatchEvent(new Event('motionchange')); };
+})();
+if(/[?&]todo\b/.test(location.search)) document.documentElement.classList.add('todo');
+</script>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="columns"></div>
-
-<!-- ===================== NAV ===================== -->
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="#top" class="brand">Zachary Barandino</a>
-    <div class="nav-links">
-      <a href="#work">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a href="#off">Off the Clock</a>
-      <a href="#contact">Contact</a>
-    </div>
+<nav class="nav" aria-label="Sections">
+  <div class="track">
+    <ul>
+      <li class="has"><a href="#work">Experience</a><button class="drop" type="button" aria-expanded="false" aria-controls="s-work" aria-label="Experience menu"><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+      <li class="has"><a href="#projects">Projects</a><button class="drop" type="button" aria-expanded="false" aria-controls="s-projects" aria-label="Projects menu"><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+      <li><a href="#education">Education</a></li>
+      <li class="has"><a href="#off">Off the clock</a><button class="drop" type="button" aria-expanded="false" aria-controls="s-off" aria-label="Off the clock menu"><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </div>
+  <div class="menu sub" id="s-work" hidden></div>
+  <div class="menu sub" id="s-projects" hidden></div>
+  <div class="menu sub" id="s-off" hidden></div>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span>Menu</span></button>
+  <div class="menu" id="menu" hidden>
+    <a href="#work">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#off">Off the clock</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="motion" type="button" role="switch" aria-checked="true"><span>Animations</span><span class="sw"><i></i></span></button>
 </nav>
 
-<!-- ===================== HERO ===================== -->
+<main id="main">
 <header class="hero wrap" id="top">
-  <div class="hero-top">
-    <span>MECHATRONICS ENGINEERING</span>
-    <span>UNIVERSITY OF WATERLOO</span>
-    <span>PORTFOLIO / 2026</span>
-  </div>
-
-  <h1>
-    <span class="a"><span>ZACHARY</span></span>
-    <span class="a"><span>BARANDINO</span></span>
-  </h1>
-
-  <div class="hero-foot">
-    <p class="hero-role">I design and build machines that have to survive the real world — <b>machine-vision inspection</b>, <b>precision tooling</b>, <b>battery systems</b>, and <b>embedded prototypes</b>. From a software fix to a spot-welded pack.</p>
-
-    <div class="titleblock">
-      <div class="tb-row"><div class="tb-k">NAME</div><div class="tb-v">Zachary Barandino</div></div>
-      <div class="tb-row"><div class="tb-k">DISCIPLINE</div><div class="tb-v">Mechatronics Eng.</div></div>
-      <div class="tb-row"><div class="tb-k">LOCATION</div><div class="tb-v">Toronto / Waterloo</div></div>
-      <div class="tb-row"><div class="tb-k">STATUS</div><div class="tb-v"><span class="mark">●</span> Base Power · Fall 2026</div></div>
-      <div class="tb-row"><div class="tb-k">SHEET</div><div class="tb-v">A.00 — Index</div></div>
+  <div class="hero-text">
+    <h1><span>Zachary</span> <span>Barandino</span></h1>
+    <div>
+      <p class="role">I design and build machines that have to survive the real world: <b>machine-vision inspection</b>, <b>precision tooling</b>, <b>battery systems</b>, and <b>embedded prototypes</b>. From a software fix to a spot-welded pack.</p>
+      <dl class="facts">
+        <div><dt>Studying</dt><dd>Mechatronics Engineering, Waterloo</dd></div>
+        <div><dt>Based in</dt><dd>Toronto / Waterloo</dd></div>
+        <div><dt>Fall 2026</dt><dd>Base Power</dd></div>
+      </dl>
     </div>
   </div>
+  <div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAICAIAAABVpBlvAAAAo0lEQVR42gGYAGf/A1VNTDk4Mgj/AAP9/Q8JCw8NDQQgJRL58fcQDQoCFxEcGhrwBQcEAw8AAPvwDAjz9wYDDQoDERYOAy4jHR4bD0MtHv78BAoXGwcTEgMQAwcxFRn39gURCQkWCgTB0doC8/L0Dx0bBQoBDRYd8gYQ6/f3AWhfU/Tp6ywoFfDs9+Dq8iAdAAIqJxQPCQDh4uv08+4WBvsB9PQukzFQKg6LdQAAAABJRU5ErkJggg==)"><img class="real" src="pfp2.jpg" alt="Zachary at a restaurant table, smiling and holding up two peace signs"></div>
 </header>
 
-<!-- ===================== ABOUT ===================== -->
-<section class="sheet wrap" id="about">
-  <p class="about reveal"></p>
+<section id="about" data-todo>
+  <div class="wrap"><p class="about">Write a short introduction here: who you are and what you're looking for.</p></div>
 </section>
 
-<!-- ===================== EXPERIENCE ===================== -->
-<section class="sheet wrap" id="work">
-  <div class="sheet-head reveal">
-    <span class="sheet-id">A.01</span>
-    <h2 class="sheet-title">Experience</h2>
-    <span class="sheet-note">co-op progression / newest first</span>
-  </div>
-
-  <div class="xp">
-    <div class="xp-row up reveal">
-      <div class="xp-when">Sep — Dec 2026<span class="term">Incoming</span></div>
-      <div>
-        <div class="xp-co">Base Power <span class="incoming">INCOMING</span></div>
-        <div class="xp-ro">Manufacturing Test Intern</div>
-        <p><span class="edit">Fill in one sentence about what you'll be doing here.</span></p>
-      </div>
-    </div>
-
-    <div class="xp-row reveal">
-      <div class="xp-when">Jan — Apr 2026<span class="term">W26</span></div>
-      <div>
-        <div class="xp-co">Electrans Technologies</div>
-        <div class="xp-ro">Mechatronics Intern</div>
-        <p><span class="edit">Fill in one sentence about your role and impact here.</span></p>
-      </div>
-    </div>
-
-    <div class="xp-row reveal">
-      <div class="xp-when">May — Aug 2025<span class="term">S25</span></div>
-      <div>
-        <div class="xp-co">ATS Life Sciences Systems</div>
-        <div class="xp-ro">Mechanical Designer</div>
-        <p><span class="edit">Fill in one sentence about your role and impact here.</span></p>
-      </div>
-    </div>
-
-    <div class="xp-row reveal">
-      <div class="xp-when">Jan — Apr 2025<span class="term">W25</span></div>
-      <div>
-        <div class="xp-co">Electrium Mobility</div>
-        <div class="xp-ro">Project Lead</div>
-        <p><span class="edit">Fill in one sentence about your role and impact here.</span></p>
-      </div>
-    </div>
-
-    <div class="xp-row reveal">
-      <div class="xp-when">Sep — Dec 2024<span class="term">F24</span></div>
-      <div>
-        <div class="xp-co">PWO Canada</div>
-        <div class="xp-ro">Process Engineering</div>
-        <p><span class="edit">Fill in one sentence about your role and impact here.</span></p>
-      </div>
-    </div>
-
-    <div class="xp-row reveal">
-      <div class="xp-when">Jan — Apr 2024<span class="term">W24</span></div>
-      <div>
-        <div class="xp-co">Linamar</div>
-        <div class="xp-ro">Manufacturing Engineering</div>
-        <p><span class="edit">Fill in one sentence about your role and impact here.</span></p>
-      </div>
-    </div>
+<!-- ═════════ EXPERIENCE ═════════ -->
+<section id="work">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ul class="xp">
+      <li><span class="muted tnum">Sep to Dec 2026</span><h3>Base Power</h3><span>Manufacturing Test Intern</span>
+        <p data-todo>One sentence about what you did here.</p></li>
+      <li><span class="muted tnum">Jan to Apr 2026</span><h3>Electrans Technologies</h3><span>Mechatronics Intern</span>
+        <p data-todo>One sentence about your role and impact here.</p></li>
+      <li><span class="muted tnum">May to Aug 2025</span><h3>ATS Life Sciences Systems</h3><span>Mechanical Designer</span>
+        <p data-todo>One sentence about your role and impact here.</p></li>
+      <li><span class="muted tnum">Jan to Apr 2025</span><h3>Electrium Mobility</h3><span>Project Lead</span>
+        <p data-todo>One sentence about your role and impact here.</p></li>
+      <li><span class="muted tnum">Sep to Dec 2024</span><h3>PWO Canada</h3><span>Process Engineering</span>
+        <p data-todo>One sentence about your role and impact here.</p></li>
+      <li><span class="muted tnum">Jan to Apr 2024</span><h3>Linamar</h3><span>Manufacturing Engineering</span>
+        <p data-todo>One sentence about your role and impact here.</p></li>
+    </ul>
   </div>
 </section>
 
-<!-- ===================== PROJECTS ===================== -->
-<section class="sheet wrap" id="projects">
-  <div class="sheet-head reveal">
-    <span class="sheet-id">A.02</span>
-    <h2 class="sheet-title">Projects</h2>
-    <span class="sheet-note">design + build / selected</span>
-  </div>
+<!-- ═════════ PROJECTS ═════════
+     A project gets its "Show more" button automatically once its .pj-body has something in it that isn't data-todo. -->
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="pj-grid">
+      <article class="pj" data-flip>
+        <h3>Image Logger</h3>
+        <p class="spec">74% less inspection time, 0.24° (1σ) repeatability</p>
+        <p class="txt">A machine-vision QA station for connector pins, pneumatic fittings, and sheet-metal defects. Dual cameras with active thermal management, a calibrated OpenCV pipeline, and a detection engine built on phase correlation, radial symmetry, NCC, and RANSAC.</p>
+        <p class="with">Python, OpenCV, Raspberry Pi 5, 3D printing</p>
+        <button class="more" type="button" aria-expanded="false" aria-controls="b-logger"><span>Show more</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pj-body" id="b-logger"><p data-todo>What you built, how it works, and what you learned.</p></div>
+      </article>
 
-  <div class="pj-grid">
-    <article class="pj reveal">
-      <div class="pj-top"><div class="spec">74<em>%</em></div><div class="fig">FIG.01</div></div>
-      <div class="cap">inspection time eliminated · 0.24° (1σ) repeatability</div>
-      <h3>Image Logger</h3>
-      <p>A machine-vision QA station for connector pins, pneumatic fittings, and sheet-metal defects. Dual cameras with active thermal management, a calibrated OpenCV pipeline, and a detection engine built on phase correlation, radial symmetry, NCC, and RANSAC.</p>
-      <div class="tags"><span>Python</span><span>OpenCV</span><span>Raspberry Pi 5</span><span>3D Printing</span></div>
-      <button class="pj-toggle" aria-expanded="false"><span class="pj-lbl">EXPAND</span> <span class="arr">▾</span></button>
-      <div class="pj-panel">
-        <div class="pj-img"><div class="img-ph">[ Add project image ]<br>Replace this div with an &lt;img&gt; tag</div></div>
-        <p class="pj-pdesc"><span class="edit">Add a deeper description — what you built, how it works, and what you learned.</span></p>
-      </div>
-    </article>
+      <article class="pj" data-flip>
+        <h3>Universal Trailer Tool</h3>
+        <p class="spec">±0.254 mm hole-pattern marking, under $5K</p>
+        <p class="txt">A mechatronic tool that marks a hole pattern on trailer faces, robust to damage and corrosive yards. Non-backdriveable 7° lead-screw drive, over-center kingpin capture with torsion springs, and inductive sensing on 18V tool batteries.</p>
+        <p class="with">SolidWorks, lead screw, inductive sensing, 304 SS</p>
+        <button class="more" type="button" aria-expanded="false" aria-controls="b-trailer"><span>Show more</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pj-body" id="b-trailer"><p data-todo>What you built, how it works, and what you learned.</p></div>
+      </article>
 
-    <article class="pj reveal">
-      <div class="pj-top"><div class="spec">±0.254<em>mm</em></div><div class="fig">FIG.02</div></div>
-      <div class="cap">hole-pattern marking precision · under $5K</div>
-      <h3>Universal Trailer Tool</h3>
-      <p>A mechatronic tool that marks a hole pattern on trailer faces, robust to damage and corrosive yards. Non-backdriveable 7° lead-screw drive, over-center kingpin capture with torsion springs, and inductive sensing on 18V tool batteries.</p>
-      <div class="tags"><span>SolidWorks</span><span>Lead Screw</span><span>Inductive Sensing</span><span>304 SS</span></div>
-      <button class="pj-toggle" aria-expanded="false"><span class="pj-lbl">EXPAND</span> <span class="arr">▾</span></button>
-      <div class="pj-panel">
-        <div class="pj-img"><div class="img-ph">[ Add project image ]<br>Replace this div with an &lt;img&gt; tag</div></div>
-        <p class="pj-pdesc"><span class="edit">Add a deeper description — what you built, how it works, and what you learned.</span></p>
-      </div>
-    </article>
+      <article class="pj" data-flip>
+        <h3>Custom OneWheel</h3>
+        <p class="spec">16S2P pack, 600 W BLDC motor, under $1000</p>
+        <p class="txt">Designed and integrated a OneWheel from scratch: SolidWorks weldments and sheet metal, machined aluminum and 3D-printed housings, and a spot-welded 16S2P pack with BMS, VESC, and dynamic LED underglow.</p>
+        <p class="with">SolidWorks, battery and BMS, spot welding, machining</p>
+        <button class="more" type="button" aria-expanded="false" aria-controls="b-onewheel"><span>Show more</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pj-body" id="b-onewheel">
+          <div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AYZ6ZPz8/A8VGzM8ShkcHvX19ebn7RshJAT4+PUDAQMHBQIHAfr99O3i3+Tq8fwABQ0DOzEo+/r5BAICvcTM6+zsIRL9EgX09fTyBAQCAf8U8NLa77a70hsbFz+DXRgSDObv6AMoIhLw7fzy8fgIBP8nJSH4/APb4erp6/AE/Pn28vHzAf79GBAECgYB7/H0FQ8J+fn24uNN20ISY6EAAAAASUVORK5CYII=)"><img class="real" loading="lazy" src="project_onewheel1.jpg" alt="OneWheel chassis with one deck removed, showing the green battery pack beside the tire"></div>
+          <p data-todo>What you built, how it works, and what you learned.</p>
+        </div>
+      </article>
 
-    <article class="pj reveal">
-      <div class="pj-top"><div class="spec">16S2P</div><div class="fig">FIG.03</div></div>
-      <div class="cap">custom pack · 600W BLDC · &lt;$1000 build</div>
-      <h3>Custom OneWheel</h3>
-      <p>Designed and integrated a OneWheel from scratch — SolidWorks weldments and sheet metal, machined aluminum and 3D-printed housings, and a spot-welded 16S2P pack with BMS, VESC, and dynamic LED underglow.</p>
-      <div class="tags"><span>SolidWorks</span><span>Battery / BMS</span><span>Spot Welding</span><span>Machining</span></div>
-      <button class="pj-toggle" aria-expanded="false"><span class="pj-lbl">EXPAND</span> <span class="arr">▾</span></button>
-      <div class="pj-panel">
-        <div class="pj-img"><div class="img-ph">[ Add project image ]<br>Replace this div with an &lt;img&gt; tag</div></div>
-        <p class="pj-pdesc"><span class="edit">Add a deeper description — what you built, how it works, and what you learned.</span></p>
-      </div>
-    </article>
-
-    <article class="pj reveal">
-      <div class="pj-top"><div class="spec">±1<em>mm</em></div><div class="fig">FIG.04</div></div>
-      <div class="cap">calibrated across 4.7 – 123.3 mm</div>
-      <h3>Digital Caliper</h3>
-      <p>An ESP32 prototype that emulates a digital caliper — a slide potentiometer read through the 12-bit ADC, mapped to millimetres with a calibration curve, and rendered live on an SSD1306 OLED over I²C.</p>
-      <div class="tags"><span>ESP32</span><span>C++</span><span>I²C</span><span>Embedded</span></div>
-      <button class="pj-toggle" aria-expanded="false"><span class="pj-lbl">EXPAND</span> <span class="arr">▾</span></button>
-      <div class="pj-panel">
-        <div class="pj-img"><div class="img-ph">[ Add project image ]<br>Replace this div with an &lt;img&gt; tag</div></div>
-        <p class="pj-pdesc"><span class="edit">Add a deeper description — what you built, how it works, and what you learned.</span></p>
-      </div>
-    </article>
-  </div>
-
-  <div class="pj-more reveal">
-    <div class="pm">
-      <div class="pm-header"><span class="pm-n">Maze Runner</span><span class="pm-d">DFS search-and-rescue robot · 67% success · C, sensors</span><span class="pm-arr">▾</span></div>
-      <div class="pm-panel"><div class="pm-inner">
-        <div class="pj-img"><div class="img-ph">[ Add project image ]</div></div>
-        <p class="pj-pdesc"><span class="edit">Add a description of this project.</span></p>
-      </div></div>
+      <article class="pj" data-flip>
+        <h3>Digital Caliper</h3>
+        <p class="spec">±1 mm, calibrated from 4.7 to 123.3 mm</p>
+        <p class="txt">An ESP32 prototype that emulates a digital caliper: a slide potentiometer read through the 12-bit ADC, mapped to millimetres with a calibration curve, and rendered live on an SSD1306 OLED over I²C.</p>
+        <p class="with">ESP32, C++, I²C, embedded</p>
+        <button class="more" type="button" aria-expanded="false" aria-controls="b-caliper"><span>Show more</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pj-body" id="b-caliper">
+          <div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AaKZgvsBDMXEyVNRRevm5f369AIA/P/+/gIQ7u3Vy9HT1dfy8fIJGSbF3PgGChT59/gC8d/fPhYH/vz78e7t7PYA9wEK8vgD9fj9AisrIu35/AQCAezt7fHr8QoD/w8K/wYEAAPw8fTX4+bp9vsVEQ4KCwXh4OEeFAYFAv4C0+vvDR0ZDAoJAf/4Egn0EgTv6+nlBAUGGxxRS5moziMAAAAASUVORK5CYII=)"><img class="real" loading="lazy" src="project_dc1.jpg" alt="Hand holding a 3D-printed caliper wired to an ESP32 breadboard with a small OLED readout"></div>
+          <p data-todo>What you built, how it works, and what you learned.</p>
+        </div>
+      </article>
     </div>
-    <div class="pm">
-      <div class="pm-header"><span class="pm-n">Suspension Mount</span><span class="pm-d">FEA-driven scooter mount · FOS &gt; 2 · 10ga CRS</span><span class="pm-arr">▾</span></div>
-      <div class="pm-panel"><div class="pm-inner">
-        <div class="pj-img"><div class="img-ph">[ Add project image ]</div></div>
-        <p class="pj-pdesc"><span class="edit">Add a description of this project.</span></p>
-      </div></div>
-    </div>
-    <div class="pm">
-      <div class="pm-header"><span class="pm-n">Spring-Loaded Part Clamp</span><span class="pm-d">Passive OD clamp · &lt;3g hold · FDM prototyped</span><span class="pm-arr">▾</span></div>
-      <div class="pm-panel"><div class="pm-inner">
-        <div class="pj-img"><div class="img-ph">[ Add project image ]</div></div>
-        <p class="pj-pdesc"><span class="edit">Add a description of this project.</span></p>
-      </div></div>
-    </div>
-    <div class="pm">
-      <div class="pm-header"><span class="pm-n">4-Pin Gauge Mount</span><span class="pm-d">3-axis adjustable jig · −22% cycle, −50% error</span><span class="pm-arr">▾</span></div>
-      <div class="pm-panel"><div class="pm-inner">
-        <div class="pj-img"><div class="img-ph">[ Add project image ]</div></div>
-        <p class="pj-pdesc"><span class="edit">Add a description of this project.</span></p>
-      </div></div>
+
+    <div class="pj-more">
+      <article class="pm" data-flip>
+        <button class="pm-head" type="button" aria-expanded="false" aria-controls="b-maze"><span class="n">Maze Runner</span><span class="d muted">Search-and-rescue robot using depth-first search, 67% success</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pj-body" id="b-maze">
+          <div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AVZTVhUJ+QIE+Qb7Avjp7fgFDQ0yK/8I+QJNLiXu4f3P7SACEjA1S1z6FiMnEfkqFBwDHio/2fsh5dLJ7/foIygh9fHu8Orj9ubqA30XEy8H5vQQDCwxLtzc3BcXGN/BzyT9/wLjKgnaEPglGhAdITnf5PAFBP9YTk8jBRIDXyQmHusAC9rjDRIUL1FQPkE+IEBC5fzwYmtAOLZu55kAAAAASUVORK5CYII=)"><img class="real" loading="lazy" src="project_mr1.jpg" alt="Maze Runner robot with black parallel grippers on a red and white maze floor"></div>
+          <p data-todo>Add a description of this project.</p>
+        </div>
+      </article>
+      <article class="pm" data-flip>
+        <button class="pm-head" type="button" aria-expanded="false" aria-controls="b-susp"><span class="n">Suspension Mount</span><span class="d muted">FEA-driven scooter mount, FOS over 2, 10-gauge steel</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pj-body" id="b-susp"><p data-todo>Add a description of this project.</p></div>
+      </article>
+      <article class="pm" data-flip>
+        <button class="pm-head" type="button" aria-expanded="false" aria-controls="b-clamp"><span class="n">Spring-Loaded Part Clamp</span><span class="d muted">Passive OD clamp, holds under 3g, FDM prototyped</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pj-body" id="b-clamp"><p data-todo>Add a description of this project.</p></div>
+      </article>
+      <article class="pm" data-flip>
+        <button class="pm-head" type="button" aria-expanded="false" aria-controls="b-gauge"><span class="n">4-Pin Gauge Mount</span><span class="d muted">3-axis adjustable jig, 22% faster cycle, 50% less operator error</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pj-body" id="b-gauge"><p data-todo>Add a description of this project.</p></div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ===================== EDUCATION ===================== -->
-<section class="sheet wrap" id="education">
-  <div class="sheet-head reveal">
-    <span class="sheet-id">A.03</span>
-    <h2 class="sheet-title">Education</h2>
-    <span class="sheet-note">credentials + stack</span>
-  </div>
-
-  <div class="edu-grid">
-    <div class="panel reveal">
-      <div class="lbl">Degree</div>
-      <div class="edu-school">University of Waterloo</div>
-      <div class="edu-deg">BASc (Honours) Mechatronics Engineering — Computing &amp; AI options</div>
-      <div class="edu-meta"><span>Sep 2023 — May 2028</span><span class="gpa">4.0 GPA</span></div>
-      <div class="cert">
-        <span class="badge">CSWP</span>
-        <a href="https://cv.virtualtester.com/qr/?b=SLDWRKS&i=C-H2U8XV96ST" target="_blank" rel="noopener">Certified SolidWorks Professional — verify ↗</a>
+<!-- ═════════ EDUCATION ═════════ -->
+<section id="education" data-flip>
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="edu">
+      <div>
+        <h3>University of Waterloo</h3>
+        <p class="muted" style="margin-top:10px">BASc (Honours) Mechatronics Engineering, with Computing and AI options</p>
+        <dl>
+          <div><dt>Dates</dt><dd class="tnum">Sep 2023 to May 2028</dd></div>
+          <div><dt>GPA</dt><dd>4.0</dd></div>
+          <div><dt>SolidWorks</dt><dd><a class="link" href="https://cv.virtualtester.com/qr/?b=SLDWRKS&amp;i=C-H2U8XV96ST" target="_blank" rel="noopener">Certified Professional (CSWP)</a></dd></div>
+        </dl>
+      </div>
+      <div class="stack">
+        <div><h4>Mechanical</h4><p>SolidWorks (CAD/FEA/PLM), GD&amp;T, DFM/A, RCA, tolerance analysis, 3D printing, machining</p></div>
+        <div><h4>Hardware and embedded</h4><p>Raspberry Pi, Arduino, STM32, ESP32, I²C, SPI, UART, soldering, spot welding, oscilloscope</p></div>
+        <div><h4>Software</h4><p>MATLAB, C, C++, Python, VHDL, ROS2, Linux, Bash, Git, Altium, Jira</p></div>
       </div>
     </div>
 
-    <div class="panel skills reveal">
-      <div class="lbl">Technical Stack</div>
-      <div class="grp">
-        <div class="gt">Mechanical</div>
-        <div class="gl"><span>SolidWorks (CAD/FEA/PLM)</span><span>GD&amp;T</span><span>DFM/A</span><span>RCA</span><span>Tolerance Analysis</span><span>3D Printing</span><span>Machining</span></div>
-      </div>
-      <div class="grp">
-        <div class="gt">Hardware &amp; Embedded</div>
-        <div class="gl"><span>Raspberry Pi</span><span>Arduino</span><span>STM32</span><span>ESP32</span><span>I²C</span><span>SPI</span><span>UART</span><span>Soldering</span><span>Spot Welding</span><span>Oscilloscope</span></div>
-      </div>
-      <div class="grp">
-        <div class="gt">Software</div>
-        <div class="gl"><span>MATLAB</span><span>C</span><span>C++</span><span>Python</span><span>VHDL</span><span>ROS2</span><span>Linux</span><span>Bash</span><span>Git</span><span>Altium</span><span>Jira</span></div>
-      </div>
+    <!-- Awards: these three titles were placeholders. Put the real ones in, then delete data-todo from this div. -->
+    <div class="awards" data-todo>
+      <h3>Awards</h3>
+      <ul>
+        <li><b>Term Distinction</b><br><span class="muted">2023 to 2026. Add a short note about this award.</span></li>
+        <li><b>Entrance Scholarship</b><br><span class="muted">2023. Add a short note about this scholarship.</span></li>
+        <li><b>Design Competition</b><br><span class="muted">Year. Add a placement, or remove this one.</span></li>
+      </ul>
     </div>
-  </div>
-
-  <!-- AWARDS -->
-  <div class="sheet-head reveal" style="margin-top:60px;margin-bottom:28px">
-    <span class="sheet-id">A.03.1</span>
-    <h2 class="sheet-title" style="font-size:clamp(22px,3vw,30px)">Awards</h2>
-  </div>
-  <div class="awards">
-    <div class="award"><div class="yr">2023 — 2026</div><div class="nm">Term Distinction</div><div class="ds"><span class="edit">Add a short note about this award.</span></div></div>
-    <div class="award"><div class="yr">2023</div><div class="nm">Entrance Scholarship</div><div class="ds"><span class="edit">Add a short note about this scholarship.</span></div></div>
-    <div class="award"><div class="yr">YYYY</div><div class="nm">Design Competition</div><div class="ds"><span class="edit">Add a competition placement, or replace this card.</span></div></div>
   </div>
 </section>
 
-<!-- ===================== OFF THE CLOCK ===================== -->
-<section class="sheet wrap" id="off">
-  <div class="sheet-head reveal">
-    <span class="sheet-id">A.04</span>
-    <h2 class="sheet-title">Off the Clock</h2>
-    <span class="sheet-note">climbing / food / music / faith</span>
-  </div>
+<!-- ═════════ OFF THE CLOCK ═════════ -->
+<section id="off" data-flip>
+  <div class="wrap">
+    <h2>Off the clock</h2>
+    <div class="off">
+      <div class="dial">
+        <svg class="ring" viewBox="-114 -114 228 228" aria-hidden="true"><g></g><path d="M-8 -124h16L0 -111z"/></svg>
+        <div role="tablist" aria-label="Interests">
+          <button class="gond" type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true">Climbing</button>
+          <button class="gond" type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Food</button>
+          <button class="gond" type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Music</button>
+          <button class="gond" type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Faith</button>
+        </div>
+        <div class="hub">
+          <button type="button" data-step="-1" aria-label="Previous interest"><svg viewBox="0 0 16 16"><path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" data-step="1" aria-label="Next interest"><svg viewBox="0 0 16 16"><path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
 
-  <!-- CLIMBING -->
-  <div class="block reveal">
-    <div class="block-kick">Climbing <span class="ln"></span></div>
-    <div class="block-title">On the Wall</div>
-    <p class="block-sub">Projects, sends, and the occasional spectacular fall. Tap a clip for sound.</p>
-    <div class="reels">
-      <div class="reel">
-        <video src="climb-1.mp4" poster="climb-1.jpg" muted loop playsinline preload="metadata"></video>
-        <div class="rcap"><span>// send 01</span><span class="snd" aria-label="Toggle sound">♪</span></div>
-      </div>
-      <div class="reel">
-        <video src="climb-2.mp4" poster="climb-2.jpg" muted loop playsinline preload="metadata"></video>
-        <div class="rcap"><span>// send 02</span><span class="snd" aria-label="Toggle sound">♪</span></div>
-      </div>
-      <div class="reel">
-        <video src="climb-3.mp4" poster="climb-3.jpg" muted loop playsinline preload="metadata"></video>
-        <div class="rcap"><span>// send 03</span><span class="snd" aria-label="Toggle sound">♪</span></div>
-      </div>
-    </div>
-  </div>
+      <div class="stage">
+        <div class="panel live" role="tabpanel" id="p0" aria-labelledby="t0">
+          <h3>On the wall</h3>
+          <p>Projects, sends, and the occasional spectacular fall. Tap a clip to pause it.</p>
+          <div class="reels">
+            <div class="reel"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAKCAIAAAAYbLhkAAAAwElEQVR42gXBPQ/BQBgAYN6+nFYTSbUSKREDgrDUxyD+pl9itJuYiEhELFRoVOqcq9M7z5Oez8bLYztRkNOtLBKIIwD8KsHTSvvQ9/XsS8kxphRTLKDEkIzG4AcR6jmhwYtRUwE3CKnXG9CrtCwDwseT6Lo38Lp9DyP+JsSu1Zx2szocTcWPQQj+ar24Xk6lslt0bMd2NbcyuUdWLAt+wLa7w2Z/wNunY5SUYvTFk/B4Fl+BABI0NPOm+CVoZqSUfzG3XZXMcdpvAAAAAElFTkSuQmCC)"><video class="real" src="climb-1.mp4" poster="climb-1.jpg" muted loop playsinline preload="none"></video><button class="tap" type="button" aria-label="Play clip 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div>
+              <button class="snd" type="button" role="switch" aria-checked="false" aria-label="Sound for clip 1"><span>Sound</span><span class="sw"><i></i></span></button></div>
+            <div class="reel"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAKCAIAAAAYbLhkAAAAyUlEQVR42gG+AEH/AZaQlwn/8vr/9AYAAdLX4dji6wT4+vT5BwL98PgHAQAaFgsLCgwE7e3x/P75Bv/+CP77AAD6Mi4qAiUW6gD89PT59vj79woUGBQgIgInJxZLNPn18vPV3OUZHR0PFxwCwNgEEhHwEgLSAgL7ERca/AMJBODj/739EgsODhP6/+jt9hEc/wFtbHjx8/js7ez6+fYICAQTFBIE+vj3BgH4FQ4E+/wK/Pz88+7sBO/s6QECAfz7+vv8/Pv7+wQEA7h6YfTjKwZ8AAAAAElFTkSuQmCC)"><video class="real" src="climb-2.mp4" poster="climb-2.jpg" muted loop playsinline preload="none"></video><button class="tap" type="button" aria-label="Play clip 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div>
+              <button class="snd" type="button" role="switch" aria-checked="false" aria-label="Sound for clip 2"><span>Sound</span><span class="sw"><i></i></span></button></div>
+            <div class="reel"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAKCAIAAAAYbLhkAAAAwUlEQVR42gXBy0oCURgA4PNfzqV/LiCGqHvNlctAIaEggnrOHiPCB2jTNhwvi0S0yHGUydOc6ftgcvNkjWm3W1eDXqPRJNR8fzsk1E7kQmxVHfNDyVUVOi3b73e8r7W2SimYZ4vT8ev97YWIjXUIwN1uc70ujZPN5jOWKIRAzkbBF4tstlou8/y0236TsZK632K/i5OIEcQZTpL4ejQWEUSl6hoR+fHhrgyXxc9ZKfjzXjPxdPr6kT0zEQDUKqRp+g9f7ETZzrI6ZAAAAABJRU5ErkJggg==)"><video class="real" src="climb-3.mp4" poster="climb-3.jpg" muted loop playsinline preload="none"></video><button class="tap" type="button" aria-label="Play clip 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div>
+              <button class="snd" type="button" role="switch" aria-checked="false" aria-label="Sound for clip 3"><span>Sound</span><span class="sw"><i></i></span></button></div>
+          </div>
+        </div>
 
-  <!-- BELI -->
-  <div class="block reveal">
-    <div class="block-kick">Beli <span class="ln"></span></div>
-    <div class="block-title">Food, Ranked</div>
-    <p class="block-sub">An ongoing, deeply scientific leaderboard of where to eat.</p>
-    <div class="beli">
-      <div class="beli-row"><span class="rk">1</span><div><div class="pl">Restaurant Name</div><div class="ct">Neighbourhood, City</div></div><span class="sc">9.8</span></div>
-      <div class="beli-row"><span class="rk">2</span><div><div class="pl">Restaurant Name</div><div class="ct">Neighbourhood, City</div></div><span class="sc">9.5</span></div>
-      <div class="beli-row"><span class="rk">3</span><div><div class="pl">Restaurant Name</div><div class="ct">Neighbourhood, City</div></div><span class="sc">9.3</span></div>
-      <div class="beli-row"><span class="rk">4</span><div><div class="pl">Restaurant Name</div><div class="ct">Neighbourhood, City</div></div><span class="sc">9.1</span></div>
-    </div>
-    <a class="tlink" href="https://beliapp.co/app/zachb_" target="_blank" rel="noopener">View full Beli profile ↗</a>
-  </div>
+        <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+          <h3>Food, ranked</h3>
+          <p>An ongoing, deeply scientific leaderboard of where to eat.</p>
+          <!-- Reads beli.json (same folder). Edit that file and the board updates; if it is empty, only the link below shows. -->
+          <div class="board" hidden><div class="seg" role="tablist" aria-label="Beli lists" hidden></div><ol></ol><p class="asof muted"></p></div>
+          <a class="big only" href="https://beliapp.co/app/zachb_" target="_blank" rel="noopener"><strong>zachb_ on Beli</strong><span class="muted">See the full rankings</span></a>
+        </div>
 
-  <!-- MUSIC -->
-  <div class="block reveal">
-    <div class="block-kick">Music <span class="ln"></span></div>
-    <div class="block-title">In the Headphones</div>
-    <p class="block-sub">What's playing while I'm modeling parts or warming up on the wall.</p>
-    <div class="music-grid">
-      <div class="embed-slot">
-        <iframe src="https://open.spotify.com/embed/playlist/3bd5Ddv1iiFweep4hHEPPJ?utm_source=generator&theme=0" height="352" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-      </div>
-      <div class="rotation">
-        <div class="rt-h">On Rotation</div>
-        <div class="rot-row"><span class="ar">Artist / Album</span><span class="al">genre</span></div>
-        <div class="rot-row"><span class="ar">Artist / Album</span><span class="al">genre</span></div>
-        <div class="rot-row"><span class="ar">Artist / Album</span><span class="al">genre</span></div>
-        <div class="rot-row"><span class="ar">Artist / Album</span><span class="al">genre</span></div>
-      </div>
-    </div>
-  </div>
+        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+          <h3>In the headphones</h3>
+          <p>What's playing while I'm modeling parts or warming up on the wall.</p>
+          <div class="ph player" data-spotify="https://open.spotify.com/embed/playlist/3bd5Ddv1iiFweep4hHEPPJ?utm_source=generator&amp;theme=0"><div class="bones" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+          <p><a class="link" href="https://open.spotify.com/playlist/3bd5Ddv1iiFweep4hHEPPJ" target="_blank" rel="noopener">Open the playlist in Spotify</a></p>
+          <p data-todo>On rotation: list a few artists or albums here.</p>
+        </div>
 
-  <!-- FAITH -->
-  <div class="block reveal">
-    <div class="block-kick">Faith <span class="ln"></span></div>
-    <div class="block-title">What I'm Reading</div>
-    <p class="block-sub">Christian books worth your time.</p>
-    <div class="recs">
-      <div class="rec reveal">
-        <div class="rt">Book</div>
-        <h4>Crazy Love</h4>
-        <div class="au">Francis Chan</div>
-        <p><span class="edit">Write your own thoughts on this book here.</span></p>
-      </div>
-      <div class="rec reveal">
-        <div class="rt">Book</div>
-        <h4>The Great Divorce</h4>
-        <div class="au">C. S. Lewis</div>
-        <p><span class="edit">Write your own thoughts on this book here.</span></p>
-      </div>
-      <div class="rec reveal">
-        <div class="rt">Add one</div>
-        <h4>Your Next Pick</h4>
-        <div class="au">Author</div>
-        <p><span class="edit">Add a third recommendation, or delete this card.</span></p>
+        <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
+          <h3>What I'm reading</h3>
+          <p>Christian books worth your time.</p>
+          <div class="big"><strong>Crazy Love</strong><span class="muted">Francis Chan</span><p data-todo>Your own thoughts on this book.</p></div>
+          <div class="big"><strong>The Great Divorce</strong><span class="muted">C. S. Lewis</span><p data-todo>Your own thoughts on this book.</p></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===================== CONTACT ===================== -->
-<section class="contact wrap" id="contact">
-  <div class="reveal">
-    <h2>Let's build<br><span class="o">something.</span></h2>
-    <p class="sub">Open to conversations about hardware, automation, and anything that has to move precisely.</p>
-    <div class="links">
-      <a href="mailto:zachary.barandino@uwaterloo.ca">zachary.barandino@uwaterloo.ca<span></span></a>
-      <a href="https://www.linkedin.com/in/zachary-barandino/" target="_blank" rel="noopener">LinkedIn ↗<span></span></a>
+<!-- ═════════ CONTACT ═════════ -->
+<section id="contact" data-flip>
+  <div class="wrap">
+    <h2 class="big-line">Let's build<br>something.</h2>
+    <p class="role">Open to conversations about hardware, automation, and anything that has to move precisely.</p>
+    <div class="cta">
+      <a class="mag" href="mailto:zachary.barandino@uwaterloo.ca"><span>Email me</span></a>
+      <a class="link" href="https://www.linkedin.com/in/zachary-barandino/" target="_blank" rel="noopener">LinkedIn</a>
+      <span class="muted">zachary.barandino@uwaterloo.ca</span>
     </div>
   </div>
 </section>
+</main>
 
-<footer>
-  <div class="foot">
-    <span>ZACHARY BARANDINO — MECHATRONICS — UNIVERSITY OF WATERLOO</span>
-    <span>© 2026 · SHEET A.00–A.04</span>
-  </div>
-</footer>
+<footer data-flip><div class="wrap"><span>Zachary Barandino, © 2026</span><button class="motion" type="button" role="switch" aria-checked="true"><span>Animations</span><span class="sw"><i></i></span></button></div></footer>
 
 <script>
-(function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const rm = { get matches() { return document.documentElement.classList.contains('calm'); } };
+const css = getComputedStyle(document.documentElement);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-  // Scroll reveal
-  var els = document.querySelectorAll('.reveal');
-  if(reduce || !('IntersectionObserver' in window)){
-    els.forEach(function(e){e.classList.add('in')});
-  } else {
-    document.querySelectorAll('.pj-grid, .awards, .recs, .reels, .xp').forEach(function(g){
-      g.querySelectorAll('.reveal').forEach(function(el,i){ el.dataset.d = i*60; });
-    });
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){
-          en.target.style.transitionDelay = (en.target.dataset.d || 0) + 'ms';
-          en.target.classList.add('in');
-          io.unobserve(en.target);
-        }
-      });
-    },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
-    els.forEach(function(e){io.observe(e)});
+/* ── Spring engine ────────────────────────────────────────────────
+   One shared loop, fixed 240 Hz steps, so motion is the same on a
+   60 Hz laptop and a 120 Hz phone. Springs keep their velocity when
+   retargeted, which is why interrupting any of these feels natural. */
+class Spring {
+  constructor(x, k, z) { this.x = this.to = x; this.v = 0; this.tune(k, z); }
+  tune(k, z) { this.k = k; this.c = 2 * z * Math.sqrt(k); return this; }
+  step(h) { this.v += (-this.k * (this.x - this.to) - this.c * this.v) * h; this.x += this.v * h; }
+  get done() { return Math.abs(this.x - this.to) < .02 && Math.abs(this.v) < .3; }
+  snap(x = this.to) { this.x = this.to = x; this.v = 0; }
+}
+const live = new Set(); let raf = 0, last = 0;
+function run(sim) { live.add(sim); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+function tick(t) {
+  const n = clamp(Math.round((t - last) / 1000 * 240), 1, 12); last = t;
+  for (const s of [...live]) {
+    for (let i = 0; i < n; i++) s.step(1 / 240);
+    if (s.idle()) { live.delete(s); s.rest && s.rest(); }
+    s.draw();
   }
+  raf = live.size ? requestAnimationFrame(tick) : 0;
+}
 
-  // Climbing reels: play only when in view; tap to toggle sound
-  var vids = document.querySelectorAll('.reel video');
-  if(reduce){
-    vids.forEach(function(v){ v.setAttribute('controls',''); });
-  } else if('IntersectionObserver' in window){
-    var vio = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        var v = en.target;
-        if(en.isIntersecting){ v.play().catch(function(){}); }
-        else { v.pause(); }
-      });
-    },{threshold:.4});
-    vids.forEach(function(v){ vio.observe(v); });
+/* Two edges, two springs. The leading edge is stiff, the trailing edge is
+   loose, so the shape stretches mid-move and squashes as it lands.
+   Drives both the nav pill (4) and the sound switches (1). */
+class Glide {
+  constructor(draw, lead, trail) { this.l = new Spring(0, 1, 1); this.r = new Spring(0, 1, 1); this.draw = () => draw(this.l.x, this.r.x); this.p = [lead, trail]; }
+  to(l, r, jump) {
+    const right = l + r > this.l.to + this.r.to, [lead, trail] = this.p;
+    this.r.tune(...(right ? lead : trail)); this.l.tune(...(right ? trail : lead));
+    this.l.to = l; this.r.to = r;
+    if (jump || rm.matches) { this.l.snap(); this.r.snap(); this.draw(); } else run(this);
   }
-  document.querySelectorAll('.reel').forEach(function(reel){
-    var v = reel.querySelector('video');
-    var btn = reel.querySelector('.snd');
-    function toggle(){ v.muted = !v.muted; if(!v.muted){ v.play().catch(function(){}); } btn.style.background = v.muted ? '' : 'rgba(255,255,255,.3)'; }
-    reel.addEventListener('click', toggle);
-  });
+  step(h) { this.l.step(h); this.r.step(h); }
+  idle() { return this.l.done && this.r.done; }
+  rest() { this.l.snap(); this.r.snap(); }
+}
 
-  // Expandable project cards
-  document.querySelectorAll('.pj-toggle').forEach(function(btn){
-    btn.addEventListener('click', function(e){
-      e.stopPropagation();
-      var pj = btn.closest('.pj');
-      var isOpen = pj.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(isOpen));
-      btn.querySelector('.pj-lbl').textContent = isOpen ? 'COLLAPSE' : 'EXPAND';
-    });
-  });
+/* A knob in a track: used by the sound switches and the Animations switches. */
+function makeSwitch(knob, W = 46, S = 20, P = 3) {
+  const g = new Glide((l, r) => { const pinch = clamp((r - l - S) * .16, -1.6, 3); knob.style.clipPath = `inset(${P + pinch}px ${W - r}px ${P + pinch}px ${l}px round 99px)`; }, [900, .74], [250, .64]);
+  g.to(P, P + S, true);
+  return (on, jump) => on ? g.to(W - P - S, W - P, jump) : g.to(P, P + S, jump);
+}
 
-  // Expandable minor project rows
-  document.querySelectorAll('.pm-header').forEach(function(header){
-    header.addEventListener('click', function(){
-      header.closest('.pm').classList.toggle('open');
-    });
+/* ── 1 + 4. Top bar ─────────────────────────────────────────────────
+   The pill squashes thin while it stretches and bulges as it lands. Its
+   momentum also pushes the bar itself, which leans, flattens and springs back. */
+const track = $('.track'), items = $$('.track > ul > li'), links = items.map(li => $('a', li)), ids = links.map(a => a.hash.slice(1));
+const PAD = 5, root = document.documentElement;
+const over = document.createElement('div'), ghost = document.createElement('div');   // over: same labels, inverted, seen only inside the pill
+over.className = 'track-on'; ghost.className = 'ghost'; over.setAttribute('aria-hidden', 'true');
+over.innerHTML = '<ul>' + items.map((li, i) => `<li class="${li.className}"><span class="t">${links[i].textContent}</span>${$('.chev', li)?.outerHTML || ''}</li>`).join('') + '</ul>';
+track.prepend(ghost); track.append(over);
+const overItems = $$('li', over);
+const squash = (el, g, amt) => (l, r) => {
+  const W = track.offsetWidth, want = g().r.to - g().l.to, short = Math.max(0, want - 10 - (r - l)) / 2;
+  const thin = clamp((r - l - want) * amt, -3, 9); l = Math.max(2, l - short); r = Math.min(W - 2, r + short);   // stay inside the bar and around the label
+  el.style.clipPath = `inset(${PAD + thin}px ${W - r}px ${PAD + thin}px ${l}px round 99px)`;
+};
+const pill = new Glide(squash(over, () => pill, .07), [560, .76], [150, .74]);
+const hover = new Glide(squash(ghost, () => hover, .06), [700, .8], [260, .68]);
+const lean = new Spring(0, 280, .42);
+const bar = {
+  step(h) { lean.to = live.has(pill) ? clamp((pill.l.v + pill.r.v) * .0024, -9, 9) : 0; lean.step(h); },
+  idle: () => !live.has(pill) && lean.done, rest() { lean.snap(0); },
+  draw() { const a = Math.abs(lean.x); track.style.transform = a ? `translateX(${lean.x.toFixed(2)}px) scale(${(1 + a * .0035).toFixed(4)}, ${(1 - a * .0085).toFixed(4)})` : ''; }
+};
+const box = i => [items[i].offsetLeft, items[i].offsetLeft + items[i].offsetWidth];
+let section = null, lock = 0;
+function setSection(id, jump) {
+  if (id === section && !jump) return;
+  const first = !section; section = id;
+  links.forEach((a, i) => ids[i] === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  over.classList.toggle('on', !!id);
+  if (!id) return;
+  root.style.setProperty('--accent', `var(--acc-${id})`);
+  if (!track.offsetWidth) return;
+  const [l, r] = box(ids.indexOf(id));
+  if (first && !jump) { const c = (l + r) / 2; pill.to(c - 12, c + 12, true); }       // first appearance: opens from a dot
+  pill.to(l, r, jump);
+  if (!jump && !rm.matches) run(bar);
+}
+function spy() {
+  if (lock) return;
+  const mid = innerHeight * .42; let cur = null;
+  for (const id of ids) if ($('#' + id).getBoundingClientRect().top <= mid) cur = id;
+  if (innerHeight + scrollY >= root.scrollHeight - 4) cur = ids[ids.length - 1];
+  setSection(cur);
+}
+const unlock = () => { clearTimeout(lock); lock = 0; spy(); };
+function headFor(id) { clearTimeout(lock); lock = 0; setSection(id); lock = setTimeout(unlock, 1400); }  // go straight there, don't stop at every section on the way
+links.forEach((a, i) => a.addEventListener('click', () => headFor(ids[i])));
+addEventListener('scrollend', () => lock && unlock());
+let spyRaf = 0;
+addEventListener('scroll', () => { spyRaf ||= requestAnimationFrame(() => { spyRaf = 0; spy(); }); }, { passive: true });
+const remeasure = () => section && setSection(section, true);
+addEventListener('resize', remeasure); document.fonts?.ready.then(remeasure);
+items.forEach((li, i) => li.addEventListener('pointerenter', e => {
+  if (e.pointerType !== 'mouse') return;
+  const [l, r] = box(i), c = (l + r) / 2;
+  if (!ghost.classList.contains('on')) hover.to(c - 14, c + 14, true);
+  ghost.classList.add('on'); hover.to(l, r);
+}));
+track.addEventListener('pointerleave', () => { const c = (hover.l.to + hover.r.to) / 2; ghost.classList.remove('on'); hover.to(c - 14, c + 14); });
+spy();
+
+/* ── 7. Origin-aware menus ──────────────────────────────────────────
+   Every menu starts at the size and position of the thing that opened it,
+   grows out of it on a spring, and folds back into it. */
+function play(el, frames, duration, ease) {
+  const easing = ease.startsWith('--') ? css.getPropertyValue(ease).trim() : ease;
+  try { return el.animate(frames, { duration, easing, fill: 'both' }); }
+  catch { return el.animate(frames, { duration, easing: 'cubic-bezier(.2,.9,.3,1.1)', fill: 'both' }); }
+}
+const pops = [];
+class Pop {
+  constructor(btn, el, from, onState) { Object.assign(this, { btn, el, from, onState, open: false, anim: null, viaHover: false }); pops.push(this); }
+  set(open, refocus) {
+    if (this.open === open) return; this.open = open;
+    if (open) pops.forEach(p => p !== this && p.set(false));
+    const { btn, el } = this; btn.setAttribute('aria-expanded', open); this.onState?.(open); el.hidden = false;
+    const w = el.offsetWidth, h = el.offsetHeight, f = this.from;
+    let fx = f.offsetLeft, fy = f.offsetTop; if (track.contains(f)) { fx += track.offsetLeft; fy += track.offsetTop; }
+    const cx = fx + f.offsetWidth / 2, cy = fy + f.offsetHeight / 2;
+    if (track.contains(f)) el.style.left = clamp(cx - w / 2, 12, $('.nav').offsetWidth - w - 12) + 'px';
+    el.style.transformOrigin = `${cx - el.offsetLeft}px ${cy - el.offsetTop}px`;
+    const running = this.anim?.playState === 'running', now = getComputedStyle(el), at = { transform: now.transform, opacity: now.opacity };
+    this.anim?.cancel();
+    const shut = { transform: `scale(${(f.offsetWidth / w).toFixed(3)}, ${(f.offsetHeight / h).toFixed(3)})`, opacity: 0 }, full = { transform: 'scale(1)', opacity: 1 };
+    const start = running ? at : open ? shut : full;
+    const k = rm.matches ? [{ opacity: open ? 0 : 1 }, { opacity: open ? 1 : 0 }] : open ? [start, { opacity: 1, offset: .16 }, full] : [start, { opacity: 1, offset: .7 }, shut];
+    const a = this.anim = play(el, k, rm.matches ? 90 : open ? 440 : 230, open ? '--spring' : 'cubic-bezier(.45,0,.75,.45)');
+    if (!open) a.onfinish = () => { el.hidden = true; a.cancel(); };
+    if (!open && refocus) btn.focus();
+  }
+}
+const mb = $('.menu-btn'), phone = new Pop(mb, $('#menu'), mb, o => $('span', mb).textContent = o ? 'Close' : 'Menu');
+mb.addEventListener('click', () => phone.set(!phone.open));
+$$('#menu a').forEach(a => a.addEventListener('click', () => { phone.set(false); headFor(a.hash.slice(1)); }));
+// fill the top-bar menus from the page itself, so they never go out of date
+const fill = (id, sec, els, act) => $(id).append(...els.map((el, i) => {
+  const a = document.createElement('a'); el.id ||= sec + '-' + (i + 1); a.href = '#' + (act ? sec : el.id);
+  a.textContent = ($('h3, .n', el) || el).textContent.trim();
+  a.addEventListener('click', () => { act?.(i); pops.forEach(p => p.set(false)); headFor(sec); }); return a;
+}));
+fill('#s-work', 'work', $$('.xp > li')); fill('#s-projects', 'projects', $$('.pj, .pm')); fill('#s-off', 'off', $$('.gond'), i => choose(i));
+items.forEach((li, i) => {
+  const btn = $('.drop', li); if (!btn) return;
+  const el = $('#' + btn.getAttribute('aria-controls')), p = new Pop(btn, el, li, o => { li.classList.toggle('open', o); overItems[i].classList.toggle('open', o); });
+  let t = 0; const soon = (open, ms) => { clearTimeout(t); t = setTimeout(() => { if (open && !p.open) p.viaHover = true; p.set(open); }, ms); };
+  for (const z of [li, el]) {
+    z.addEventListener('pointerenter', e => e.pointerType === 'mouse' && (z === li ? soon(true, 70) : clearTimeout(t)));
+    z.addEventListener('pointerleave', e => e.pointerType === 'mouse' && soon(false, 160));
+  }
+  btn.addEventListener('click', e => { clearTimeout(t); if (p.open && p.viaHover && e.detail) { p.viaHover = false; return; } p.viaHover = false; p.set(!p.open); if (p.open && !e.detail) $('a', el).focus(); });
+  el.addEventListener('keydown', e => {
+    const a = $$('a', el), n = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!n) return;
+    e.preventDefault(); a[(a.indexOf(document.activeElement) + n + a.length) % a.length].focus();
   });
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') pops.forEach(p => p.set(false, p.el.contains(document.activeElement))); });
+addEventListener('pointerdown', e => { if (!e.target.closest('.menu, .menu-btn, .track li')) pops.forEach(p => p.set(false)); });
+$('.nav').addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('.menu, .menu-btn, .drop')) pops.forEach(p => p.set(false)); });
+
+/* ── 5. Skeleton handoff ────────────────────────────────────────────
+   The placeholder is a few-pixel version of the real picture in a box of
+   the final size. When the picture is ready, the shimmer makes one last
+   pass and the real thing is uncovered along its edge. */
+function handoff(box, ready) {
+  let shown = box.classList.contains('loading');
+  const wait = setTimeout(() => { shown = true; box.classList.add('loading'); }, 60);   // cached? never flash a skeleton
+  return ready.then(() => {
+    clearTimeout(wait);
+    if (!shown) return;
+    box.classList.remove('loading');
+    if (rm.matches) return;
+    box.classList.add('handoff');
+    return new Promise(r => setTimeout(() => { box.classList.remove('handoff'); r(); }, 470));
+  });
+}
+const imgReady = im => im.complete && im.naturalWidth ? Promise.resolve() : new Promise(r => { im.onload = r; im.onerror = r; });
+$$('.hero .ph, .pj-body .ph').forEach(b => {
+  const im = $('img', b);
+  if (im.loading !== 'lazy') return handoff(b, imgReady(im));
+  b._load = () => { b._load = null; handoff(b, imgReady(im)); };
+});
+$$('.reel .ph').forEach(b => { const im = new Image(); im.src = $('video', b).poster; handoff(b, imgReady(im)); });
+const player = $('.player');
+function loadPlayer() {
+  if (!player.dataset.spotify) return;
+  const f = document.createElement('iframe');
+  f.className = 'real'; f.title = 'Spotify playlist'; f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+  const done = new Promise(r => f.onload = r);
+  f.src = player.dataset.spotify; player.dataset.spotify = '';
+  player.classList.add('loading'); player.append(f);
+  handoff(player, done).then(() => $('.bones', player).remove());
+}
+
+/* ── Show more ──────────────────────────────────────────────────────
+   The photo unfolds out of the button you pressed while everything below is
+   pushed down by its bottom edge. Transforms only; height is never animated. */
+const flips = $$('[data-flip]');
+function toggleBody(btn, body) {
+  const open = btn.getAttribute('aria-expanded') !== 'true', lab = btn.classList.contains('more') && $('span', btn);
+  [...flips].forEach(f => { f._a?.finish(); });
+  btn.setAttribute('aria-expanded', open); if (lab) lab.textContent = open ? 'Show less' : 'Show more';
+  const after = flips.filter(f => body.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING);
+  const tops = () => after.map(f => f.getBoundingClientRect().top + scrollY);
+  const y0 = tops(); body.hidden = !open; const y1 = tops();
+  if (open) $$('.ph', body).forEach(p => p._load && p._load());
+  if (rm.matches) return;
+  if (!open) body.hidden = false;                       // stay visible until it has been covered
+  const B = body.getBoundingClientRect(), b = $('.chev', btn).getBoundingClientRect(), ph = $('.ph', body), W = ph ? ph.offsetWidth : B.width;
+  const folded = { transform: `scale(${(40 / W).toFixed(3)}, .02)` }, flat = { transform: 'scale(1)' };
+  body.style.transformOrigin = `${clamp(b.left + 6 - B.left, 0, W)}px 0`; body.style.width = 'auto';
+  flips.push(body); const ba = body._a = play(body, open ? [folded, flat] : [flat, folded], 420, '--soft');
+  ba.finished.then(() => { if (!open) body.hidden = true; ba.cancel(); body._a = null; flips.splice(flips.indexOf(body), 1); }, () => {});
+  after.forEach((f, i) => {
+    const d = y1[i] - y0[i]; if (!d) return;
+    const a = f._a = play(f, open ? [{ transform: `translateY(${-d}px)` }, { transform: 'none' }] : [{ transform: 'none' }, { transform: `translateY(${d}px)` }], 420, '--soft');
+    a.finished.then(() => { if (!open) body.hidden = true; a.cancel(); f._a = null; }, () => {});
+  });
+  if (!open && !after.some((f, i) => y1[i] - y0[i])) body.hidden = true;
+}
+$$('.pj, .pm').forEach(card => {
+  const btn = $('.more, .pm-head', card), body = $('.pj-body', card), todo = root.classList.contains('todo');
+  body.hidden = true;
+  if ([...body.children].some(c => todo || !c.hasAttribute('data-todo'))) btn.addEventListener('click', () => toggleBody(btn, body));
+  else if (btn.classList.contains('more')) btn.remove();
+  else { const d = document.createElement('div'); d.className = 'pm-head'; d.append(...$$('.n,.d', btn)); btn.replaceWith(d); }
+});
+
+/* ── 9. Velocity tilt: the dial ─────────────────────────────────────
+   Drag it, flick it, tap a label, or use the arrow keys. Each label hangs
+   from the ring by a pin; how far it swings comes from how fast that pin is
+   moving sideways, through its own under-damped spring. */
+const dial = $('.dial'), gonds = $$('.gond'), panels = $$('.panel'), ticks = $('.ring g'), R = 104, N = gonds.length, STEP = 360 / N;
+for (let i = 0; i < 60; i++) {
+  const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'), d = i % (60 / N) === 0;
+  l.setAttribute('y1', -R); l.setAttribute('y2', -R + (d ? 0 : 7)); l.setAttribute('transform', `rotate(${i * 6})`);
+  if (!d) ticks.append(l);
+}
+const spin = new Spring(0, 120, .66), swing = gonds.map(() => new Spring(0, 250, .36)); let held = false, handV = 0;
+const wheel = {
+  step(h) {
+    if (!held) spin.step(h); else handV *= 1 - 9 * h;
+    const w = (held ? handV : spin.v) * Math.PI / 180;
+    swing.forEach((s, i) => { const f = (i * STEP + spin.x) * Math.PI / 180; s.to = rm.matches ? 0 : clamp(w * R * Math.cos(f) * .06, -40, 40); s.step(h); });
+  },
+  idle: () => !held && spin.done && swing.every(s => s.done),
+  rest() { spin.snap(); swing.forEach(s => s.snap(0)); },
+  draw() {
+    ticks.setAttribute('transform', `rotate(${spin.x.toFixed(2)})`);
+    gonds.forEach((g, i) => {
+      const f = (i * STEP + spin.x) * Math.PI / 180;
+      g.style.transform = `translate(calc(-50% + ${(R * Math.sin(f)).toFixed(2)}px), ${(-R * Math.cos(f)).toFixed(2)}px) rotate(${swing[i].x.toFixed(2)}deg)`;
+    });
+  }
+};
+wheel.draw();
+const mod = (a, n) => ((a % n) + n) % n;
+let shownTab = 0, wipe = null;
+function mark(i) { gonds.forEach((g, j) => { g.setAttribute('aria-selected', j === i); g.tabIndex = j === i ? 0 : -1; }); }
+function showPanel(i, dir) {
+  if (i === shownTab) return;
+  wipe?.finish();
+  const out = panels[shownTab], inn = panels[i]; shownTab = i;
+  inn.classList.add('live'); inn.inert = false; out.inert = true;
+  inn.style.zIndex = 1; out.style.zIndex = 0;
+  const end = () => { out.classList.remove('live'); inn.style.zIndex = ''; };
+  if (i === 2) loadPlayer();
+  if (i === 1) $('.board')._replay?.();
+  playClips();
+  if (rm.matches) return end();
+  // the new panel is uncovered in the direction the dial turned
+  const a = wipe = play(inn, [{ clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], 380, '--soft');
+  a.finished.then(() => { end(); a.cancel(); if (wipe === a) wipe = null; }, () => {});
+}
+panels.forEach((p, i) => p.inert = i > 0);
+function turnTo(angle) {                                 // angle: a multiple of STEP
+  const dir = Math.sign(spin.x - angle) || 1, i = mod(Math.round(-angle / STEP), N);
+  spin.to = angle; mark(i); showPanel(i, dir);
+  if (rm.matches) { wheel.rest(); wheel.draw(); } else run(wheel);
+}
+function choose(i) {                                     // shortest way round
+  let d = mod(-i * STEP - spin.to, 360); if (d > 180) d -= 360;
+  turnTo(spin.to + d);
+}
+const stepBy = n => turnTo(spin.to - n * STEP);
+gonds.forEach((g, i) => {
+  g.addEventListener('click', () => choose(i));
+  g.addEventListener('keydown', e => {
+    const n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (n) stepBy(n); else if (e.key === 'Home') choose(0); else if (e.key === 'End') choose(N - 1); else return;
+    e.preventDefault(); gonds.find(x => x.tabIndex === 0).focus({ preventScroll: true });
+  });
+});
+$$('.hub button').forEach(b => b.addEventListener('click', () => stepBy(+b.dataset.step)));
+let grab = null, swallow = false;
+const angleAt = e => { const r = dial.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - 126, e.clientX - r.left - 150) * 180 / Math.PI; };
+dial.addEventListener('pointerdown', e => { if (e.button || e.target.closest('.hub')) return; swallow = false; grab = { id: e.pointerId, x: e.clientX, y: e.clientY, a: angleAt(e), t: e.timeStamp, moved: false }; });
+dial.addEventListener('pointermove', e => {
+  if (!grab || e.pointerId !== grab.id) return;
+  if (!grab.moved) {
+    if (Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 5) return;
+    grab.moved = held = true; handV = spin.v = 0; dial.setPointerCapture(e.pointerId); dial.classList.add('drag'); grab.a = angleAt(e); grab.t = e.timeStamp; run(wheel); return;
+  }
+  const a = angleAt(e); let d = a - grab.a; if (d > 180) d -= 360; if (d < -180) d += 360;
+  const dt = Math.max(1, e.timeStamp - grab.t) / 1000;
+  spin.x += d; spin.to = spin.x; handV = handV * .55 + clamp(d / dt, -1400, 1400) * .45;
+  grab.a = a; grab.t = e.timeStamp;
+  mark(mod(Math.round(-spin.x / STEP), N));
+});
+function letGo() {
+  if (!grab) return; const m = grab.moved; grab = null; if (!m) return;
+  held = false; swallow = true; setTimeout(() => swallow = false, 0); dial.classList.remove('drag');
+  spin.v = handV; turnTo(Math.round((spin.x + handV * .16) / STEP) * STEP);   // a flick carries on to the next stop
+}
+dial.addEventListener('pointerup', letGo); dial.addEventListener('pointercancel', letGo); dial.addEventListener('lostpointercapture', letGo);
+dial.addEventListener('click', e => { if (swallow) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+/* ── Clips, with 1. toggle squash on the sound switch ───────────── */
+const reels = $$('.reel').map((el, i) => {
+  const v = $('video', el), tap = $('.tap', el), snd = $('.snd', el), put = makeSwitch($('.sw i', el));
+  const o = { el, v, i, inView: false, stopped: rm.matches };
+  o.sound = on => { if ((snd.getAttribute('aria-checked') === 'true') === on) return; snd.setAttribute('aria-checked', on); v.muted = !on; put(on); };
+  o.sync = () => { const go = o.inView && !o.stopped && shownTab === 0; el.classList.toggle('paused', o.stopped); tap.setAttribute('aria-label', (o.stopped ? 'Play' : 'Pause') + ` clip ${i + 1}`); go ? v.play().catch(() => {}) : v.pause(); };
+  tap.addEventListener('click', () => { o.stopped = !o.stopped; o.sync(); });
+  snd.addEventListener('click', () => { const on = snd.getAttribute('aria-checked') !== 'true'; reels.forEach(x => x !== o && x.sound(false)); o.sound(on); if (on) { o.stopped = false; o.sync(); } });
+  return o;
+});
+function playClips() { reels.forEach(o => o.sync()); }
+const vio = new IntersectionObserver(es => es.forEach(e => { const o = reels.find(r => r.el === e.target); o.inView = e.isIntersecting; o.sync(); }), { threshold: .35 });
+reels.forEach(o => vio.observe(o.el));
+
+/* ── Animations switch: overrides the system setting for this site ── */
+const motion = $$('.motion').map(b => { const put = makeSwitch($('.sw i', b)); b.addEventListener('click', () => setMotion(rm.matches)); return { b, put }; });
+function showMotion(jump) { motion.forEach(({ b, put }) => { b.setAttribute('aria-checked', !rm.matches); put(!rm.matches, jump); }); }
+showMotion(true);
+addEventListener('motionchange', () => { showMotion(); reels.forEach(o => { o.stopped = rm.matches; o.sync(); }); });
+
+/* ── Beli board, from beli.json ─────────────────────────────────── */
+fetch('beli.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
+  const rows = (d?.rankings || []).filter(x => x && x.name && isFinite(x.score)).sort((a, b) => b.score - a.score); if (!rows.length) return;
+  const board = $('.board'), seg = $('.seg'), ol = $('ol', board), lists = [...new Set(rows.map(x => x.list || 'Restaurants'))];
+  const put = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+  const show = name => {
+    ol.replaceChildren(...rows.filter(x => (x.list || 'Restaurants') === name).slice(0, d.show || 8).map((x, i) => {
+      const li = document.createElement('li'), pl = put('div', x.name, 'pl'), b = put('div', '', 'bar'), f = b.appendChild(document.createElement('i'));
+      if (x.place) pl.append(put('small', x.place));
+      const at = `scaleX(${clamp(x.score / 10, 0, 1)})`; f.style.transform = at;
+      if (!rm.matches) f.animate([{ transform: 'scaleX(0)' }, { transform: at }], { duration: 420, delay: i * 22, easing: 'cubic-bezier(.25,1.2,.4,1)', fill: 'backwards' });
+      li.append(put('b', i + 1), pl, b, put('span', Number(x.score).toFixed(1), 'sc')); return li;
+    }));
+  };
+  board.hidden = false; board._replay = () => show(lists[cur]); let cur = 0;
+  if (d.updated) $('.asof').textContent = 'Updated ' + d.updated; else $('.asof').remove();
+  show(lists[0]);
+  if (lists.length < 2) return;
+  seg.hidden = false; const back = document.createElement('i'); seg.append(back);
+  const g = new Glide((l, r) => { const thin = clamp(((r - l) - (g.r.to - g.l.to)) * .07, -2, 8); back.style.clipPath = `inset(${4 + thin}px ${seg.offsetWidth - r}px ${4 + thin}px ${l}px round 99px)`; }, [560, .74], [170, .66]);
+  const tabs = lists.map((n, i) => { const b = put('button', n); b.type = 'button'; b.setAttribute('role', 'tab'); b.addEventListener('click', () => pick(i)); seg.append(b); return b; });
+  const pick = (i, jump) => { cur = i; tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; }); const t = tabs[i]; g.to(t.offsetLeft + 4, t.offsetLeft + t.offsetWidth - 4, jump); if (!jump) show(lists[i]); };
+  seg.addEventListener('keydown', e => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (n) { pick((cur + n + tabs.length) % tabs.length); tabs[cur].focus(); e.preventDefault(); } });
+  pick(0, true); document.fonts?.ready.then(() => pick(cur, true)); addEventListener('resize', () => pick(cur, true));
+}).catch(() => {});
+
+/* ── 3. Magnetic button: mouse and trackpad only ────────────────── */
+const mag = $('.mag'), lab = $('span', mag), fine = matchMedia('(hover: hover) and (pointer: fine)');
+const mx = new Spring(0, 210, .52), my = new Spring(0, 210, .52), REACH = 90;
+const pull = {
+  step(h) { mx.step(h); my.step(h); }, idle: () => mx.done && my.done, rest() { mx.snap(); my.snap(); },
+  draw() { mag.style.transform = `translate(${mx.x.toFixed(2)}px,${my.x.toFixed(2)}px)`; lab.style.transform = `translate(${(mx.x * .6).toFixed(2)}px,${(my.x * .6).toFixed(2)}px)`; }
+};
+$('#contact').addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch' || !fine.matches || rm.matches) return;
+  const b = mag.getBoundingClientRect(), x0 = b.left - mx.x, y0 = b.top - my.x;      // resting box
+  const dx = e.clientX - (x0 + b.width / 2), dy = e.clientY - (y0 + b.height / 2);
+  const gap = Math.hypot(Math.max(0, Math.abs(dx) - b.width / 2), Math.max(0, Math.abs(dy) - b.height / 2));
+  const f = clamp(1 - gap / REACH, 0, 1);
+  const tx = clamp(dx * .16, -15, 15) * f, ty = clamp(dy * .24, -12, 12) * f;
+  if (tx === mx.to && ty === my.to) return;
+  mx.to = tx; my.to = ty; run(pull);
+});
+$('#contact').addEventListener('pointerleave', () => { mx.to = my.to = 0; run(pull); });
 })();
 </script>
 </body>
