@@ -3,243 +3,232 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Zachary Barandino — Mechatronics Engineering</title>
-<meta name="description" content="Zachary Barandino, Mechatronics Engineering at the University of Waterloo. Machine vision, precision tooling, embedded systems, and mechanism design." />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239c4a1d'/%3E%3Ctext x='32' y='43.5' font-family='Arial, Helvetica, sans-serif' font-weight='700' font-size='28' fill='%23eeede7' text-anchor='middle' letter-spacing='-1.5'%3EZB%3C/text%3E%3C/svg%3E" />
+<title>Zachary Barandino, Mechatronics Engineering</title>
+<meta name="description" content="Zachary Barandino designs products where the mechanics, electronics and code work together. Mechatronics Engineering at Waterloo, on exchange at HKU in 2027." />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e60023'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
-
-<!--
-  UNFINISHED SLOTS
-  Anything marked  data-todo  is hidden from visitors until you fill it in.
-  To see every open slot, open the page with ?todo on the end:  index.html?todo
-  When you've written one, delete the data-todo attribute and it goes live.
--->
-
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet" />
+<!-- Anything marked data-todo is hidden until you fill it in. Open the page with ?todo on the end to see those spots. -->
 <style>
 :root{
   color-scheme:light;
-  --paper:#ECEBE6;
-  --paper-2:#E1E0DA;
-  --ink:#1a1a16;
-  --ink-soft:#46453d;
-  --grey:#605e56;
-  --line:rgba(26,26,22,.18);
-
-  /* one accent per section: used by the nav pill and that section's controls */
-  --acc-work:#2e5c8a;
-  --acc-projects:#2f6b5e;
-  --acc-education:#6a3f7a;
-  --acc-off:#9c4a1d;
-  --acc-contact:#8a3b3b;
-  --accent:#9c4a1d;
-
-  --maxw:1180px;
-  --gut:max(5vw,20px);
-  --display:"Bricolage Grotesque",system-ui,sans-serif;
-
-  /* Real spring curves, sampled. SPRING overshoots ~5% and settles; SOFT is critically damped. */
-  --spring:cubic-bezier(.3,1.3,.5,1);
-  --soft:cubic-bezier(.22,.8,.3,1);
+  --white:#fff;--ink:#000;--soft:#3d3d3d;--grey:#6a6a6a;--line:#d6d6d6;--pale:#f3f3f3;--red:#e60023;
+  --gut:max(4vw,20px);--col:20px;
+  --jp:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --spring:cubic-bezier(.3,1.3,.5,1);--soft-ease:cubic-bezier(.22,.8,.3,1);
 }
-@supports (transition-timing-function:linear(0,1)){
-  :root{
-    --spring:linear(0,.03,.106,.21,.328,.449,.565,.671,.764,.843,.907,.957,.995,1.022,1.04,1.05,1.054,1.054,1.051,1.046,1.04,1.033,1.027,1.02,1.015,1.01,1);
-    --soft:linear(0,.027,.093,.177,.27,.362,.45,.53,.602,.666,.721,.768,.808,.841,.87,.893,.913,.929,.942,.953,.962,.969,.975,.98,.984,.987,1);
-  }
-}
-
+@supports (transition-timing-function:linear(0,1)){:root{
+  --spring:linear(0,.03,.106,.21,.328,.449,.565,.671,.764,.843,.907,.957,.995,1.022,1.04,1.05,1.054,1.054,1.051,1.046,1.04,1.033,1.027,1.02,1.015,1.01,1);
+  --soft-ease:linear(0,.027,.093,.177,.27,.362,.45,.53,.602,.666,.721,.768,.808,.841,.87,.893,.913,.929,.942,.953,.962,.969,.975,.98,.984,.987,1);
+}}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+html.modal{overflow:hidden}
+body{background:var(--white);color:var(--ink);font:17px/1.5 "Schibsted Grotesk","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 img,video,iframe{display:block;max-width:100%}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+ul,ol{list-style:none}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 :root:not(.todo) [data-todo]{display:none!important}
-.todo [data-todo]{outline:1px dashed var(--acc-off);outline-offset:4px;color:var(--grey);font-style:italic}
-.skip{position:absolute;left:-999px;top:0;z-index:100;background:var(--ink);color:#fff;padding:12px 18px}
-.skip:focus{left:12px;top:12px}
-:root:not(.js) :is(.dial,.snd,.more,.drop,.motion){display:none}
-.wrap{max-width:calc(var(--maxw) + 2*var(--gut));margin-inline:auto;padding-inline:var(--gut)}
+.todo [data-todo]{outline:1px dashed var(--red);outline-offset:4px;color:var(--grey)}
+:root:not(.js) :is(.dial,.drop,.menu-btn){display:none!important}
+.skip{position:absolute;left:-999px;z-index:100;background:#000;color:#fff;padding:12px 18px}.skip:focus{left:12px;top:12px}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.where{color:var(--grey)}
+.link{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+.link:hover{color:var(--red)}
 
-/* ───────── Top bar: pill glide with toggle squash ───────── */
+/* ───────── Top bar ───────── */
 .nav{position:fixed;z-index:50;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;display:flex;justify-content:center;pointer-events:none}
-.track{position:relative;pointer-events:auto;background:var(--paper);border-radius:99px;box-shadow:0 0 0 1px var(--line),0 6px 20px -8px rgba(26,26,22,.28);will-change:transform}
+.track{position:relative;pointer-events:auto;background:#fff;border-radius:99px;box-shadow:0 0 0 1px #000;will-change:transform}
 .track ul{display:flex;padding:5px}
 .track li{display:flex;position:relative}
-.track a,.track .t{display:block;padding:9px 17px;font-size:15px;font-weight:500;line-height:24px;text-decoration:none;white-space:nowrap;border-radius:99px}
+.track a,.track .t{display:block;padding:9px 17px;font-size:15px;font-weight:600;line-height:24px;text-decoration:none;white-space:nowrap}
 .track li.has a,.track li.has .t{padding-right:32px}
 .track>ul{position:relative;z-index:1}
-.track a{color:var(--ink-soft)}
-.track a:hover{color:var(--ink)}
-.drop{position:absolute;right:3px;top:4px;width:30px;height:34px;display:grid;place-items:center;border-radius:99px;color:var(--ink-soft)}
-.drop .chev,.track-on .chev{width:10px;height:10px}
-.track-on .chev{position:absolute;right:13px;top:16px;transform:none}
+.drop{position:absolute;right:3px;top:4px;width:30px;height:34px;display:grid;place-items:center;border-radius:99px}
+.chev{width:10px;height:10px;transition:transform .42s var(--spring)}
+.track-on .chev{position:absolute;right:13px;top:16px}
 .track li.open .chev{transform:rotate(180deg)}
 .ghost,.track-on{position:absolute;inset:0;border-radius:99px;pointer-events:none;opacity:0}
-.ghost{background:var(--paper-2);clip-path:inset(5px 100% 5px 0 round 99px);transition:opacity .18s}
-.track-on{z-index:2;color:#fff;background:var(--accent);clip-path:inset(5px 100% 5px 0 round 99px);transition:opacity .16s,background-color .3s}
+.ghost{background:#e8e8e8;clip-path:inset(5px 100% 5px 0 round 99px);transition:opacity .18s}
+.track-on{z-index:2;color:#fff;background:var(--red);clip-path:inset(5px 100% 5px 0 round 99px);transition:opacity .16s}
 .ghost.on,.track-on.on{opacity:1}
-
-/* ───────── Origin-aware menus: top bar and phone ───────── */
-.menu-btn{display:none;pointer-events:auto;height:46px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500;font-size:16px;align-items:center;gap:10px;transition:transform .3s var(--spring)}
+.menu{position:absolute;z-index:-1;top:58px;pointer-events:auto;background:#000;color:#fff;padding:8px}
+.menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.menu a{display:block;padding:9px 14px;text-decoration:none;font-size:16px;font-weight:500}
+.menu a:hover,.menu a:focus-visible{background:var(--red)}
+.menu a:focus-visible{outline-color:#fff;outline-offset:-3px}
+.sub{width:max-content;min-width:200px}
+#menu{right:var(--gut);width:min(260px,calc(100vw - 2*var(--gut)))}
+#menu a{font-size:19px;padding:12px 14px}
+.menu-btn{display:none;pointer-events:auto;height:46px;padding:0 20px;border-radius:99px;background:var(--red);color:#fff;font-weight:600;align-items:center;gap:10px;transition:transform .3s var(--spring)}
 .menu-btn:active{transform:scale(.95)}
 .menu-btn i{position:relative;width:14px;height:10px}
-.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .36s var(--spring)}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:2px;background:currentColor;transition:transform .36s var(--spring)}
 .menu-btn i::before{top:1px}.menu-btn i::after{bottom:1px}
 .menu-btn[aria-expanded=true] i::before{transform:translateY(3px) rotate(45deg)}
 .menu-btn[aria-expanded=true] i::after{transform:translateY(-3px) rotate(-45deg)}
-.menu{position:absolute;z-index:-1;top:58px;pointer-events:auto;background:var(--ink);color:#fff;border-radius:22px;padding:8px;box-shadow:0 18px 44px -14px rgba(26,26,22,.55)}
-.menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
-#menu{right:var(--gut);width:min(260px,calc(100vw - 2*var(--gut)))}
-.menu a{display:block;padding:11px 15px;border-radius:14px;text-decoration:none;font-size:18px;font-weight:500}
-.sub{width:max-content;min-width:200px}
-.sub a{font-size:16px;padding:9px 14px}
-.menu a:hover,.menu a:focus-visible{background:rgba(255,255,255,.13)}
-.menu a:focus-visible{outline-color:#fff;outline-offset:-3px}
-
-/* ───────── Animations switch ───────── */
-.motion{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:15px;font-weight:500}
-.nav .motion{display:none;position:absolute;right:var(--gut);top:1px;height:46px;padding:0 10px 0 16px;border-radius:99px;pointer-events:auto;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 6px 20px -8px rgba(26,26,22,.28)}
-.os-calm .nav .motion{display:inline-flex}
 
 /* ───────── Hero ───────── */
-.hero{padding-top:104px;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);column-gap:clamp(24px,4vw,56px)}
-.hero-text{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding-bottom:4px}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(50px,10.3vw,134px);line-height:.93;letter-spacing:-.03em;margin-left:-.04em}
-h1 span{display:block;transform-origin:0 86%}
-.role{font-size:clamp(18px,1.75vw,21px);line-height:1.5;max-width:33em;color:var(--ink-soft)}
-.role b{color:var(--ink);font-weight:600}
-.facts{display:flex;flex-wrap:wrap;gap:16px 44px;margin-top:30px}
-.facts dt{font-size:15px;color:var(--grey)}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--gut)}
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col);padding-top:104px}
+h1{grid-area:1/1/2/10;position:relative;z-index:2;font-weight:700;font-size:clamp(58px,11.9vw,174px);line-height:.99;letter-spacing:-.055em;margin-left:-.05em;margin-top:-.08em}
+h1 span{display:block}
+.shot{grid-area:1/9/3/13;position:relative;align-self:start}
+.shot .ph{aspect-ratio:3/4}
+.shot img{filter:grayscale(1) contrast(1.06);object-position:58% 70%}
+.seal{position:absolute;width:clamp(190px,22vw,300px);aspect-ratio:1;right:70%;bottom:-3%}
+i.seal{border-radius:50%;background:var(--red);mix-blend-mode:multiply}   /* prints over the photo like ink */
+.seal b{position:absolute;inset:0;display:grid;place-content:center;writing-mode:vertical-rl;font:700 clamp(27px,3.1vw,43px)/1.34 var(--jp);letter-spacing:.06em;color:#fff}
+.pitch{grid-area:2/1/3/7;align-self:end;padding-top:56px}
+.pitch p{font-size:clamp(19px,1.72vw,23px);line-height:1.42;letter-spacing:-.012em;max-width:27em}
+.pitch p+p{margin-top:.8em}
+.facts{grid-area:3/1/4/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col);margin-top:44px;border-top:2px solid #000;padding-top:12px}
+.facts div{grid-column:span 4}
+.facts dt{color:var(--grey)}
 .facts dd{font-weight:600}
-.hero .ph{aspect-ratio:4/5}
-.hero img{object-position:58% 78%}
-/* the name is extruded up from its baseline, one line then the other */
-.js:not(.calm) h1 span{animation:extrude .52s var(--spring) both}
-.js:not(.calm) h1 span+span{animation-delay:.09s}
-@keyframes extrude{from{transform:scaleY(0)}to{transform:none}}
+.js:not(.calm) .seal{animation:stamp .5s var(--spring) .12s backwards}
+@keyframes stamp{from{transform:scale(1.7);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
 
-/* ───────── Sections ───────── */
-section{padding-block:clamp(72px,9vw,120px) 0;background:var(--paper)}
-#work{--accent:var(--acc-work)}#projects{--accent:var(--acc-projects)}#education{--accent:var(--acc-education)}#off{--accent:var(--acc-off)}#contact{--accent:var(--acc-contact)}
-h2{font-family:var(--display);font-weight:700;font-size:clamp(36px,5vw,58px);line-height:1;letter-spacing:-.035em;margin-bottom:clamp(28px,4vw,48px)}
-h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.7vw,33px);line-height:1.08;letter-spacing:-.025em}
-.muted{color:var(--grey)}
-.tnum{font-variant-numeric:tabular-nums}
-.about{font-size:clamp(20px,2.3vw,26px);line-height:1.45;max-width:32em}
+/* ───────── Section grid ───────── */
+.sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col);padding-top:clamp(88px,11vw,160px)}
+.sec>header{grid-column:1/4;display:flex;gap:14px;align-items:flex-start;align-self:start;position:sticky;top:96px}
+.sec>header h2{font-size:clamp(28px,2.7vw,38px)}
+.sec>header span{writing-mode:vertical-rl;font:700 15px/1 var(--jp);letter-spacing:.22em;color:var(--red);padding-top:5px}
+.sec>.body{grid-column:4/13}
 
-/* ───────── Experience ───────── */
-.xp li{display:grid;grid-template-columns:190px minmax(0,1.25fr) minmax(0,1fr);gap:4px 32px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}
-.xp li:last-child{border-bottom:1px solid var(--line)}
-.xp p{grid-column:2/-1;max-width:62ch;color:var(--ink-soft)}
+/* experience */
+.xp li{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--col);padding:22px 0;border-top:1px solid var(--line)}
+.xp li:first-child{border-top:2px solid #000}
+.xp li>*{grid-column:span 3}
+.xp .when{grid-column:span 2;color:var(--grey);font-variant-numeric:tabular-nums}
+.xp h3{font-size:22px;margin-bottom:4px}
+.xp li>p{grid-column:span 4;color:var(--soft)}
 
-/* ───────── Projects ───────── */
-.pj-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
-.pj{background:var(--paper);padding:34px 0 30px;border-bottom:1px solid var(--line)}
-.pj:nth-child(odd){padding-right:clamp(20px,3.4vw,44px);border-right:1px solid var(--line)}
-.pj:nth-child(even){padding-left:clamp(20px,3.4vw,44px)}
-.pj .spec{margin-top:8px;font-weight:600;color:var(--accent)}
-.pj .txt{margin-top:14px;color:var(--ink-soft);max-width:58ch}
-.pj .with{margin-top:12px;font-size:15px;color:var(--grey)}
-.more{display:inline-flex;align-items:center;gap:10px;margin-top:18px;height:44px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;font-weight:500;transition:transform .3s var(--spring),background-color .2s}
-.more:hover{background:var(--paper-2)}
-.more:active{transform:scale(.96)}
-.chev{width:12px;height:12px;flex:none;transition:transform .42s var(--spring)}
-[aria-expanded=true]>.chev{transform:rotate(180deg)}
-.pj-body{padding-top:20px}
-.pj-body p{margin-top:16px;max-width:62ch}
-.pj-body .ph{aspect-ratio:4/3}
-.pm{background:var(--paper);border-bottom:1px solid var(--line)}
-.pm-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 20px;gap:4px 24px;align-items:center;width:100%;min-height:68px;padding:14px 4px 14px 0;text-align:left}
-.pm-head .n{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.015em}
-.pm-head .chev{justify-self:end}
-button.pm-head:hover .n{color:var(--accent)}
-.pm .pj-body{padding:4px 0 28px}
-.pm .pj-body .ph{max-width:640px}
+/* projects and off the clock use the full width */
+:is(#projects,#off) .body{grid-column:1/13;margin-top:36px}
+:is(#projects,#off)>header{position:static;grid-column:1/13;border-top:2px solid #000;padding-top:18px}
+.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px var(--col)}
+.tile{position:relative;grid-column:span 4}
+.tile:nth-child(-n+2),.tile:nth-child(n+9){grid-column:span 6}
+.tile .ph{aspect-ratio:4/3}
+.tile:nth-child(-n+2) .ph,.tile:nth-child(n+9) .ph{aspect-ratio:3/2}
+.tile img{filter:grayscale(1)}
+.tile:hover img,.tile:has(:focus-visible) img{filter:none}
+.tile h3{font-size:24px;margin-top:14px}
+.tile p{color:var(--soft);margin-top:4px;max-width:36em}
+.tile button{font-weight:inherit;letter-spacing:inherit}
+.tile button::after{content:"";position:absolute;inset:0;z-index:4}
+.tile button:focus-visible{outline:0}.tile button:focus-visible::after{outline:3px solid var(--red);outline-offset:4px}
+.plus{position:absolute;z-index:3;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:var(--red);transition:transform .38s var(--spring)}
+.plus::before,.plus::after{content:"";position:absolute;left:14px;top:21px;width:16px;height:2px;background:#fff}
+.plus::after{transform:rotate(90deg)}
+.tile:hover .plus,.tile:has(:focus-visible) .plus{transform:scale(1.28) rotate(90deg)}
+.tile.away .ph,.tile.away .plus{visibility:hidden}
 
-/* ───────── Education ───────── */
-.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:44px clamp(32px,6vw,88px);border-top:1px solid var(--line);padding-top:32px}
-.edu dl>div,.stack>div{padding:14px 0;border-top:1px solid var(--line)}
-.edu dl{margin-top:26px}
-.edu dl>div{display:flex;justify-content:space-between;gap:20px}
-.edu dt{color:var(--grey)}
-.edu dd{font-weight:600;text-align:right}
-.stack>div:first-child{border-top:0;padding-top:4px}
-.stack h4{font-size:17px;font-weight:600}
-.stack p{color:var(--ink-soft)}
-.link{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
-.link:hover{color:var(--accent)}
-.awards{margin-top:48px}
-.awards ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:18px}
+/* project popups */
+.pop{position:fixed;inset:0;margin:auto;width:min(1180px,calc(100vw - 48px));max-width:none;height:min(860px,calc(100dvh - 48px));max-height:none;border:0;background:#fff;color:#000;overflow:auto;overscroll-behavior:contain}
+.pop::backdrop{background:rgba(0,0,0,.62)}
+.js:not(.calm) .pop[open]::backdrop{animation:veil .22s both}
+.js:not(.calm) .pop.bye::backdrop{animation:veil .22s reverse both}
+@keyframes veil{from{opacity:0}}
+.js .pop.over::backdrop{background:none;animation:none}.js .pop.still[open]::backdrop{animation:none}
+.pop-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 36px;padding-right:36px}
+.figs{display:grid;gap:18px;align-content:start}
+.figs figure:first-child .ph{aspect-ratio:4/3}
+.figs figure+figure .ph{aspect-ratio:3/2}
+.figs figcaption{font-size:15px;color:var(--grey);padding:8px 0 0 24px}
+.txt{padding:40px 0 40px;align-self:start}
+.txt h2{font-size:clamp(32px,3.6vw,50px);padding-right:44px;outline:0}
+.txt .where{margin-top:10px}
+.txt .lead{font-size:19px;line-height:1.45;margin-top:22px}
+.txt h3{font-size:17px;letter-spacing:-.01em;margin:26px 0 8px;padding-top:12px;border-top:2px solid #000}
+.txt li{padding:5px 0 5px 20px;position:relative;color:var(--soft)}
+.txt li::before{content:"";position:absolute;left:0;top:14px;width:8px;height:8px;border-radius:50%;background:#000}
+.txt .res li{color:#000;font-weight:600}.txt .res li::before{background:var(--red)}
+.x{position:sticky;z-index:6;top:16px;margin:16px 16px -64px auto;width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;transition:transform .34s var(--spring)}
+.x svg{width:18px;height:18px}
+.x:hover{transform:rotate(90deg) scale(1.08)}
+.x:focus-visible{outline-color:#000}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.pn button{border-top:1px solid #000;padding:10px 0;font-weight:600;line-height:1.25}
+.pn button:last-child{text-align:right}
+.pn span{display:block;font-weight:400;color:var(--grey);font-size:15px}
+.pn button:hover{color:var(--red)}
 
-/* ───────── Off the clock: the dial ───────── */
-.off{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(28px,4.5vw,64px);align-items:start}
-.dial{position:relative;width:300px;height:290px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+/* education */
+.edu>li{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px var(--col);padding:22px 0;border-top:1px solid var(--line)}
+.edu>li:first-child{border-top:2px solid #000}
+.edu .when{grid-column:span 2;color:var(--grey);font-variant-numeric:tabular-nums}
+.edu .what{grid-column:span 7}
+.edu h3{font-size:26px;margin-bottom:6px}
+.edu .what p{color:var(--soft);max-width:38em}
+.stack{display:grid;gap:10px}
+
+/* ───────── Off the clock ───────── */
+.off{display:grid;grid-template-columns:320px minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
+.dial{position:relative;width:320px;height:322px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .dial.drag{cursor:grabbing}
-.dial svg.ring{position:absolute;left:36px;top:12px;width:228px;height:228px;overflow:visible}
-.ring line{stroke:var(--ink);stroke-width:1.5;opacity:.34}
-.ring line.det{opacity:1;stroke-width:3}
-.ring path{fill:var(--accent)}
-.gond{position:absolute;left:150px;top:126px;height:44px;padding:0 15px;margin-top:0;border-radius:99px;font-size:16px;font-weight:600;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);transform-origin:50% 0;will-change:transform;transition:background-color .18s,color .18s,box-shadow .18s;cursor:inherit}
-.gond::before{content:"";position:absolute;left:50%;top:-4px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--ink)}
-.gond[aria-selected=true]{background:var(--accent);color:#fff;box-shadow:none}
-.hub{position:absolute;left:150px;top:126px;transform:translate(-50%,-50%);display:flex;gap:4px}
-.hub button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:transform .3s var(--spring),background-color .2s}
-.hub button:hover{background:var(--paper-2)}
-.hub button:active{transform:scale(.88)}
-.hub svg{width:16px;height:16px}
+.dial svg.ring{position:absolute;left:32px;top:14px;width:256px;height:256px;overflow:visible}
+.ring circle{fill:var(--red)}
+.ring line{stroke:#fff;stroke-width:1.5}
+.gond{position:absolute;left:160px;top:142px;height:46px;padding:0 16px;font-weight:700;letter-spacing:-.01em;background:#fff;box-shadow:inset 0 0 0 2px #000;transform-origin:50% 0;will-change:transform;cursor:inherit}
+.gond::before{content:"";position:absolute;left:50%;top:-5px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #fff}
+.gond[aria-selected=true]{background:#000;color:#fff}
+.gond:focus-visible{outline-color:#000}
+.hub{position:absolute;left:160px;top:142px;transform:translate(-50%,-50%);display:flex;gap:2px;color:#fff}
+.hub button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;transition:transform .3s var(--spring)}
+.hub button:hover{background:rgba(0,0,0,.16)}
+.hub button:active{transform:scale(.86)}
+.hub button:focus-visible{outline-color:#fff;outline-offset:-4px}
+.hub svg{width:17px;height:17px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr)}
-.panel{background:var(--paper)}
+.panel{background:#fff}
 .js .stage>.panel{grid-area:1/1}
 .js .panel:not(.live){visibility:hidden}
-.panel h3{margin-bottom:6px}
-.panel>p{color:var(--grey);max-width:56ch;margin-bottom:26px}
-.big{display:block;padding:20px 0;border-top:1px solid var(--line);text-decoration:none}
-.big:last-of-type,.big.only{border-bottom:1px solid var(--line)}
-.big strong{display:block;font-family:var(--display);font-weight:700;font-size:clamp(32px,4.6vw,56px);line-height:1.04;letter-spacing:-.035em}
-a.big:hover strong{color:var(--accent)}
+.panel h3{font-size:clamp(30px,3.4vw,46px);margin-bottom:8px}
+.panel>p{color:var(--soft);max-width:34em;margin-bottom:24px}
+.big{display:block;border-top:2px solid #000;padding-top:16px;text-decoration:none}
+.big strong{display:block;font-size:clamp(38px,6vw,84px);line-height:.95;letter-spacing:-.055em}
+.big:hover strong{color:var(--red)}
+.big span{display:inline-block;margin-top:12px;color:var(--grey)}
+
+/* clips: one plays at a time, the red bar glides under it */
+.reelbox{position:relative}
+.reels{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--col);padding-bottom:18px}
+.reel{position:relative;display:block;width:100%}
+.reel .ph{aspect-ratio:9/16}
+.reel video{filter:grayscale(1)}
+.reel.on video{filter:none}
+.reel:not(.on):hover video{filter:grayscale(.4)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--pale)}
+.bar i{position:absolute;inset:0;background:var(--red);clip-path:inset(0 100% 0 0)}
 
 /* Beli board */
-.board{margin-bottom:22px}
-.seg{position:relative;display:inline-flex;margin-bottom:14px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line)}
-.seg button{position:relative;z-index:1;height:44px;padding:0 18px;border-radius:99px;font-size:16px;font-weight:500;transition:color .2s}
+.board{margin-bottom:28px}
+.seg{position:relative;display:inline-flex;margin-bottom:14px;border-radius:99px;box-shadow:inset 0 0 0 1px #000}
+.seg button{position:relative;z-index:1;height:44px;padding:0 18px;font-weight:600}
 .seg button[aria-selected=true]{color:#fff}
-.seg i{position:absolute;inset:0;border-radius:99px;background:var(--accent)}
-.board ol{list-style:none}
+.seg i{position:absolute;inset:0;background:var(--red)}
 .board li{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(60px,26%) 40px;gap:2px 14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
-.board li>b{font-family:var(--display);font-size:20px}
+.board li>b{font-size:20px}
 .board .pl{font-weight:600;line-height:1.3}
 .board .pl small{display:block;font-size:15px;font-weight:400;color:var(--grey)}
-.board .bar{height:8px;border-radius:9px;background:var(--paper-2);overflow:hidden}
-.board .bar i{display:block;height:100%;border-radius:9px;background:var(--accent);transform-origin:0 50%}
-.board .sc{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
-.asof{font-size:15px;margin-top:12px}
-@media (max-width:520px){.board li{grid-template-columns:28px minmax(0,1fr) 40px}.board .bar{display:none}}
-
-/* clips */
-.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.reel .ph{aspect-ratio:9/16}
-.reel .tap{position:absolute;inset:0;z-index:3;display:grid;place-items:center}
-.reel .tap:focus-visible{outline-offset:-4px;outline-color:#fff}
-.reel .tap svg{width:64px;height:64px;padding:20px;border-radius:50%;background:rgba(26,26,22,.72);fill:#fff;transform:scale(0);transition:transform .34s var(--spring)}
-.reel.paused .tap svg{transform:none}
-.snd{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;font-size:16px;font-weight:500}
-
-/* ───────── Toggle squash ───────── */
-.sw{position:relative;width:46px;height:26px;border-radius:99px;background:#8b897f;transition:background-color .25s;flex:none}
-.sw i{position:absolute;inset:0;background:#fff;clip-path:inset(3px 23px 3px 3px round 99px)}
-[aria-checked=true] .sw{background:var(--accent)}
-.snd:hover .sw{box-shadow:0 0 0 4px rgba(26,26,22,.09)}
+.board .meter{height:8px;background:var(--pale)}
+.board .meter i{display:block;height:100%;background:var(--red);transform-origin:0 50%}
+.board .sc{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.asof{font-size:15px;margin-top:12px;color:var(--grey)}
 
 /* ───────── Skeleton handoff ───────── */
-.ph{position:relative;isolation:isolate;overflow:hidden;background-color:var(--paper-2);background-size:100% 100%}
+.ph{position:relative;isolation:isolate;overflow:hidden;background-color:var(--pale);background-size:100% 100%}
+.tile .ph,.shot .ph,.reel .ph{filter:none}
 .ph>img,.ph>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph::after{content:"";position:absolute;z-index:2;inset:0;width:44%;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55) 72%,rgba(255,255,255,.9) 98%,transparent)}
+.ph.fit>img{object-fit:contain;padding:7%;mix-blend-mode:multiply}
+.ph::after{content:"";position:absolute;z-index:2;inset:0;width:44%;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55) 72%,rgba(255,255,255,.92) 98%,transparent)}
 .ph.loading>.real{clip-path:inset(0 100% 0 0)}
 .ph.loading::after{opacity:1;animation:shim 1.25s cubic-bezier(.45,.1,.5,.95) infinite}
 .ph.handoff>.real{animation:wipe .44s cubic-bezier(.45,.1,.4,1) both}
@@ -247,65 +236,73 @@ a.big:hover strong{color:var(--accent)}
 @keyframes shim{from{transform:translateX(-100%)}to{transform:translateX(228%)}}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes lastshim{from{transform:translateX(-100%)}to{transform:translateX(128%)}}
-/* player skeleton mirrors the Spotify embed: cover, title, track rows */
-.player{height:352px;border-radius:12px}
+.player{height:352px}
 .player>iframe{position:absolute;z-index:1;inset:0;width:100%;height:100%;border:0}
 .bones{position:absolute;inset:0;padding:16px;display:grid;grid-template-columns:96px 1fr;grid-auto-rows:min-content;gap:10px 16px;align-content:start}
-.bones b{height:18px;border-radius:5px;background:#c9c7bf}
-.bones b:first-child{grid-row:1/3;height:96px;border-radius:6px}
-.bones b:nth-child(2){width:58%;margin-top:22px}
-.bones b:nth-child(3){width:34%;height:14px}
+.bones b{height:18px;background:#d4d4d4}
+.bones b:first-child{grid-row:1/3;height:96px}
+.bones b:nth-child(2){width:58%;margin-top:22px}.bones b:nth-child(3){width:34%;height:14px}
 .bones b:nth-child(n+4){grid-column:1/-1;height:26px;margin-top:8px}
 .bones b:nth-child(4){width:92%}.bones b:nth-child(5){width:78%}.bones b:nth-child(6){width:86%}.bones b:nth-child(7){width:70%}.bones b:nth-child(8){width:82%}
 .player+p{margin-top:14px}
 
-/* ───────── Contact: magnetic button ───────── */
-#contact{padding-bottom:clamp(72px,9vw,120px)}
-.big-line{font-size:clamp(52px,9.6vw,124px);font-weight:800;line-height:.93;letter-spacing:-.03em;margin-bottom:28px;margin-left:-.03em}
-.cta{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:36px}
-.mag{display:inline-flex;align-items:center;justify-content:center;height:68px;padding:0 38px;border-radius:99px;background:var(--accent);color:#fff;font-size:20px;font-weight:600;text-decoration:none;will-change:transform}
+/* ───────── Contact ───────── */
+.hello{padding-block:clamp(110px,14vw,210px) 72px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col);align-items:end}
+.hello h2{grid-column:1/13;font-size:clamp(76px,20.5vw,300px);line-height:1;letter-spacing:-.065em;margin-left:-.05em;white-space:nowrap}
+.hello .say{grid-column:1/7;margin-top:20px;align-self:start}
+.hello .say p{font-size:clamp(19px,1.72vw,23px);line-height:1.42;max-width:26em}
+.hello .say p+p{margin-top:14px;font-size:17px}
+.magbox{grid-column:8/13;justify-self:end;margin-top:28px}
+.mag{display:grid;place-items:center;width:clamp(170px,21vw,290px);aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;font-size:clamp(22px,2.3vw,32px);font-weight:700;letter-spacing:-.03em;text-decoration:none;will-change:transform}
 .mag span{display:block;will-change:transform}
-.mag:focus-visible{border-radius:99px}
-.mag:active{background:var(--ink)}
-footer{border-top:1px solid var(--line);padding-block:24px calc(28px + env(safe-area-inset-bottom,0px));background:var(--paper);color:var(--grey);font-size:15px}
-footer .wrap{align-items:center;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
+.mag:focus-visible{border-radius:50%;outline-color:#000}
+.mag:active{background:#000}
+footer{border-top:2px solid #000;padding-block:16px calc(26px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
 
 /* ───────── Narrower screens ───────── */
-@media (max-width:980px){
-  .off{grid-template-columns:minmax(0,1fr)}
-  .dial{margin-inline:auto}
+@media (max-width:1080px){
+  .off{grid-template-columns:minmax(0,1fr)}.dial{margin-inline:auto}
 }
-@media (max-width:1140px){.nav .motion span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nav .motion{padding:0 10px}}
 @media (max-width:900px){
-  .track{display:none}
-  .js .menu-btn{display:inline-flex}
-  .nav{justify-content:flex-end;padding-right:var(--gut)}
-  .nav .motion{right:auto;left:var(--gut);padding:0 10px 0 16px}
-  .nav .motion span:first-child{position:static;width:auto;height:auto;clip-path:none}
+  .track{display:none}.js .menu-btn{display:inline-flex}.nav{justify-content:flex-end;padding-right:var(--gut)}
+  .sec>header{position:static;grid-column:1/13;margin-bottom:28px}
+  .sec>.body{grid-column:1/13}
+  .tile,.tile:nth-child(n){grid-column:span 6}
+  .tile .ph,.tile:nth-child(n) .ph{aspect-ratio:4/3}
+  .pop-in{grid-template-columns:minmax(0,1fr);padding-right:0}
+  .txt{padding:26px 24px 34px;grid-row:2}
+  .figs{display:contents}
+  .figs figure{grid-row:3;margin-bottom:18px}
+  .figs figure:first-child{grid-row:1;margin:0}.figs figure:first-child figcaption{display:none}
+  .figs figure:nth-child(3){grid-row:4}.figs figure:nth-child(4){grid-row:5}.figs figure:nth-child(5){grid-row:6}
 }
-@media (max-width:760px){
+@media (max-width:700px){
+  :root{--col:14px}
   html{scroll-padding-top:76px}
-  .hero{padding-top:84px;grid-template-columns:minmax(0,1fr);row-gap:32px}
-  h1{font-size:clamp(50px,17.4vw,120px)}
-  .hero .ph{aspect-ratio:1/1;order:-1}
-  .hero-text{gap:24px}
-  .xp li{grid-template-columns:minmax(0,1fr);gap:2px}
-  .xp p{grid-column:auto}
-  .pj-grid,.edu{grid-template-columns:minmax(0,1fr)}
-  .pj:nth-child(n){padding-inline:0;border-right:0}
-  .pm-head{grid-template-columns:minmax(0,1fr) 20px}
-  .pm-head .d{grid-row:2;grid-column:1}
-  .pm-head .chev{grid-row:1/3;grid-column:2}
-}
-@media (max-width:620px){
-  .reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .hero{padding-top:84px}
+  h1{grid-area:1/1/2/13;font-size:clamp(44px,19.4vw,136px);margin-bottom:24px}
+  .shot{grid-area:2/3/3/13}
+  .shot .ph{aspect-ratio:1/1.08}
+  .seal{width:44vw;right:auto;left:-20%;bottom:-13%}
+  .seal b{font-size:7vw}
+  .pitch{grid-area:3/1/4/13;padding-top:72px}
+  .facts{grid-area:4/1/5/13;display:block;margin-top:32px}
+  .facts div+div{margin-top:12px}
+  .xp li,.edu>li{display:block}
+  .xp li>*,.edu>li>*{display:block}
+  .xp h3{margin-top:4px}.xp li>p{margin-top:8px}.edu h3{margin-top:4px}
+  .tile,.tile:nth-child(n){grid-column:1/13}
+  .tiles{row-gap:34px}
+  .pop{width:100vw;height:100dvh}
+  .reels{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none}
   .reels::-webkit-scrollbar{display:none}
-  .reel{flex:0 0 64vw;scroll-snap-align:start}
+  .reel{flex:0 0 62vw;scroll-snap-align:start}
+  .bar{left:var(--gut);right:auto}
+  .hello h2,.hello .say{grid-column:1/13}
+  .magbox{grid-column:1/13;grid-row:auto;margin-top:36px}
 }
-@media (scripting:none) and (max-width:900px){
-  .nav{position:static;justify-content:flex-start;padding:16px var(--gut)}
-  .track{display:block;overflow-x:auto}
-}
+@media (max-width:365px){.dial{margin-inline:-20px}}
 .calm{scroll-behavior:auto}
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
 .calm .ph.loading::after{opacity:0}
@@ -313,278 +310,189 @@ footer .wrap{align-items:center;display:flex;justify-content:space-between;flex-
 </head>
 <body>
 <script>
-document.documentElement.classList.add('js');
-/* Animations follow the visitor's system setting until they flip the switch on the page. */
-(() => {
-  const c = document.documentElement.classList, os = matchMedia('(prefers-reduced-motion: reduce)'); let pref = null;
-  try { pref = localStorage.getItem('motion'); } catch {}
-  const apply = () => { c.toggle('calm', pref ? pref === 'off' : os.matches); c.toggle('os-calm', os.matches); };
-  apply(); os.addEventListener('change', () => { apply(); dispatchEvent(new Event('motionchange')); });
-  window.setMotion = on => { pref = on ? 'on' : 'off'; try { localStorage.setItem('motion', pref); } catch {} apply(); dispatchEvent(new Event('motionchange')); };
-})();
-if(/[?&]todo\b/.test(location.search)) document.documentElement.classList.add('todo');
+{ const c = document.documentElement.classList, os = matchMedia('(prefers-reduced-motion: reduce)');
+  c.add('js'); if (/[?&]todo\b/.test(location.search)) c.add('todo');
+  const set = () => c.toggle('calm', os.matches); set(); os.addEventListener('change', set); }   // on for everyone, unless their device asks for less motion
 </script>
 <a class="skip" href="#main">Skip to content</a>
 
 <nav class="nav" aria-label="Sections">
-  <div class="track">
-    <ul>
-      <li class="has"><a href="#work">Experience</a><button class="drop" type="button" aria-expanded="false" aria-controls="s-work" aria-label="Experience menu"><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
-      <li class="has"><a href="#projects">Projects</a><button class="drop" type="button" aria-expanded="false" aria-controls="s-projects" aria-label="Projects menu"><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
-      <li><a href="#education">Education</a></li>
-      <li class="has"><a href="#off">Off the clock</a><button class="drop" type="button" aria-expanded="false" aria-controls="s-off" aria-label="Off the clock menu"><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-  <div class="menu sub" id="s-work" hidden></div>
-  <div class="menu sub" id="s-projects" hidden></div>
-  <div class="menu sub" id="s-off" hidden></div>
+  <div class="track"><ul>
+    <li class="has"><a href="#work">Experience</a><button class="drop" type="button" aria-expanded="false" aria-controls="s-work" aria-label="Experience menu"><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></li>
+    <li class="has"><a href="#projects">Projects</a><button class="drop" type="button" aria-expanded="false" aria-controls="s-projects" aria-label="Projects menu"><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></li>
+    <li><a href="#education">Education</a></li>
+    <li class="has"><a href="#off">Off the clock</a><button class="drop" type="button" aria-expanded="false" aria-controls="s-off" aria-label="Off the clock menu"><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul></div>
+  <div class="menu sub" id="s-work" hidden></div><div class="menu sub" id="s-projects" hidden></div><div class="menu sub" id="s-off" hidden></div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span>Menu</span></button>
-  <div class="menu" id="menu" hidden>
-    <a href="#work">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#education">Education</a>
-    <a href="#off">Off the clock</a>
-    <a href="#contact">Contact</a>
-  </div>
-  <button class="motion" type="button" role="switch" aria-checked="true"><span>Animations</span><span class="sw"><i></i></span></button>
+  <div class="menu" id="menu" hidden><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#off">Off the clock</a><a href="#contact">Contact</a></div>
 </nav>
 
 <main id="main">
 <header class="hero wrap" id="top">
-  <div class="hero-text">
-    <h1><span>Zachary</span> <span>Barandino</span></h1>
-    <div>
-      <p class="role">I design and build machines that have to survive the real world: <b>machine-vision inspection</b>, <b>precision tooling</b>, <b>battery systems</b>, and <b>embedded prototypes</b>. From a software fix to a spot-welded pack.</p>
-      <dl class="facts">
-        <div><dt>Studying</dt><dd>Mechatronics Engineering, Waterloo</dd></div>
-        <div><dt>Based in</dt><dd>Toronto / Waterloo</dd></div>
-        <div><dt>Fall 2026</dt><dd>Base Power</dd></div>
-      </dl>
-    </div>
+  <h1><span>Zachary</span> <span>Barandino</span></h1>
+  <div class="shot"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAALCAIAAADN+VtyAAABFklEQVR42gXB3UrCUAAA4J2/nXPcj27aykyi1DTzprIioi4CLyPoFaPHiK68LiioLkScjGZUOqdnenSu7wM3rRam0DD19mNbxvFkGnGKhZjhnVKBEzQMprtFZz6fhVO+mc8PEoRpejkLf+ZhBFUUjaODeg1ioBAVqxqLEVWHv4tomCiAJDKlQj1nocNqkWqk2dDuLmsAMHcg1vZqMMVQ0ba3CEdLy+tKGYjmxVGGgw9/hKCCq1m7UkhjApmWsmT0/N576/bhyPecasXIO9Tg3F7P7p8HlvktJLi9Pitvl0Tg50y2WCKx4jEVmSyBx1enX747GYeNk5JprPqfr3/dXtx5wQVdKuUNr+M+3D/pDNQrTgIVyvR/bZNrTZOgM9UAAAAASUVORK5CYII=)"><img class="real" src="assets/hero.jpg" width="1125" height="1500" alt="Zachary at a restaurant table, grinning and holding up two peace signs"></div>
+    <!-- machinery, electricity, computing: read top to bottom, right to left -->
+    <i class="seal" aria-hidden="true"></i><div class="seal" role="img" aria-label="Red seal with the Japanese words for mechanical, electrical and computing"><b lang="ja" aria-hidden="true">機械<br>電気<br>情報</b></div>
   </div>
-  <div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAICAIAAABVpBlvAAAAo0lEQVR42gGYAGf/A1VNTDk4Mgj/AAP9/Q8JCw8NDQQgJRL58fcQDQoCFxEcGhrwBQcEAw8AAPvwDAjz9wYDDQoDERYOAy4jHR4bD0MtHv78BAoXGwcTEgMQAwcxFRn39gURCQkWCgTB0doC8/L0Dx0bBQoBDRYd8gYQ6/f3AWhfU/Tp6ywoFfDs9+Dq8iAdAAIqJxQPCQDh4uv08+4WBvsB9PQukzFQKg6LdQAAAABJRU5ErkJggg==)"><img class="real" src="pfp2.jpg" alt="Zachary at a restaurant table, smiling and holding up two peace signs"></div>
+  <div class="pitch">
+    <p>I love building things where the mechanics, electronics and code all have to get along.</p>
+    <p>My co-ops in manufacturing, process and design showed me how a product really gets made, so I think about the whole journey, from first prototype to production line.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Studying</dt><dd>Mechatronics Engineering at Waterloo</dd></div>
+    <div><dt>This fall</dt><dd>Mechanical Test Intern at Base Power</dd></div>
+    <div><dt>Next up</dt><dd>On exchange at HKU, Jan to May 2027</dd></div>
+  </dl>
 </header>
 
-<section id="about" data-todo>
-  <div class="wrap"><p class="about">Write a short introduction here: who you are and what you're looking for.</p></div>
+<section class="sec wrap" id="work">
+  <header><span lang="ja" aria-hidden="true">経歴</span><h2>Experience</h2></header>
+  <ul class="xp body">
+<li id="x-1"><span class="when">Sep to Dec 2026</span><div><h3>Base Power</h3><p class="where">Mechanical Test Intern</p></div><p>Test systems for high-voltage generators. I worked on the fixtures, the sensors and the scripts that run the tests.</p></li>
+<li id="x-2"><span class="when">Jan to Apr 2026</span><div><h3>Electrans Technologies</h3><p class="where">Mechatronics Intern</p></div><p>Took two ideas from a blank page to hardware: a camera station that cut inspection time by 74%, and a marking tool tough enough for corrosive trailer yards.</p></li>
+<li id="x-3"><span class="when">May to Aug 2025</span><div><h3>ATS Life Sciences Systems</h3><p class="where">Mechanical Designer</p></div><p>Designed a soft vacuum gripper that cut surface damage by over 90%, and reworked cell layouts to save $800K.</p></li>
+<li id="x-4"><span class="when">Jan to Apr 2025</span><div><h3>Electrium Mobility</h3><p class="where">Project Lead</p></div><p>Led 12 students building a OneWheel from scratch on a $1000 budget.</p></li>
+<li id="x-5"><span class="when">Sep to Dec 2024</span><div><h3>PWO Canada</h3><p class="where">Process Engineering</p></div><p>Designed sensing tooling for automated welding cells. Scrap dropped by a third.</p></li>
+<li id="x-6"><span class="when">Jan to Apr 2024</span><div><h3>Linamar</h3><p class="where">Manufacturing Engineering</p></div><p>Where it all started. I redesigned gripper fingers for engine shafts and made them 72% cheaper to produce.</p></li>
+  </ul>
 </section>
 
-<!-- ═════════ EXPERIENCE ═════════ -->
-<section id="work">
-  <div class="wrap">
-    <h2>Experience</h2>
-    <ul class="xp">
-      <li><span class="muted tnum">Sep to Dec 2026</span><h3>Base Power</h3><span>Manufacturing Test Intern</span>
-        <p data-todo>One sentence about what you did here.</p></li>
-      <li><span class="muted tnum">Jan to Apr 2026</span><h3>Electrans Technologies</h3><span>Mechatronics Intern</span>
-        <p data-todo>One sentence about your role and impact here.</p></li>
-      <li><span class="muted tnum">May to Aug 2025</span><h3>ATS Life Sciences Systems</h3><span>Mechanical Designer</span>
-        <p data-todo>One sentence about your role and impact here.</p></li>
-      <li><span class="muted tnum">Jan to Apr 2025</span><h3>Electrium Mobility</h3><span>Project Lead</span>
-        <p data-todo>One sentence about your role and impact here.</p></li>
-      <li><span class="muted tnum">Sep to Dec 2024</span><h3>PWO Canada</h3><span>Process Engineering</span>
-        <p data-todo>One sentence about your role and impact here.</p></li>
-      <li><span class="muted tnum">Jan to Apr 2024</span><h3>Linamar</h3><span>Manufacturing Engineering</span>
-        <p data-todo>One sentence about your role and impact here.</p></li>
-    </ul>
+<section class="sec wrap" id="projects">
+  <header><span lang="ja" aria-hidden="true">作品</span><h2>Things I've built</h2></header>
+  <div class="tiles body">
+<article class="tile" id="p-logger"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AXJpYwT8+Pv7+QYRDtHMyf3z+BUaIN7f1wIsMC5bYGM6QEHf8vPtAwVTXFtbYGAICAcDQj88yMzM/f7/CgILDAIJBggJysS85+vxAwAEDNHLxwz+8xYUDuXq6tPR0BcLA+z0/AL9BPpN/A84ByHqDwf69u8QCQfs8vn39fQDRD83LvUH7Q4EBRYNJhIP+/v6+wAFBfvzqE9Fv/FcJ8gAAAAASUVORK5CYII=)"><img class="real" src="assets/logger-1.jpg" width="864" height="648" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="logger">Image Logger</button></h3><p>A camera station that checks connector pins in one glance.</p></article>
+<article class="tile" id="p-trailer"><div class="ph fit"><img class="real" src="assets/trailer-1.jpg" width="487" height="223" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="trailer">Universal Trailer Tool</button></h3><p>Marks a hole pattern on any trailer face to within 0.254 mm.</p></article>
+<article class="tile" id="p-onewheel"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AYZ9bQcLESY3SwL88SQbEurx+ejt7RMREQL//v0CAwQREBDa3OPCx9H/+/sRDxMOFCEEDgkENSkV6NCwk4mW8PDwdmhUDwkGBxswBMzT2ba/yBseJQ8PDRwdGhAkPQQHChQTEAMcEwn49vT8+vb17+cRDQoRERISDw4H//YDKx4OCgX9BwL3GBEIDwkA+vPp+fLt+/Xvh+Q744M+WQcAAAAASUVORK5CYII=)"><img class="real" src="assets/onewheel-2.jpg" width="807" height="605" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="onewheel">Custom OneWheel</button></h3><p>Frame, battery and electronics, all for under $1000.</p></article>
+<article class="tile" id="p-caliper"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAALCAIAAADN+VtyAAABHElEQVR42gXBvU7CQAAA4N61pT/X2pKCCiQSEykBJMafMDjqc/kU7q4uxsTFGEYbFweNiUQjZVCwLSmIAuWuLdz5feDi/Myu724US3c314NPV0Nou1wCgIMkTm/bj08vH82DliDpS8oYxyhjUMwIa1rGuX+AEJpmVpXFJE7pikFL5KEg9bpd3/Ps5qGSr8jIIBhD8trBneevbz8hJEjkK6eHV4jES7ieN06PGiZShoGPo7S1X+MATZcUjub4su1EmEx+Z9Nx6L67SGRI4fm3/lDQ1dEsyZmyqbG/0NMlilRZyBXz9b2qPggtU6lVCtNJiBdzy1BhdWfLLm+eHDc4AMc/0xUDCxJzgBOyBormmDLqBWHfD6OIFCw9jtN/BmGIt60oaF8AAAAASUVORK5CYII=)"><img class="real" src="assets/caliper-1.jpg" width="1125" height="1500" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="caliper">Digital Caliper</button></h3><p>A 3D-printed caliper with a live readout on a tiny screen.</p></article>
+<article class="tile" id="p-maze"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AVZTVhUJ+QIE+Qb7Avjp7vgFDA0yK/8I+QJNLiXu4f3P7SACEjA1S1v6FiMnEfkqFBwDHio/2fsh5dLJ7/foIygh9fHu8Orj9ubqA30XEy8H5vQQDCwxLtzc3BcXGN/BzyT9/wLjKgnaEPglGhAdITnf5PAFBP9YTk8jBRIDXyQmHusAC9rjDRIUL1FQPkE+IEBC5fzwYgBAN/JWdtUAAAAASUVORK5CYII=)"><img class="real" src="assets/maze-1.jpg" width="1500" height="1125" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="maze">Maze Runner</button></h3><p>A robot that solves a maze, grabs its target and heads for the exit.</p></article>
+<article class="tile" id="p-suspension"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAA00lEQVR42gHIADf/Af7+/v7+/gABAujn6AkLDQ0QDNvZ49DS2gT4+fv+/v/6+vq0tLT19PUE9fkBFiMAAAEE8fL2BgcJ2NfY9PX26unp69zfESf8AAAABPz9//jy89HS1uLg3gsOEhYwNxgUESwqKwQCAf+wsbjV1doUEQ8nJiUaHB8zMjECAwME4+Lk19fWAPzt5+b7cG9uFxcU+vr7AAEBBAoLB/f29fr5/TEyNBQUEv39/QUFBAAAAAH9/f25usDj5elTUEgTExD+/v8BAQEAAAD9U2S112Y3EQAAAABJRU5ErkJggg==)"><img class="real" src="assets/suspension-1.jpg" width="363" height="361" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="suspension">Suspension Mount</button></h3><p>The steel link that gives an electric scooter its suspension.</p></article>
+<article class="tile" id="p-clamp"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AbWxnAIBAQEA/gD+/fz9/QEDAwABA/79/QT8+vkHBgX9/v8BAgQKCAMBAgL9/gD3/P4EAwQE9Pb5m6a/+vsAGhoSIB4ZJB4THBcRAgUDA9/j7Pv/Av4A/9XZ5JeYqsXGzAcGBAT6+vwcFxEuHwoOERPn7PUaFAkfGxb3+PsE/v//FhYWSkhE7+7r+/TRER4LHhsWAwQH/0w/3KbJ0RkAAAAASUVORK5CYII=)"><img class="real" src="assets/clamp-1.jpg" width="545" height="436" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="clamp">Spring-Loaded Part Clamp</button></h3><p>Holds a part steady with nothing but springs.</p></article>
+<article class="tile" id="p-press"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAFCAIAAAD38zoCAAAAiElEQVR42gF9AIL/AP///////////6Ggn87Ozv///+vs8+Xn8AHGzdLRzcvf4uYA9ezq3NQTR2kLBANXQjYDEhMYuru36uXa8/Pu4ejuq9T11eDoDQcCAfT098XEvJ6gmuT0CBMjMks/OEs7LhYRDgH////09PXn6Ono8PU5MCkEBAQAAAD8/f7mC00GmMX+/QAAAABJRU5ErkJggg==)"><img class="real" src="assets/press-1.jpg" width="588" height="356" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="press">Bushing Press</button></h3><p>A whole machine modelled before it arrived.</p></article>
+<article class="tile" id="p-gauge"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AbOvqRYWFQQFBr/AwRsaGiAfHgEBAfLy8gQSERD9/f3r7ejc3t/7/Prt7uz5+f02NDAE9vf3AQIB19jYDA0M09TYBwgIIyAg////Av39/fr6+xoYF93d3fT19iYnKQAAAObn6QQAAQECAQISEhJFQ0Hy8vMRDgr7+wcEAwQEFBMSAwMG7O3sHx4fBAMDAAAABQUGCgkJ4dM9/Q0LpCkAAAAASUVORK5CYII=)"><img class="real" src="assets/gauge-1.jpg" width="807" height="605" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="gauge">4-Pin Gauge Mount</button></h3><p>An adjustable stand that cut operator error in half.</p></article>
+<article class="tile" id="p-gripper"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AX58eUFAPBMTFgUHBvT09gD+/QICAe7u7gHU0cr6+vvu7/AAAgAHBgff3+IbGRkNDQsE6enssrW50NDOPj462dnb1dXVREJDT05MAv39+ggGARoZGfv7+wsKCCQjIhkZGPP09AT+/v5FREP09fX6+voYGRf+/f37+/3//gAEFBQV+vr6/v/9CQgH9vT1AAEBAP8AExMWT/NKUIkYPOYAAAAASUVORK5CYII=)"><img class="real" src="assets/gripper-1.jpg" width="807" height="605" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="gripper">Custom Gripper Fingers</button></h3><p>Robot fingers that cost 72% less to make.</p></article>
   </div>
 </section>
 
-<!-- ═════════ PROJECTS ═════════
-     A project gets its "Show more" button automatically once its .pj-body has something in it that isn't data-todo. -->
-<section id="projects">
-  <div class="wrap">
-    <h2>Projects</h2>
-    <div class="pj-grid">
-      <article class="pj" data-flip>
-        <h3>Image Logger</h3>
-        <p class="spec">74% less inspection time, 0.24° (1σ) repeatability</p>
-        <p class="txt">A machine-vision QA station for connector pins, pneumatic fittings, and sheet-metal defects. Dual cameras with active thermal management, a calibrated OpenCV pipeline, and a detection engine built on phase correlation, radial symmetry, NCC, and RANSAC.</p>
-        <p class="with">Python, OpenCV, Raspberry Pi 5, 3D printing</p>
-        <button class="more" type="button" aria-expanded="false" aria-controls="b-logger"><span>Show more</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="pj-body" id="b-logger"><p data-todo>What you built, how it works, and what you learned.</p></div>
-      </article>
-
-      <article class="pj" data-flip>
-        <h3>Universal Trailer Tool</h3>
-        <p class="spec">±0.254 mm hole-pattern marking, under $5K</p>
-        <p class="txt">A mechatronic tool that marks a hole pattern on trailer faces, robust to damage and corrosive yards. Non-backdriveable 7° lead-screw drive, over-center kingpin capture with torsion springs, and inductive sensing on 18V tool batteries.</p>
-        <p class="with">SolidWorks, lead screw, inductive sensing, 304 SS</p>
-        <button class="more" type="button" aria-expanded="false" aria-controls="b-trailer"><span>Show more</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="pj-body" id="b-trailer"><p data-todo>What you built, how it works, and what you learned.</p></div>
-      </article>
-
-      <article class="pj" data-flip>
-        <h3>Custom OneWheel</h3>
-        <p class="spec">16S2P pack, 600 W BLDC motor, under $1000</p>
-        <p class="txt">Designed and integrated a OneWheel from scratch: SolidWorks weldments and sheet metal, machined aluminum and 3D-printed housings, and a spot-welded 16S2P pack with BMS, VESC, and dynamic LED underglow.</p>
-        <p class="with">SolidWorks, battery and BMS, spot welding, machining</p>
-        <button class="more" type="button" aria-expanded="false" aria-controls="b-onewheel"><span>Show more</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="pj-body" id="b-onewheel">
-          <div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AYZ6ZPz8/A8VGzM8ShkcHvX19ebn7RshJAT4+PUDAQMHBQIHAfr99O3i3+Tq8fwABQ0DOzEo+/r5BAICvcTM6+zsIRL9EgX09fTyBAQCAf8U8NLa77a70hsbFz+DXRgSDObv6AMoIhLw7fzy8fgIBP8nJSH4/APb4erp6/AE/Pn28vHzAf79GBAECgYB7/H0FQ8J+fn24uNN20ISY6EAAAAASUVORK5CYII=)"><img class="real" loading="lazy" src="project_onewheel1.jpg" alt="OneWheel chassis with one deck removed, showing the green battery pack beside the tire"></div>
-          <p data-todo>What you built, how it works, and what you learned.</p>
-        </div>
-      </article>
-
-      <article class="pj" data-flip>
-        <h3>Digital Caliper</h3>
-        <p class="spec">±1 mm, calibrated from 4.7 to 123.3 mm</p>
-        <p class="txt">An ESP32 prototype that emulates a digital caliper: a slide potentiometer read through the 12-bit ADC, mapped to millimetres with a calibration curve, and rendered live on an SSD1306 OLED over I²C.</p>
-        <p class="with">ESP32, C++, I²C, embedded</p>
-        <button class="more" type="button" aria-expanded="false" aria-controls="b-caliper"><span>Show more</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="pj-body" id="b-caliper">
-          <div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AaKZgvsBDMXEyVNRRevm5f369AIA/P/+/gIQ7u3Vy9HT1dfy8fIJGSbF3PgGChT59/gC8d/fPhYH/vz78e7t7PYA9wEK8vgD9fj9AisrIu35/AQCAezt7fHr8QoD/w8K/wYEAAPw8fTX4+bp9vsVEQ4KCwXh4OEeFAYFAv4C0+vvDR0ZDAoJAf/4Egn0EgTv6+nlBAUGGxxRS5moziMAAAAASUVORK5CYII=)"><img class="real" loading="lazy" src="project_dc1.jpg" alt="Hand holding a 3D-printed caliper wired to an ESP32 breadboard with a small OLED readout"></div>
-          <p data-todo>What you built, how it works, and what you learned.</p>
-        </div>
-      </article>
-    </div>
-
-    <div class="pj-more">
-      <article class="pm" data-flip>
-        <button class="pm-head" type="button" aria-expanded="false" aria-controls="b-maze"><span class="n">Maze Runner</span><span class="d muted">Search-and-rescue robot using depth-first search, 67% success</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="pj-body" id="b-maze">
-          <div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AVZTVhUJ+QIE+Qb7Avjp7fgFDQ0yK/8I+QJNLiXu4f3P7SACEjA1S1z6FiMnEfkqFBwDHio/2fsh5dLJ7/foIygh9fHu8Orj9ubqA30XEy8H5vQQDCwxLtzc3BcXGN/BzyT9/wLjKgnaEPglGhAdITnf5PAFBP9YTk8jBRIDXyQmHusAC9rjDRIUL1FQPkE+IEBC5fzwYmtAOLZu55kAAAAASUVORK5CYII=)"><img class="real" loading="lazy" src="project_mr1.jpg" alt="Maze Runner robot with black parallel grippers on a red and white maze floor"></div>
-          <p data-todo>Add a description of this project.</p>
-        </div>
-      </article>
-      <article class="pm" data-flip>
-        <button class="pm-head" type="button" aria-expanded="false" aria-controls="b-susp"><span class="n">Suspension Mount</span><span class="d muted">FEA-driven scooter mount, FOS over 2, 10-gauge steel</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="pj-body" id="b-susp"><p data-todo>Add a description of this project.</p></div>
-      </article>
-      <article class="pm" data-flip>
-        <button class="pm-head" type="button" aria-expanded="false" aria-controls="b-clamp"><span class="n">Spring-Loaded Part Clamp</span><span class="d muted">Passive OD clamp, holds under 3g, FDM prototyped</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="pj-body" id="b-clamp"><p data-todo>Add a description of this project.</p></div>
-      </article>
-      <article class="pm" data-flip>
-        <button class="pm-head" type="button" aria-expanded="false" aria-controls="b-gauge"><span class="n">4-Pin Gauge Mount</span><span class="d muted">3-axis adjustable jig, 22% faster cycle, 50% less operator error</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 4 6 8.5 10.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="pj-body" id="b-gauge"><p data-todo>Add a description of this project.</p></div>
-      </article>
-    </div>
-  </div>
+<section class="sec wrap" id="education">
+  <header><span lang="ja" aria-hidden="true">学歴</span><h2>Education</h2></header>
+  <ul class="edu body">
+    <li><span class="when">Jan to May 2027</span><div class="what"><h3>The University of Hong Kong</h3><p>I'm off on exchange! One term with the Department of Mechanical Engineering at HKU.</p></div></li>
+    <li><span class="when">Sep 2023 to May 2028</span><div class="what"><h3>University of Waterloo</h3><p>Honours Mechatronics Engineering, with options in Computing and AI. 4.0 GPA.</p></div></li>
+    <li><span class="when">Certified</span><div class="what"><h3>SolidWorks Professional</h3><p>CSWP. <a class="link" href="https://cv.virtualtester.com/qr/?b=SLDWRKS&amp;i=C-H2U8XV96ST" target="_blank" rel="noopener">See the certificate</a></p></div></li>
+    <li><span class="when">Toolkit</span><div class="what stack">
+      <p><b>Making things:</b> SolidWorks (CAD, FEA, PLM), GD&amp;T, DFM/A, tolerance analysis, root cause analysis, 3D printing, machining</p>
+      <p><b>Wiring things:</b> Raspberry Pi, Arduino, STM32, ESP32, I²C, SPI, UART, soldering, spot welding, oscilloscope</p>
+      <p><b>Coding things:</b> Python, C, C++, MATLAB, VHDL, ROS2, Linux, Bash, Git, Altium, Jira</p></div></li>
+    <!-- Awards: these titles were placeholders. Put the real ones in, then delete data-todo. -->
+    <li data-todo><span class="when">Awards</span><div class="what stack"><p>Add your real awards here: name, year, one line each.</p></div></li>
+  </ul>
 </section>
 
-<!-- ═════════ EDUCATION ═════════ -->
-<section id="education" data-flip>
-  <div class="wrap">
-    <h2>Education</h2>
-    <div class="edu">
-      <div>
-        <h3>University of Waterloo</h3>
-        <p class="muted" style="margin-top:10px">BASc (Honours) Mechatronics Engineering, with Computing and AI options</p>
-        <dl>
-          <div><dt>Dates</dt><dd class="tnum">Sep 2023 to May 2028</dd></div>
-          <div><dt>GPA</dt><dd>4.0</dd></div>
-          <div><dt>SolidWorks</dt><dd><a class="link" href="https://cv.virtualtester.com/qr/?b=SLDWRKS&amp;i=C-H2U8XV96ST" target="_blank" rel="noopener">Certified Professional (CSWP)</a></dd></div>
-        </dl>
+<section class="sec wrap" id="off">
+  <header><span lang="ja" aria-hidden="true">余暇</span><h2>Off the clock</h2></header>
+  <div class="body off">
+    <div class="dial">
+      <svg class="ring" viewBox="-128 -128 256 256" aria-hidden="true"><circle r="118"/><g></g><path d="M-9 -140h18L0 -125z"/></svg>
+      <div role="tablist" aria-label="Interests">
+        <button class="gond" type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true">Climbing</button>
+        <button class="gond" type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Food</button>
+        <button class="gond" type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Music</button>
       </div>
-      <div class="stack">
-        <div><h4>Mechanical</h4><p>SolidWorks (CAD/FEA/PLM), GD&amp;T, DFM/A, RCA, tolerance analysis, 3D printing, machining</p></div>
-        <div><h4>Hardware and embedded</h4><p>Raspberry Pi, Arduino, STM32, ESP32, I²C, SPI, UART, soldering, spot welding, oscilloscope</p></div>
-        <div><h4>Software</h4><p>MATLAB, C, C++, Python, VHDL, ROS2, Linux, Bash, Git, Altium, Jira</p></div>
+      <div class="hub">
+        <button type="button" data-step="-1" aria-label="Previous interest"><svg viewBox="0 0 16 16"><path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+        <button type="button" data-step="1" aria-label="Next interest"><svg viewBox="0 0 16 16"><path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
       </div>
     </div>
-
-    <!-- Awards: these three titles were placeholders. Put the real ones in, then delete data-todo from this div. -->
-    <div class="awards" data-todo>
-      <h3>Awards</h3>
-      <ul>
-        <li><b>Term Distinction</b><br><span class="muted">2023 to 2026. Add a short note about this award.</span></li>
-        <li><b>Entrance Scholarship</b><br><span class="muted">2023. Add a short note about this scholarship.</span></li>
-        <li><b>Design Competition</b><br><span class="muted">Year. Add a placement, or remove this one.</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ═════════ OFF THE CLOCK ═════════ -->
-<section id="off" data-flip>
-  <div class="wrap">
-    <h2>Off the clock</h2>
-    <div class="off">
-      <div class="dial">
-        <svg class="ring" viewBox="-114 -114 228 228" aria-hidden="true"><g></g><path d="M-8 -124h16L0 -111z"/></svg>
-        <div role="tablist" aria-label="Interests">
-          <button class="gond" type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true">Climbing</button>
-          <button class="gond" type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Food</button>
-          <button class="gond" type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Music</button>
-          <button class="gond" type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Faith</button>
-        </div>
-        <div class="hub">
-          <button type="button" data-step="-1" aria-label="Previous interest"><svg viewBox="0 0 16 16"><path d="M10.5 2.5 5 8l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button type="button" data-step="1" aria-label="Next interest"><svg viewBox="0 0 16 16"><path d="M5.5 2.5 11 8l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="stage">
+      <div class="panel live" role="tabpanel" id="p0" aria-labelledby="t0">
+        <h3>Climbing</h3>
+        <p>A few of my climbs. Pick any one to jump to it.</p>
+        <div class="reels">
+          <button class="reel" type="button" aria-label="Play climb 1"><span class="ph" style="display:block"><video class="real" src="assets/climb-1.mp4" poster="assets/climb-1.jpg" muted playsinline preload="none"></video></span></button>
+          <button class="reel" type="button" aria-label="Play climb 2"><span class="ph" style="display:block"><video class="real" src="assets/climb-2.mp4" poster="assets/climb-2.jpg" muted playsinline preload="none"></video></span></button>
+          <button class="reel" type="button" aria-label="Play climb 3"><span class="ph" style="display:block"><video class="real" src="assets/climb-3.mp4" poster="assets/climb-3.jpg" muted playsinline preload="none"></video></span></button>
+          <div class="bar" aria-hidden="true"><i></i></div>
         </div>
       </div>
-
-      <div class="stage">
-        <div class="panel live" role="tabpanel" id="p0" aria-labelledby="t0">
-          <h3>On the wall</h3>
-          <p>Projects, sends, and the occasional spectacular fall. Tap a clip to pause it.</p>
-          <div class="reels">
-            <div class="reel"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAKCAIAAAAYbLhkAAAAwElEQVR42gXBPQ/BQBgAYN6+nFYTSbUSKREDgrDUxyD+pl9itJuYiEhELFRoVOqcq9M7z5Oez8bLYztRkNOtLBKIIwD8KsHTSvvQ9/XsS8kxphRTLKDEkIzG4AcR6jmhwYtRUwE3CKnXG9CrtCwDwseT6Lo38Lp9DyP+JsSu1Zx2szocTcWPQQj+ar24Xk6lslt0bMd2NbcyuUdWLAt+wLa7w2Z/wNunY5SUYvTFk/B4Fl+BABI0NPOm+CVoZqSUfzG3XZXMcdpvAAAAAElFTkSuQmCC)"><video class="real" src="climb-1.mp4" poster="climb-1.jpg" muted loop playsinline preload="none"></video><button class="tap" type="button" aria-label="Play clip 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div>
-              <button class="snd" type="button" role="switch" aria-checked="false" aria-label="Sound for clip 1"><span>Sound</span><span class="sw"><i></i></span></button></div>
-            <div class="reel"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAKCAIAAAAYbLhkAAAAyUlEQVR42gG+AEH/AZaQlwn/8vr/9AYAAdLX4dji6wT4+vT5BwL98PgHAQAaFgsLCgwE7e3x/P75Bv/+CP77AAD6Mi4qAiUW6gD89PT59vj79woUGBQgIgInJxZLNPn18vPV3OUZHR0PFxwCwNgEEhHwEgLSAgL7ERca/AMJBODj/739EgsODhP6/+jt9hEc/wFtbHjx8/js7ez6+fYICAQTFBIE+vj3BgH4FQ4E+/wK/Pz88+7sBO/s6QECAfz7+vv8/Pv7+wQEA7h6YfTjKwZ8AAAAAElFTkSuQmCC)"><video class="real" src="climb-2.mp4" poster="climb-2.jpg" muted loop playsinline preload="none"></video><button class="tap" type="button" aria-label="Play clip 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div>
-              <button class="snd" type="button" role="switch" aria-checked="false" aria-label="Sound for clip 2"><span>Sound</span><span class="sw"><i></i></span></button></div>
-            <div class="reel"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAKCAIAAAAYbLhkAAAAwUlEQVR42gXBy0oCURgA4PNfzqV/LiCGqHvNlctAIaEggnrOHiPCB2jTNhwvi0S0yHGUydOc6ftgcvNkjWm3W1eDXqPRJNR8fzsk1E7kQmxVHfNDyVUVOi3b73e8r7W2SimYZ4vT8ev97YWIjXUIwN1uc70ujZPN5jOWKIRAzkbBF4tstlou8/y0236TsZK632K/i5OIEcQZTpL4ejQWEUSl6hoR+fHhrgyXxc9ZKfjzXjPxdPr6kT0zEQDUKqRp+g9f7ETZzrI6ZAAAAABJRU5ErkJggg==)"><video class="real" src="climb-3.mp4" poster="climb-3.jpg" muted loop playsinline preload="none"></video><button class="tap" type="button" aria-label="Play clip 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button></div>
-              <button class="snd" type="button" role="switch" aria-checked="false" aria-label="Sound for clip 3"><span>Sound</span><span class="sw"><i></i></span></button></div>
-          </div>
-        </div>
-
-        <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
-          <h3>Food, ranked</h3>
-          <p>An ongoing, deeply scientific leaderboard of where to eat.</p>
-          <!-- Reads beli.json (same folder). Edit that file and the board updates; if it is empty, only the link below shows. -->
-          <div class="board" hidden><div class="seg" role="tablist" aria-label="Beli lists" hidden></div><ol></ol><p class="asof muted"></p></div>
-          <a class="big only" href="https://beliapp.co/app/zachb_" target="_blank" rel="noopener"><strong>zachb_ on Beli</strong><span class="muted">See the full rankings</span></a>
-        </div>
-
-        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
-          <h3>In the headphones</h3>
-          <p>What's playing while I'm modeling parts or warming up on the wall.</p>
-          <div class="ph player" data-spotify="https://open.spotify.com/embed/playlist/3bd5Ddv1iiFweep4hHEPPJ?utm_source=generator&amp;theme=0"><div class="bones" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
-          <p><a class="link" href="https://open.spotify.com/playlist/3bd5Ddv1iiFweep4hHEPPJ" target="_blank" rel="noopener">Open the playlist in Spotify</a></p>
-          <p data-todo>On rotation: list a few artists or albums here.</p>
-        </div>
-
-        <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3">
-          <h3>What I'm reading</h3>
-          <p>Christian books worth your time.</p>
-          <div class="big"><strong>Crazy Love</strong><span class="muted">Francis Chan</span><p data-todo>Your own thoughts on this book.</p></div>
-          <div class="big"><strong>The Great Divorce</strong><span class="muted">C. S. Lewis</span><p data-todo>Your own thoughts on this book.</p></div>
-        </div>
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+        <h3>Food</h3>
+        <p>I keep a running list of everywhere I eat. Got a spot I need to try? Please tell me.</p>
+        <!-- Reads beli.json. While that file is empty, only the link shows. -->
+        <div class="board" hidden><div class="seg" role="tablist" aria-label="Beli lists" hidden></div><ol></ol><p class="asof"></p></div>
+        <a class="big" href="https://beliapp.co/app/zachb_" target="_blank" rel="noopener"><strong>zachb_ on Beli</strong><span>Open my full list</span></a>
+      </div>
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
+        <h3>Music</h3>
+        <p>The songs I keep coming back to.</p>
+        <div class="ph player" data-spotify="https://open.spotify.com/embed/playlist/3bd5Ddv1iiFweep4hHEPPJ?utm_source=generator&amp;theme=0"><div class="bones" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+        <p><a class="link" href="https://open.spotify.com/playlist/3bd5Ddv1iiFweep4hHEPPJ" target="_blank" rel="noopener">Open it in Spotify</a></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═════════ CONTACT ═════════ -->
-<section id="contact" data-flip>
-  <div class="wrap">
-    <h2 class="big-line">Let's build<br>something.</h2>
-    <p class="role">Open to conversations about hardware, automation, and anything that has to move precisely.</p>
-    <div class="cta">
-      <a class="mag" href="mailto:zachary.barandino@uwaterloo.ca"><span>Email me</span></a>
-      <a class="link" href="https://www.linkedin.com/in/zachary-barandino/" target="_blank" rel="noopener">LinkedIn</a>
-      <span class="muted">zachary.barandino@uwaterloo.ca</span>
-    </div>
+<section class="hello wrap" id="contact">
+  <h2>Say hello</h2>
+  <div class="say">
+    <p>Building something physical? Know a good climbing gym in Hong Kong? I'd love to hear from you.</p>
+    <p>zachary.barandino@uwaterloo.ca<br><a class="link" href="https://www.linkedin.com/in/zachary-barandino/" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
+  <div class="magbox"><a class="mag" href="mailto:zachary.barandino@uwaterloo.ca"><span>Email me</span></a></div>
 </section>
 </main>
+<footer><div class="wrap"><span>Zachary Barandino</span><span>2026</span></div></footer>
 
-<footer data-flip><div class="wrap"><span>Zachary Barandino, © 2026</span><button class="motion" type="button" role="switch" aria-checked="true"><span>Animations</span><span class="sw"><i></i></span></button></div></footer>
+<dialog class="pop" id="d-logger" aria-labelledby="h-logger"><button class="x" type="button" aria-label="Close Image Logger"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<div class="pop-in"><div class="figs"><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AXJpYwT8+Pv7+QYRDtHMyf3z+BUaIN7f1wIsMC5bYGM6QEHf8vPtAwVTXFtbYGAICAcDQj88yMzM/f7/CgILDAIJBggJysS85+vxAwAEDNHLxwz+8xYUDuXq6tPR0BcLA+z0/AL9BPpN/A84ByHqDwf69u8QCQfs8vn39fQDRD83LvUH7Q4EBRYNJhIP+/v6+wAFBfvzqE9Fv/FcJ8gAAAAASUVORK5CYII=)"><img class="real" src="assets/logger-1.jpg" width="864" height="648" alt="The finished jig with its Raspberry Pi and barcode scanner" loading=lazy></div><figcaption>The finished jig with its Raspberry Pi and barcode scanner</figcaption></figure><figure><div class="ph fit"><img class="real" src="assets/logger-2.jpg" width="583" height="236" alt="CAD of the camera jig" loading=lazy></div><figcaption>CAD of the camera jig</figcaption></figure><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAnElEQVR42gXBPQ6CMBgA0K/0J2JTFYlRJ01UDmA8gbdx8S6eysU4MTi5iQNESQsFBL76HlnQMwXZQeMRIkCOYckZSmVo4YaV0wjGYltjV2CGg2QdaXZaBbQMn+Uu5GYyIj2C8j+vLGCb/nDc31MWC9tOt0hmfnzlt4cgEb1InlJia/C4A8Hz3GmrCmbgnTRZ64yDWsDc+/lCfXkl//sTQ24DEy71AAAAAElFTkSuQmCC)"><img class="real" src="assets/logger-3.jpg" width="424" height="312" alt="Thermal test of the camera housing" loading=lazy></div><figcaption>Thermal test of the camera housing</figcaption></figure></div><div class="txt"><h2 id="h-logger" tabindex="-1">Image Logger</h2><p class="where">Electrans Technologies, 2026</p><p class="lead">Checking connector pins by eye is slow, and no two people do it quite the same way. This station does it with two cameras and a Raspberry Pi 5, and gives the operator a clear pass or fail. It handles pneumatic fittings and sheet metal defects too.</p>
+<h3>How I built it</h3><ul><li>3D printed a modular jig that holds the cameras, a blower fan and the LED lighting</li><li>Wrote the vision pipeline in Python with OpenCV and NumPy to correct lens distortion and line up both cameras</li><li>Built the pin detection from phase correlation, radial symmetry, NCC and RANSAC</li><li>Added push-button controls and barcode scanning so every part can be traced</li></ul><h3>How it turned out</h3><ul class="res"><li>74% less inspection time</li><li>Repeatable to 0.24° (1σ)</li><li>Over $2000 saved by fixing errors in software instead of machining new tooling</li></ul><h3>Made with</h3><p>Python, OpenCV, Raspberry Pi 5, 3D printing</p>
+<div class="pn"><button type="button" data-go="gripper" data-dir="-1"><span>Previous</span>Custom Gripper Fingers</button><button type="button" data-go="trailer" data-dir="1"><span>Next</span>Universal Trailer Tool</button></div></div></div></dialog>
+<dialog class="pop" id="d-trailer" aria-labelledby="h-trailer"><button class="x" type="button" aria-label="Close Universal Trailer Tool"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<div class="pop-in"><div class="figs"><figure><div class="ph fit"><img class="real" src="assets/trailer-1.jpg" width="487" height="223" alt="The full tool, labelled" loading=lazy></div><figcaption>The full tool, labelled</figcaption></figure><figure><div class="ph fit"><img class="real" src="assets/trailer-2.jpg" width="211" height="250" alt="Checking the working height with a person model" loading=lazy></div><figcaption>Checking the working height with a person model</figcaption></figure></div><div class="txt"><h2 id="h-trailer" tabindex="-1">Universal Trailer Tool</h2><p class="where">Electrans Technologies, 2026</p><p class="lead">Trailers come in all shapes, and plenty have been knocked around. This tool clamps onto the kingpin and marks out a hole pattern accurately anyway, even out in a corrosive yard.</p>
+<h3>How I built it</h3><ul><li>Picked a 7° lead angle on a 12 mm screw so it locks itself but still turns with under 10 lbs of force</li><li>Sized a dual-rail 304 stainless chassis to keep twist and droop under control</li><li>Designed an over-center latch with torsion springs to catch the kingpin and take the hit</li><li>Added inductive sensors and LEDs that run on ordinary 18V tool batteries</li></ul><h3>How it turned out</h3><ul class="res"><li>±0.254 mm marking precision</li><li>Under $5K</li><li>Works across different trailer types, dents and all</li></ul><h3>Made with</h3><p>SolidWorks, lead screws, inductive sensing, 304 stainless</p>
+<div class="pn"><button type="button" data-go="logger" data-dir="-1"><span>Previous</span>Image Logger</button><button type="button" data-go="onewheel" data-dir="1"><span>Next</span>Custom OneWheel</button></div></div></div></dialog>
+<dialog class="pop" id="d-onewheel" aria-labelledby="h-onewheel"><button class="x" type="button" aria-label="Close Custom OneWheel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<div class="pop-in"><div class="figs"><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AYZ9bQcLESY3SwL88SQbEurx+ejt7RMREQL//v0CAwQREBDa3OPCx9H/+/sRDxMOFCEEDgkENSkV6NCwk4mW8PDwdmhUDwkGBxswBMzT2ba/yBseJQ8PDRwdGhAkPQQHChQTEAMcEwn49vT8+vb17+cRDQoRERISDw4H//YDKx4OCgX9BwL3GBEIDwkA+vPp+fLt+/Xvh+Q744M+WQcAAAAASUVORK5CYII=)"><img class="real" src="assets/onewheel-2.jpg" width="807" height="605" alt="The assembled board" loading=lazy></div><figcaption>The assembled board</figcaption></figure><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AYZ6ZPz8/A8VGzM8ShkcHvX19ebn7RshJAT4+PUDAQMHBQIHAfr99O3i3+Tq8fwABQ0DOzEo+/r5BAICvcTM6+zsIRL9EgX09fTyBAQCAf8U8NLa77a70hsbFz+DXRgSDObv6AMoIhLw7fzy8fgIBP8nJSH4/APb4erp6/AE/Pn28vHzAf79GBAECgYB7/H0FQ8J+fn24uNN20ISY6EAAAAASUVORK5CYII=)"><img class="real" src="assets/onewheel-1.jpg" width="1500" height="1125" alt="One deck off, showing the battery beside the wheel" loading=lazy></div><figcaption>One deck off, showing the battery beside the wheel</figcaption></figure><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AaicgA4G+wYGAPX1AAoiOOzw/vXq5L69ugLm6O0GCAoC+gj28PX61tAQ+OAyJwcZFA0EDw0K8PYB8+jJsAkPE+kXOPHzAgsLHhUQAgIDBtnxAMUgQD0P3/Af19wiBPnw8jE0JgPn8f7x4NwDFCXqDhU1/s8a+g4kGxr17/UCKyIa+//89bip4s3u/hRsPSQ1+Pj4/e/0hMRJpl2VWn8AAAAASUVORK5CYII=)"><img class="real" src="assets/onewheel-3.jpg" width="908" height="677" alt="The 16S2P pack and its management board" loading=lazy></div><figcaption>The 16S2P pack and its management board</figcaption></figure><figure><div class="ph fit"><img class="real" src="assets/onewheel-4.jpg" width="478" height="311" alt="CAD of the full assembly" loading=lazy></div><figcaption>CAD of the full assembly</figcaption></figure></div><div class="txt"><h2 id="h-onewheel" tabindex="-1">Custom OneWheel</h2><p class="where">Electrium Mobility, 2025</p><p class="lead">I led a student team of 12 building a OneWheel from scratch: the frame, the battery pack, the motor control and the underglow (very important).</p>
+<h3>How I built it</h3><ul><li>Designed the frame in SolidWorks with weldments and sheet metal</li><li>Machined the aluminum, bent the sheet metal and 3D printed the electronics housings</li><li>Spot welded a 16S2P battery pack with its own battery management system</li><li>Wired in a 600 W motor and a VESC controller with a built-in IMU</li></ul><h3>How it turned out</h3><ul class="res"><li>Built within a $1000 budget</li><li>A 16S2P pack that keeps a 600 W motor fed</li></ul><h3>Made with</h3><p>SolidWorks, battery and BMS, spot welding, machining</p>
+<div class="pn"><button type="button" data-go="trailer" data-dir="-1"><span>Previous</span>Universal Trailer Tool</button><button type="button" data-go="caliper" data-dir="1"><span>Next</span>Digital Caliper</button></div></div></div></dialog>
+<dialog class="pop" id="d-caliper" aria-labelledby="h-caliper"><button class="x" type="button" aria-label="Close Digital Caliper"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<div class="pop-in"><div class="figs"><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAALCAIAAADN+VtyAAABHElEQVR42gXBvU7CQAAA4N61pT/X2pKCCiQSEykBJMafMDjqc/kU7q4uxsTFGEYbFweNiUQjZVCwLSmIAuWuLdz5feDi/Myu724US3c314NPV0Nou1wCgIMkTm/bj08vH82DliDpS8oYxyhjUMwIa1rGuX+AEJpmVpXFJE7pikFL5KEg9bpd3/Ps5qGSr8jIIBhD8trBneevbz8hJEjkK6eHV4jES7ieN06PGiZShoGPo7S1X+MATZcUjub4su1EmEx+Z9Nx6L67SGRI4fm3/lDQ1dEsyZmyqbG/0NMlilRZyBXz9b2qPggtU6lVCtNJiBdzy1BhdWfLLm+eHDc4AMc/0xUDCxJzgBOyBormmDLqBWHfD6OIFCw9jtN/BmGIt60oaF8AAAAASUVORK5CYII=)"><img class="real" src="assets/caliper-1.jpg" width="1125" height="1500" alt="Measuring in hand, with the readout on the breadboard" loading=lazy></div><figcaption>Measuring in hand, with the readout on the breadboard</figcaption></figure></div><div class="txt"><h2 id="h-caliper" tabindex="-1">Digital Caliper</h2><p class="where">Embedded prototype</p><p class="lead">A digital caliper made from a slide potentiometer, an ESP32 and a 3D printer. Slide the jaw and the reading updates live.</p>
+<h3>How I built it</h3><ul><li>Read the slider position through the ESP32&#x27;s 12-bit ADC, with firmware in C++</li><li>Built a calibration curve to turn raw readings into millimetres</li><li>Sent the result to an OLED screen over I²C, updating live</li></ul><h3>How it turned out</h3><ul class="res"><li>Accurate to ±1 mm</li><li>Calibrated from 4.7 to 123.3 mm</li></ul><h3>Made with</h3><p>ESP32, C++, I²C, SolidWorks, 3D printing</p>
+<div class="pn"><button type="button" data-go="onewheel" data-dir="-1"><span>Previous</span>Custom OneWheel</button><button type="button" data-go="maze" data-dir="1"><span>Next</span>Maze Runner</button></div></div></div></dialog>
+<dialog class="pop" id="d-maze" aria-labelledby="h-maze"><button class="x" type="button" aria-label="Close Maze Runner"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<div class="pop-in"><div class="figs"><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AVZTVhUJ+QIE+Qb7Avjp7vgFDA0yK/8I+QJNLiXu4f3P7SACEjA1S1v6FiMnEfkqFBwDHio/2fsh5dLJ7/foIygh9fHu8Orj9ubqA30XEy8H5vQQDCwxLtzc3BcXGN/BzyT9/wLjKgnaEPglGhAdITnf5PAFBP9YTk8jBRIDXyQmHusAC9rjDRIUL1FQPkE+IEBC5fzwYgBAN/JWdtUAAAAASUVORK5CYII=)"><img class="real" src="assets/maze-1.jpg" width="1500" height="1125" alt="The robot, grippers open" loading=lazy></div><figcaption>The robot, grippers open</figcaption></figure><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAA00lEQVR42gHIADf/AXx3XQoKC/n79gcA+/n27goCBOz3+c7S5ALm8P79AwM4FAT5E/oDMDBWSVZNAwomDwMCAAMFOA0AFfj4Ui1DThMX6NrGF0xZChQaAgYB9xLz+BskTRfW9gGruwcpMv3j5P/p7AIM+fEEOj76NibsDfsJTE3/+gD69PQRDxEECQsG9bnABuPyAgIJ8NHJ3fzgMUZhDgQRAjc1LQkL/e/q3AIB8QYK/f4LFtHKwv7gygT29PzDAwrw4+AZ+/ALCAjk6fve6eUJ+O5+T1wtIZIeiQAAAABJRU5ErkJggg==)"><img class="real" src="assets/maze-2.jpg" width="1465" height="1491" alt="One of the test mazes" loading=lazy></div><figcaption>One of the test mazes</figcaption></figure></div><div class="txt"><h2 id="h-maze" tabindex="-1">Maze Runner</h2><p class="where">Autonomous robot</p><p class="lead">A search and rescue robot in miniature. Drop it anywhere in a rectangular maze and it works out a route, finds the object and carries it out.</p>
+<h3>How I built it</h3><ul><li>Programmed depth-first search in C, using color, gyro and touch sensors</li><li>Designed rack and pinion grippers in SolidWorks</li><li>Prototyped the gripper designs quickly with 3D printing</li></ul><h3>How it turned out</h3><ul class="res"><li>67% success rate with very basic sensors</li><li>Proved out at a symposium presentation</li></ul><h3>Made with</h3><p>C, SolidWorks, 3D printing, laser cutting</p>
+<div class="pn"><button type="button" data-go="caliper" data-dir="-1"><span>Previous</span>Digital Caliper</button><button type="button" data-go="suspension" data-dir="1"><span>Next</span>Suspension Mount</button></div></div></div></dialog>
+<dialog class="pop" id="d-suspension" aria-labelledby="h-suspension"><button class="x" type="button" aria-label="Close Suspension Mount"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<div class="pop-in"><div class="figs"><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAA00lEQVR42gHIADf/Af7+/v7+/gABAujn6AkLDQ0QDNvZ49DS2gT4+fv+/v/6+vq0tLT19PUE9fkBFiMAAAEE8fL2BgcJ2NfY9PX26unp69zfESf8AAAABPz9//jy89HS1uLg3gsOEhYwNxgUESwqKwQCAf+wsbjV1doUEQ8nJiUaHB8zMjECAwME4+Lk19fWAPzt5+b7cG9uFxcU+vr7AAEBBAoLB/f29fr5/TEyNBQUEv39/QUFBAAAAAH9/f25usDj5elTUEgTExD+/v8BAQEAAAD9U2S112Y3EQAAAABJRU5ErkJggg==)"><img class="real" src="assets/suspension-1.jpg" width="363" height="361" alt="CAD of the front suspension" loading=lazy></div><figcaption>CAD of the front suspension</figcaption></figure><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAIAAAA8r+mnAAAAb0lEQVR42gFkAJv/Afz9/v8A/wT+Av77+tPw66rh7x3391UfGAQA/PwA+v7O9ei7490O+hL9CvIkFP7oAOMEutTouPrdHA8BCvIdxfHpXDAQDwEY4Pv0BNTs+f4WDwoI+v4U1iUJETwWKfn6/xb2Cv0PN/Fz32V3AAAAAElFTkSuQmCC)"><img class="real" src="assets/suspension-2.jpg" width="642" height="298" alt="FEA stress plot of the link" loading=lazy></div><figcaption>FEA stress plot of the link</figcaption></figure><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAALCAIAAADN+VtyAAABHElEQVR42gXB60rCUAAAYHfOmTubc3bmZmiphWFJUgRmFwn63wv0Hr1BD9Nz9CewkogYhlDpamtDSvOy+472fczN9dX9wyMrSzxJmWOQJcpasaxpT2jw1c9kxd7wB7mJ8Tx6fulyLJw4PnISQQgYn+FFhC8vGrd3nQDiSmUbCkQp7rb8eCGgILOSrdb3NypbSxqCvUbzoFYOnUm1VqeIS6UJITLmMTw+be1s5k/OzkFS+B2NXM+NYsoLPDw8as6DOC1yhmEX8uscn6R0YdtDUFiVMQe6rz0EoJQWEWRVVdEHOljGPsOwhOQ+BrqmaaVy6VM3TNMCvuc5sz9FzRnmt2lZkphptztv733g+QHGHKXRdDoDAAVhZNmmTKR/+DB5V2DEka0AAAAASUVORK5CYII=)"><img class="real" src="assets/suspension-3.jpg" width="605" height="807" alt="The scooter in the shop" loading=lazy></div><figcaption>The scooter in the shop</figcaption></figure></div><div class="txt"><h2 id="h-suspension" tabindex="-1">Suspension Mount</h2><p class="where">Electrium Mobility</p><p class="lead">The scooter needed a mount between its deck and its new suspension: strong, light, and snug enough not to rattle.</p>
+<h3>How I built it</h3><ul><li>Designed it in SolidWorks and made the drawings for water jetting</li><li>Ran FEA in SolidWorks to keep it strong without extra weight</li><li>Cut it from 10-gauge cold rolled steel</li></ul><h3>How it turned out</h3><ul class="res"><li>Safety factor above 2</li><li>20% lighter after optimization</li></ul><h3>Made with</h3><p>SolidWorks, FEA, water jetting</p>
+<div class="pn"><button type="button" data-go="maze" data-dir="-1"><span>Previous</span>Maze Runner</button><button type="button" data-go="clamp" data-dir="1"><span>Next</span>Spring-Loaded Part Clamp</button></div></div></div></dialog>
+<dialog class="pop" id="d-clamp" aria-labelledby="h-clamp"><button class="x" type="button" aria-label="Close Spring-Loaded Part Clamp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<div class="pop-in"><div class="figs"><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AbWxnAIBAQEA/gD+/fz9/QEDAwABA/79/QT8+vkHBgX9/v8BAgQKCAMBAgL9/gD3/P4EAwQE9Pb5m6a/+vsAGhoSIB4ZJB4THBcRAgUDA9/j7Pv/Av4A/9XZ5JeYqsXGzAcGBAT6+vwcFxEuHwoOERPn7PUaFAkfGxb3+PsE/v//FhYWSkhE7+7r+/TRER4LHhsWAwQH/0w/3KbJ0RkAAAAASUVORK5CYII=)"><img class="real" src="assets/clamp-1.jpg" width="545" height="436" alt="The two-part version, printed and assembled" loading=lazy></div><figcaption>The two-part version, printed and assembled</figcaption></figure><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AbS1qAQEAwEAAQYGBP39+/v6+v8BBPv6+wQDAwMGBgYJCAfl5OgCBQQUEw/7+/0EBAYEBQYGBAQFoam4xcfWBwkGbWRPIyIe+fn7AgQDBOfn68zM0eno4M7KyH6FmOrp7AQDAwT4+PoVFRZ1bWDZ2tu8wMkAAAALCgkAAQQE/f7+AgMEFRYYERAMIh8X/v4AAwME/f3/fMA8FYq7zzQAAAAASUVORK5CYII=)"><img class="real" src="assets/clamp-2.jpg" width="545" height="436" alt="The single-part version" loading=lazy></div><figcaption>The single-part version</figcaption></figure><figure><div class="ph fit"><img class="real" src="assets/clamp-3.jpg" width="347" height="260" alt="CAD of the single clamp" loading=lazy></div><figcaption>CAD of the single clamp</figcaption></figure><figure><div class="ph fit"><img class="real" src="assets/clamp-4.jpg" width="359" height="251" alt="CAD of the double clamp" loading=lazy></div><figcaption>CAD of the double clamp</figcaption></figure></div><div class="txt"><h2 id="h-clamp" tabindex="-1">Spring-Loaded Part Clamp</h2><p class="where">ATS Life Sciences, 2025</p><p class="lead">A compact clamp that grips the outside of a customer&#x27;s part passively, with no air or power needed.</p>
+<h3>How I built it</h3><ul><li>Modelled two concepts in SolidWorks, designed for 3D printing</li><li>Printed both and tested them on a dial table</li></ul><h3>How it turned out</h3><ul class="res"><li>Holds under 3g of acceleration</li><li>Less slipping than the versions before it</li></ul><h3>Made with</h3><p>SolidWorks, DFM, FDM 3D printing</p>
+<div class="pn"><button type="button" data-go="suspension" data-dir="-1"><span>Previous</span>Suspension Mount</button><button type="button" data-go="press" data-dir="1"><span>Next</span>Bushing Press</button></div></div></div></dialog>
+<dialog class="pop" id="d-press" aria-labelledby="h-press"><button class="x" type="button" aria-label="Close Bushing Press"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<div class="pop-in"><div class="figs"><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAFCAIAAAD38zoCAAAAiElEQVR42gF9AIL/AP///////////6Ggn87Ozv///+vs8+Xn8AHGzdLRzcvf4uYA9ezq3NQTR2kLBANXQjYDEhMYuru36uXa8/Pu4ejuq9T11eDoDQcCAfT098XEvJ6gmuT0CBMjMks/OEs7LhYRDgH////09PXn6Ono8PU5MCkEBAQAAAD8/f7mC00GmMX+/QAAAABJRU5ErkJggg==)"><img class="real" src="assets/press-1.jpg" width="588" height="356" alt="The full machine in CAD" loading=lazy></div><figcaption>The full machine in CAD</figcaption></figure><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAFCAIAAAD38zoCAAAAgklEQVR42gXBuwrCMBQA0DxuXmqjQ5EUJ5fiDwh+gv8P4uRUcNLGWkxJSHI9hx4v17Z8nBq0lZHokBwy9cA92O3OErOwp9iMNMuSHCA90Al6+V5IMKteC1sFNuswvnyLms0Cap6AcMoUCIMFCH5nXuGeT+Snzl2jik8xMtvdBuq5+wN1ZzFynSNmxQAAAABJRU5ErkJggg==)"><img class="real" src="assets/press-2.jpg" width="465" height="273" alt="The rotary table and tooling" loading=lazy></div><figcaption>The rotary table and tooling</figcaption></figure></div><div class="txt"><h2 id="h-press" tabindex="-1">Bushing Press</h2><p class="where">PWO Canada, 2024</p><p class="lead">PWO had a bushing press on the way and no 3D model of it. I built one from photos, 2D drawings and parts lists.</p>
+<h3>How I built it</h3><ul><li>Modelled the parts and assemblies in SolidEdge</li><li>Estimated missing dimensions from photos</li><li>Included the electrical systems so the model could really be used</li></ul><h3>How it turned out</h3><ul class="res"><li>Detailed tooling that&#x27;s easy to change for future fixtures</li></ul><h3>Made with</h3><p>SolidEdge, reverse engineering</p>
+<div class="pn"><button type="button" data-go="clamp" data-dir="-1"><span>Previous</span>Spring-Loaded Part Clamp</button><button type="button" data-go="gauge" data-dir="1"><span>Next</span>4-Pin Gauge Mount</button></div></div></div></dialog>
+<dialog class="pop" id="d-gauge" aria-labelledby="h-gauge"><button class="x" type="button" aria-label="Close 4-Pin Gauge Mount"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<div class="pop-in"><div class="figs"><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AbOvqRYWFQQFBr/AwRsaGiAfHgEBAfLy8gQSERD9/f3r7ejc3t/7/Prt7uz5+f02NDAE9vf3AQIB19jYDA0M09TYBwgIIyAg////Av39/fr6+xoYF93d3fT19iYnKQAAAObn6QQAAQECAQISEhJFQ0Hy8vMRDgr7+wcEAwQEFBMSAwMG7O3sHx4fBAMDAAAABQUGCgkJ4dM9/Q0LpCkAAAAASUVORK5CYII=)"><img class="real" src="assets/gauge-1.jpg" width="807" height="605" alt="The finished mount" loading=lazy></div><figcaption>The finished mount</figcaption></figure><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/Aebp8fz8/fTz8vX29gcHCAkKDfz8+wUEBAT5+Pj+/wC7ubTt6+YYGRxHTFcDAwT8/f0DOTk4BP/3/v38vbu1HRwc9PHr6ejlJygqBCUmKMDAvw8MCTM3QQcICMjHxQcHBhsbGQIyMCvz9fji6PAODw/x8PAGBwg8PkAmJyUA/f39yMfG6ejm7u7sqKal2NfX/////f3/XEhQwTdGQXEAAAAASUVORK5CYII=)"><img class="real" src="assets/gauge-2.jpg" width="538" height="370" alt="CAD of the mount in its station" loading=lazy></div><figcaption>CAD of the mount in its station</figcaption></figure><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAALCAIAAADN+VtyAAABHklEQVR42gETAez+ATk3OnJuZy0pJrCztK20uisoJjMwNAkICgEGBQMpKSf7/Pz8+/0PERElISQnJycA/wEEJick9vb2APr99/v5AAIAAwIC+fj6BAHpBA4KCSgzNxIL/BUeHggGDAsIBunr78fG2AN3dmr29wYaISgODxr+/gbp6vIB+/r6+AMB6evnWlZa6+vtBQYHEA4N7ezrf4B8LSwqBN3UtQ8M/PPxBywuKzEtJszLy/Pv7QcH/QHPzrb9/gmVj5sOEBH/AAQZGhYE7vMuNScDIx4wHSEk6ujl1tXUA/4BGQwQIikg/wYDBO3r7OPf4mFkXjQwLvf18ywvKvj7/HJwdgQnKCkEA/0KCAI9QjsDAfz4+f5kZm/Y2NdfV3Q0ySNz0AAAAABJRU5ErkJggg==)"><img class="real" src="assets/gauge-3.jpg" width="605" height="807" alt="The mount in use" loading=lazy></div><figcaption>The mount in use</figcaption></figure></div><div class="txt"><h2 id="h-gauge" tabindex="-1">4-Pin Gauge Mount</h2><p class="where">Linamar, 2024</p><p class="lead">Operators gauge these parts by hand. This stand holds the part for them and adjusts in three directions to suit whoever is using it.</p>
+<h3>How I built it</h3><ul><li>Designed with SolidWorks sheet metal and weldments</li><li>Used interference detection to check the range of motion in 3 planes</li><li>Built it from 6061-T6 aluminum, using stock from local suppliers</li></ul><h3>How it turned out</h3><ul class="res"><li>22% faster cycles</li><li>50% less operator error</li></ul><h3>Made with</h3><p>SolidWorks, sheet metal, 6061-T6 aluminum</p>
+<div class="pn"><button type="button" data-go="press" data-dir="-1"><span>Previous</span>Bushing Press</button><button type="button" data-go="gripper" data-dir="1"><span>Next</span>Custom Gripper Fingers</button></div></div></div></dialog>
+<dialog class="pop" id="d-gripper" aria-labelledby="h-gripper"><button class="x" type="button" aria-label="Close Custom Gripper Fingers"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<div class="pop-in"><div class="figs"><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AX58eUFAPBMTFgUHBvT09gD+/QICAe7u7gHU0cr6+vvu7/AAAgAHBgff3+IbGRkNDQsE6enssrW50NDOPj462dnb1dXVREJDT05MAv39+ggGARoZGfv7+wsKCCQjIhkZGPP09AT+/v5FREP09fX6+voYGRf+/f37+/3//gAEFBQV+vr6/v/9CQgH9vT1AAEBAP8AExMWT/NKUIkYPOYAAAAASUVORK5CYII=)"><img class="real" src="assets/gripper-1.jpg" width="807" height="605" alt="The machined fingers" loading=lazy></div><figcaption>The machined fingers</figcaption></figure><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAmElEQVR42gXBsQ6CMBAA0CuIRCi2tEa7CE6KixM4+OUGJxInBxc3ElcccCAmLrbc+R5DxGEYmqbpuo6IVsaU1WkaRkBEdV0bY+KY8zgpisP5cn31X9a/P34QPNv2cb9JuZwnwo2/fLv3CMA5l+VrO46MUXmssk2mUj5ZKI6Ivs9lmgqlhY6E3hGABwAAgEjhLERwhGStJcQ/xZ9CCYNklG8AAAAASUVORK5CYII=)"><img class="real" src="assets/gripper-3.jpg" width="419" height="332" alt="Gripping a shaft, in CAD" loading=lazy></div><figcaption>Gripping a shaft, in CAD</figcaption></figure><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAHCAIAAAC6O5sJAAAAt0lEQVR42gXBPQuCQBgA4Pc+PPogTa1oiGrwF7REf6ahqS2iXxgEUdDWVEP2JVgOKifpeef1PGi+WBX5j3O+WS9n04kooZTVNwwoRkgpZRiGY7tKY/92DZ83CiUVQgBUvV4/5b/g4R92Wwyq49q0bZkItc1W83I+3YnsOub+ePLvhBZCJEnsDTxdZu9P8no9eZaNR0NaVWBaDmMsTeMo+uZFwRjTWuNavSGlVEpijAkhCCGtNQD8AUWLWwmQDmfCAAAAAElFTkSuQmCC)"><img class="real" src="assets/gripper-4.jpg" width="370" height="318" alt="Close-up of the contact points" loading=lazy></div><figcaption>Close-up of the contact points</figcaption></figure><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAJCAIAAACAMfp5AAAA4klEQVR42gXBz0rDMBwH8G/SsKarnZ0DRbx4UkHw4NtJmegbyGAv4PAi7ORhQ3eb/0AfQFDp5l3rcJo0+SXx82HeewCMMQCP93er7c7m1vbyV3EAAP6U6vfOTo+L2+kULLKWuNaGMTa5vrkYnPNI7B8cKm28D3zxoxZL+vz6zlqZlPFH+e5cIOe5rolHwpgagJTy+emByIqIi431fHg5mIyvGo24qqq83VnLEyDhSSzeXl/m8xkAIlfXurUiszTm3vuie3JUdJtpqpXa2d0DEEIAkXPOhRDKshyPRkTOWjLG/gPG2HQvXA4fsAAAAABJRU5ErkJggg==)"><img class="real" src="assets/gripper-5.jpg" width="327" height="354" alt="First finger" loading=lazy></div><figcaption>First finger</figcaption></figure><figure><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAA0UlEQVR42gXBQUsCQRQA4Hnj7K4ybqa5LYE3yzIR8dahQPAk+h86ePBHFv4ALx2CUAsi0D1EKcEUzryd9/o+IKIccb//Pk3PhBDEwpjD38EqAHhdL5+fFq2rTljU1rla0gjCkmIW1uUPj/PV6u3yolk5ruqjFAqR/DFoHVlr47Lu93rC4+7rk1kqxNxhjs69LNebbdY6b95d30jJMtZBt9u+n84ABKILAnVS1Wk9VlFYKEaV0XiSZZvtx/vtYJgkdQAQROS9R0Rm/jWGmYnYe/8PPDtotMF+LqwAAAAASUVORK5CYII=)"><img class="real" src="assets/gripper-6.jpg" width="304" height="321" alt="Second finger" loading=lazy></div><figcaption>Second finger</figcaption></figure></div><div class="txt"><h2 id="h-gripper" tabindex="-1">Custom Gripper Fingers</h2><p class="where">Linamar, 2024</p><p class="lead">These fingers let a robot pick up engine shafts by their grooves and tapers instead of the journals, which is where earlier designs held on.</p>
+<h3>How I built it</h3><ul><li>Added features that locate themselves, so there&#x27;s less to machine and assemble</li><li>Used dowel rings to line up the parts within 20 microns</li><li>Checked the contact points on both tapers in AutoCAD</li><li>Made from case-hardened AISI 8620 steel</li></ul><h3>How it turned out</h3><ul class="res"><li>72% lower manufacturing cost</li><li>56% less scrap than the previous design</li></ul><h3>Made with</h3><p>SolidWorks, AutoCAD, DFM/A, 8620 steel</p>
+<div class="pn"><button type="button" data-go="gauge" data-dir="-1"><span>Previous</span>4-Pin Gauge Mount</button><button type="button" data-go="logger" data-dir="1"><span>Next</span>Image Logger</button></div></div></div></dialog>
 
 <script>
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const rm = { get matches() { return document.documentElement.classList.contains('calm'); } };
-const css = getComputedStyle(document.documentElement);
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const root = document.documentElement, css = getComputedStyle(root), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mod = (a, n) => ((a % n) + n) % n;
+const calm = () => root.classList.contains('calm');
 
-/* ── Spring engine ────────────────────────────────────────────────
-   One shared loop, fixed 240 Hz steps, so motion is the same on a
-   60 Hz laptop and a 120 Hz phone. Springs keep their velocity when
-   retargeted, which is why interrupting any of these feels natural. */
+/* ── Spring engine: one loop, fixed 240 Hz steps, velocity kept when retargeted ── */
 class Spring {
   constructor(x, k, z) { this.x = this.to = x; this.v = 0; this.tune(k, z); }
   tune(k, z) { this.k = k; this.c = 2 * z * Math.sqrt(k); return this; }
@@ -596,56 +504,40 @@ const live = new Set(); let raf = 0, last = 0;
 function run(sim) { live.add(sim); if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
 function tick(t) {
   const n = clamp(Math.round((t - last) / 1000 * 240), 1, 12); last = t;
-  for (const s of [...live]) {
-    for (let i = 0; i < n; i++) s.step(1 / 240);
-    if (s.idle()) { live.delete(s); s.rest && s.rest(); }
-    s.draw();
-  }
+  for (const s of [...live]) { for (let i = 0; i < n; i++) s.step(1 / 240); if (s.idle()) { live.delete(s); s.rest?.(); } s.draw(); }
   raf = live.size ? requestAnimationFrame(tick) : 0;
 }
-
-/* Two edges, two springs. The leading edge is stiff, the trailing edge is
-   loose, so the shape stretches mid-move and squashes as it lands.
-   Drives both the nav pill (4) and the sound switches (1). */
+/* Two edges, two springs: the leading edge is stiff, the trailing edge is loose. */
 class Glide {
   constructor(draw, lead, trail) { this.l = new Spring(0, 1, 1); this.r = new Spring(0, 1, 1); this.draw = () => draw(this.l.x, this.r.x); this.p = [lead, trail]; }
   to(l, r, jump) {
     const right = l + r > this.l.to + this.r.to, [lead, trail] = this.p;
-    this.r.tune(...(right ? lead : trail)); this.l.tune(...(right ? trail : lead));
-    this.l.to = l; this.r.to = r;
-    if (jump || rm.matches) { this.l.snap(); this.r.snap(); this.draw(); } else run(this);
+    this.r.tune(...(right ? lead : trail)); this.l.tune(...(right ? trail : lead)); this.l.to = l; this.r.to = r;
+    if (jump || calm()) { this.l.snap(); this.r.snap(); this.draw(); } else run(this);
   }
   step(h) { this.l.step(h); this.r.step(h); }
   idle() { return this.l.done && this.r.done; }
   rest() { this.l.snap(); this.r.snap(); }
 }
-
-/* A knob in a track: used by the sound switches and the Animations switches. */
-function makeSwitch(knob, W = 46, S = 20, P = 3) {
-  const g = new Glide((l, r) => { const pinch = clamp((r - l - S) * .16, -1.6, 3); knob.style.clipPath = `inset(${P + pinch}px ${W - r}px ${P + pinch}px ${l}px round 99px)`; }, [900, .74], [250, .64]);
-  g.to(P, P + S, true);
-  return (on, jump) => on ? g.to(W - P - S, W - P, jump) : g.to(P, P + S, jump);
+function play(el, frames, duration, ease) {
+  const easing = ease.startsWith('--') ? css.getPropertyValue(ease).trim() : ease;
+  try { return el.animate(frames, { duration, easing, fill: 'both' }); }
+  catch { return el.animate(frames, { duration, easing: 'cubic-bezier(.2,.9,.3,1.1)', fill: 'both' }); }
 }
 
-/* ── 1 + 4. Top bar ─────────────────────────────────────────────────
-   The pill squashes thin while it stretches and bulges as it lands. Its
-   momentum also pushes the bar itself, which leans, flattens and springs back. */
-const track = $('.track'), items = $$('.track > ul > li'), links = items.map(li => $('a', li)), ids = links.map(a => a.hash.slice(1));
-const PAD = 5, root = document.documentElement;
-const over = document.createElement('div'), ghost = document.createElement('div');   // over: same labels, inverted, seen only inside the pill
+/* ── Top bar: pill glide with squash; the bar itself leans with the pill ── */
+const track = $('.track'), items = $$('.track > ul > li'), links = items.map(li => $('a', li)), ids = links.map(a => a.hash.slice(1)), PAD = 5;
+const over = document.createElement('div'), ghost = document.createElement('div');
 over.className = 'track-on'; ghost.className = 'ghost'; over.setAttribute('aria-hidden', 'true');
 over.innerHTML = '<ul>' + items.map((li, i) => `<li class="${li.className}"><span class="t">${links[i].textContent}</span>${$('.chev', li)?.outerHTML || ''}</li>`).join('') + '</ul>';
-track.prepend(ghost); track.append(over);
-const overItems = $$('li', over);
+track.prepend(ghost); track.append(over); const overItems = $$('li', over);
 const squash = (el, g, amt) => (l, r) => {
   const W = track.offsetWidth, want = g().r.to - g().l.to, short = Math.max(0, want - 10 - (r - l)) / 2;
-  const thin = clamp((r - l - want) * amt, -3, 9); l = Math.max(2, l - short); r = Math.min(W - 2, r + short);   // stay inside the bar and around the label
+  const thin = clamp((r - l - want) * amt, -3, 9); l = Math.max(2, l - short); r = Math.min(W - 2, r + short);
   el.style.clipPath = `inset(${PAD + thin}px ${W - r}px ${PAD + thin}px ${l}px round 99px)`;
 };
-const pill = new Glide(squash(over, () => pill, .07), [560, .76], [150, .74]);
-const hover = new Glide(squash(ghost, () => hover, .06), [700, .8], [260, .68]);
-const lean = new Spring(0, 280, .42);
-const bar = {
+const pill = new Glide(squash(over, () => pill, .07), [560, .76], [150, .74]), hover = new Glide(squash(ghost, () => hover, .06), [700, .8], [260, .68]);
+const lean = new Spring(0, 280, .42), bar = {
   step(h) { lean.to = live.has(pill) ? clamp((pill.l.v + pill.r.v) * .0024, -9, 9) : 0; lean.step(h); },
   idle: () => !live.has(pill) && lean.done, rest() { lean.snap(0); },
   draw() { const a = Math.abs(lean.x); track.style.transform = a ? `translateX(${lean.x.toFixed(2)}px) scale(${(1 + a * .0035).toFixed(4)}, ${(1 - a * .0085).toFixed(4)})` : ''; }
@@ -656,79 +548,61 @@ function setSection(id, jump) {
   if (id === section && !jump) return;
   const first = !section; section = id;
   links.forEach((a, i) => ids[i] === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-  over.classList.toggle('on', !!id);
-  if (!id) return;
-  root.style.setProperty('--accent', `var(--acc-${id})`);
-  if (!track.offsetWidth) return;
+  over.classList.toggle('on', !!id); if (!id || !track.offsetWidth) return;
   const [l, r] = box(ids.indexOf(id));
-  if (first && !jump) { const c = (l + r) / 2; pill.to(c - 12, c + 12, true); }       // first appearance: opens from a dot
-  pill.to(l, r, jump);
-  if (!jump && !rm.matches) run(bar);
+  if (first && !jump) { const c = (l + r) / 2; pill.to(c - 19, c + 19, true); }     // starts as a red dot, then opens
+  pill.to(l, r, jump); if (!jump && !calm()) run(bar);
 }
 function spy() {
-  if (lock) return;
-  const mid = innerHeight * .42; let cur = null;
+  if (lock) return; const mid = innerHeight * .42; let cur = null;
   for (const id of ids) if ($('#' + id).getBoundingClientRect().top <= mid) cur = id;
-  if (innerHeight + scrollY >= root.scrollHeight - 4) cur = ids[ids.length - 1];
+  if (innerHeight + scrollY >= root.scrollHeight - 4) cur = ids.at(-1);
   setSection(cur);
 }
 const unlock = () => { clearTimeout(lock); lock = 0; spy(); };
-function headFor(id) { clearTimeout(lock); lock = 0; setSection(id); lock = setTimeout(unlock, 1400); }  // go straight there, don't stop at every section on the way
+function headFor(id) { clearTimeout(lock); lock = 0; setSection(id); lock = setTimeout(unlock, 1400); }
 links.forEach((a, i) => a.addEventListener('click', () => headFor(ids[i])));
 addEventListener('scrollend', () => lock && unlock());
-let spyRaf = 0;
-addEventListener('scroll', () => { spyRaf ||= requestAnimationFrame(() => { spyRaf = 0; spy(); }); }, { passive: true });
-const remeasure = () => section && setSection(section, true);
-addEventListener('resize', remeasure); document.fonts?.ready.then(remeasure);
+let spyRaf = 0; addEventListener('scroll', () => { spyRaf ||= requestAnimationFrame(() => { spyRaf = 0; spy(); }); }, { passive: true });
+const remeasure = () => section && setSection(section, true); addEventListener('resize', remeasure); document.fonts?.ready.then(remeasure);
 items.forEach((li, i) => li.addEventListener('pointerenter', e => {
-  if (e.pointerType !== 'mouse') return;
-  const [l, r] = box(i), c = (l + r) / 2;
-  if (!ghost.classList.contains('on')) hover.to(c - 14, c + 14, true);
-  ghost.classList.add('on'); hover.to(l, r);
+  if (e.pointerType !== 'mouse') return; const [l, r] = box(i), c = (l + r) / 2;
+  if (!ghost.classList.contains('on')) hover.to(c - 14, c + 14, true); ghost.classList.add('on'); hover.to(l, r);
 }));
 track.addEventListener('pointerleave', () => { const c = (hover.l.to + hover.r.to) / 2; ghost.classList.remove('on'); hover.to(c - 14, c + 14); });
 spy();
 
-/* ── 7. Origin-aware menus ──────────────────────────────────────────
-   Every menu starts at the size and position of the thing that opened it,
-   grows out of it on a spring, and folds back into it. */
-function play(el, frames, duration, ease) {
-  const easing = ease.startsWith('--') ? css.getPropertyValue(ease).trim() : ease;
-  try { return el.animate(frames, { duration, easing, fill: 'both' }); }
-  catch { return el.animate(frames, { duration, easing: 'cubic-bezier(.2,.9,.3,1.1)', fill: 'both' }); }
-}
+/* ── Menus that grow out of the thing that opened them ── */
 const pops = [];
 class Pop {
   constructor(btn, el, from, onState) { Object.assign(this, { btn, el, from, onState, open: false, anim: null, viaHover: false }); pops.push(this); }
   set(open, refocus) {
-    if (this.open === open) return; this.open = open;
-    if (open) pops.forEach(p => p !== this && p.set(false));
+    if (this.open === open) return; this.open = open; if (open) pops.forEach(p => p !== this && p.set(false));
     const { btn, el } = this; btn.setAttribute('aria-expanded', open); this.onState?.(open); el.hidden = false;
-    const w = el.offsetWidth, h = el.offsetHeight, f = this.from;
-    let fx = f.offsetLeft, fy = f.offsetTop; if (track.contains(f)) { fx += track.offsetLeft; fy += track.offsetTop; }
+    const w = el.offsetWidth, h = el.offsetHeight, f = this.from, inBar = track.contains(f);
+    let fx = f.offsetLeft, fy = f.offsetTop; if (inBar) { fx += track.offsetLeft; fy += track.offsetTop; }
     const cx = fx + f.offsetWidth / 2, cy = fy + f.offsetHeight / 2;
-    if (track.contains(f)) el.style.left = clamp(cx - w / 2, 12, $('.nav').offsetWidth - w - 12) + 'px';
+    if (inBar) el.style.left = clamp(cx - w / 2, 12, $('.nav').offsetWidth - w - 12) + 'px';
     el.style.transformOrigin = `${cx - el.offsetLeft}px ${cy - el.offsetTop}px`;
-    const running = this.anim?.playState === 'running', now = getComputedStyle(el), at = { transform: now.transform, opacity: now.opacity };
-    this.anim?.cancel();
-    const shut = { transform: `scale(${(f.offsetWidth / w).toFixed(3)}, ${(f.offsetHeight / h).toFixed(3)})`, opacity: 0 }, full = { transform: 'scale(1)', opacity: 1 };
-    const start = running ? at : open ? shut : full;
-    const k = rm.matches ? [{ opacity: open ? 0 : 1 }, { opacity: open ? 1 : 0 }] : open ? [start, { opacity: 1, offset: .16 }, full] : [start, { opacity: 1, offset: .7 }, shut];
-    const a = this.anim = play(el, k, rm.matches ? 90 : open ? 440 : 230, open ? '--spring' : 'cubic-bezier(.45,0,.75,.45)');
+    const running = this.anim?.playState === 'running', now = getComputedStyle(el), at = { transform: now.transform, opacity: now.opacity }; this.anim?.cancel();
+    const shut = { transform: `scale(${(f.offsetWidth / w).toFixed(3)}, ${(f.offsetHeight / h).toFixed(3)})`, opacity: 0 }, full = { transform: 'scale(1)', opacity: 1 }, start = running ? at : open ? shut : full;
+    const k = calm() ? [{ opacity: open ? 0 : 1 }, { opacity: open ? 1 : 0 }] : open ? [start, { opacity: 1, offset: .16 }, full] : [start, { opacity: 1, offset: .7 }, shut];
+    const a = this.anim = play(el, k, calm() ? 90 : open ? 440 : 230, open ? '--spring' : 'cubic-bezier(.45,0,.75,.45)');
     if (!open) a.onfinish = () => { el.hidden = true; a.cancel(); };
     if (!open && refocus) btn.focus();
   }
 }
+const shutAll = () => pops.forEach(p => p.set(false));
 const mb = $('.menu-btn'), phone = new Pop(mb, $('#menu'), mb, o => $('span', mb).textContent = o ? 'Close' : 'Menu');
 mb.addEventListener('click', () => phone.set(!phone.open));
 $$('#menu a').forEach(a => a.addEventListener('click', () => { phone.set(false); headFor(a.hash.slice(1)); }));
-// fill the top-bar menus from the page itself, so they never go out of date
 const fill = (id, sec, els, act) => $(id).append(...els.map((el, i) => {
-  const a = document.createElement('a'); el.id ||= sec + '-' + (i + 1); a.href = '#' + (act ? sec : el.id);
-  a.textContent = ($('h3, .n', el) || el).textContent.trim();
-  a.addEventListener('click', () => { act?.(i); pops.forEach(p => p.set(false)); headFor(sec); }); return a;
+  const a = document.createElement('a'); a.href = '#' + (act ? sec : el.id); a.textContent = ($('h3', el) || el).textContent.trim();
+  a.addEventListener('click', e => { if (act) act(i, a, e); shutAll(); if (!e.defaultPrevented) headFor(sec); }); return a;
 }));
-fill('#s-work', 'work', $$('.xp > li')); fill('#s-projects', 'projects', $$('.pj, .pm')); fill('#s-off', 'off', $$('.gond'), i => choose(i));
+fill('#s-work', 'work', $$('.xp > li'));
+fill('#s-projects', 'projects', $$('.tile'), (i, a, e) => { e.preventDefault(); openProject($$('.tile')[i].id.slice(2), a); });
+fill('#s-off', 'off', $$('.gond'), i => choose(i));
 items.forEach((li, i) => {
   const btn = $('.drop', li); if (!btn) return;
   const el = $('#' + btn.getAttribute('aria-controls')), p = new Pop(btn, el, li, o => { li.classList.toggle('open', o); overItems[i].classList.toggle('open', o); });
@@ -738,234 +612,170 @@ items.forEach((li, i) => {
     z.addEventListener('pointerleave', e => e.pointerType === 'mouse' && soon(false, 160));
   }
   btn.addEventListener('click', e => { clearTimeout(t); if (p.open && p.viaHover && e.detail) { p.viaHover = false; return; } p.viaHover = false; p.set(!p.open); if (p.open && !e.detail) $('a', el).focus(); });
-  el.addEventListener('keydown', e => {
-    const a = $$('a', el), n = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!n) return;
-    e.preventDefault(); a[(a.indexOf(document.activeElement) + n + a.length) % a.length].focus();
-  });
+  el.addEventListener('keydown', e => { const a = $$('a', el), n = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!n) return; e.preventDefault(); a[mod(a.indexOf(document.activeElement) + n, a.length)].focus(); });
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') pops.forEach(p => p.set(false, p.el.contains(document.activeElement))); });
-addEventListener('pointerdown', e => { if (!e.target.closest('.menu, .menu-btn, .track li')) pops.forEach(p => p.set(false)); });
-$('.nav').addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('.menu, .menu-btn, .drop')) pops.forEach(p => p.set(false)); });
+addEventListener('pointerdown', e => { if (!e.target.closest('.menu, .menu-btn, .track li')) shutAll(); });
+$('.nav').addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('.menu, .menu-btn, .drop')) shutAll(); });
 
-/* ── 5. Skeleton handoff ────────────────────────────────────────────
-   The placeholder is a few-pixel version of the real picture in a box of
-   the final size. When the picture is ready, the shimmer makes one last
-   pass and the real thing is uncovered along its edge. */
-function handoff(box, ready) {
-  let shown = box.classList.contains('loading');
-  const wait = setTimeout(() => { shown = true; box.classList.add('loading'); }, 60);   // cached? never flash a skeleton
-  return ready.then(() => {
-    clearTimeout(wait);
-    if (!shown) return;
-    box.classList.remove('loading');
-    if (rm.matches) return;
-    box.classList.add('handoff');
-    return new Promise(r => setTimeout(() => { box.classList.remove('handoff'); r(); }, 470));
-  });
+/* ── Skeleton handoff: the last shimmer pass uncovers the real thing ── */
+function handoff(b, ready) {
+  let shown = b.classList.contains('loading'); const wait = setTimeout(() => { shown = true; b.classList.add('loading'); }, 60);
+  return ready.then(() => { clearTimeout(wait); if (!shown) return; b.classList.remove('loading'); if (calm()) return; b.classList.add('handoff'); return new Promise(r => setTimeout(() => { b.classList.remove('handoff'); r(); }, 470)); });
 }
-const imgReady = im => im.complete && im.naturalWidth ? Promise.resolve() : new Promise(r => { im.onload = r; im.onerror = r; });
-$$('.hero .ph, .pj-body .ph').forEach(b => {
-  const im = $('img', b);
-  if (im.loading !== 'lazy') return handoff(b, imgReady(im));
-  b._load = () => { b._load = null; handoff(b, imgReady(im)); };
-});
-$$('.reel .ph').forEach(b => { const im = new Image(); im.src = $('video', b).poster; handoff(b, imgReady(im)); });
+const imgReady = im => (im.loading = 'eager', im.complete && im.naturalWidth) ? Promise.resolve() : new Promise(r => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); });
+handoff($('.hero .ph'), imgReady($('.hero img')));
+const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); handoff(e.target, imgReady($('img', e.target))); } }), { rootMargin: '300px' });
+$$('.tile .ph').forEach(b => near.observe(b));
 const player = $('.player');
 function loadPlayer() {
-  if (!player.dataset.spotify) return;
-  const f = document.createElement('iframe');
+  if (!player.dataset.spotify) return; const f = document.createElement('iframe');
   f.className = 'real'; f.title = 'Spotify playlist'; f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-  const done = new Promise(r => f.onload = r);
-  f.src = player.dataset.spotify; player.dataset.spotify = '';
-  player.classList.add('loading'); player.append(f);
+  const done = new Promise(r => f.onload = r); f.src = player.dataset.spotify; player.dataset.spotify = ''; player.classList.add('loading'); player.append(f);
   handoff(player, done).then(() => $('.bones', player).remove());
 }
 
-/* ── Show more ──────────────────────────────────────────────────────
-   The photo unfolds out of the button you pressed while everything below is
-   pushed down by its bottom edge. Transforms only; height is never animated. */
-const flips = $$('[data-flip]');
-function toggleBody(btn, body) {
-  const open = btn.getAttribute('aria-expanded') !== 'true', lab = btn.classList.contains('more') && $('span', btn);
-  [...flips].forEach(f => { f._a?.finish(); });
-  btn.setAttribute('aria-expanded', open); if (lab) lab.textContent = open ? 'Show less' : 'Show more';
-  const after = flips.filter(f => body.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING);
-  const tops = () => after.map(f => f.getBoundingClientRect().top + scrollY);
-  const y0 = tops(); body.hidden = !open; const y1 = tops();
-  if (open) $$('.ph', body).forEach(p => p._load && p._load());
-  if (rm.matches) return;
-  if (!open) body.hidden = false;                       // stay visible until it has been covered
-  const B = body.getBoundingClientRect(), b = $('.chev', btn).getBoundingClientRect(), ph = $('.ph', body), W = ph ? ph.offsetWidth : B.width;
-  const folded = { transform: `scale(${(40 / W).toFixed(3)}, .02)` }, flat = { transform: 'scale(1)' };
-  body.style.transformOrigin = `${clamp(b.left + 6 - B.left, 0, W)}px 0`; body.style.width = 'auto';
-  flips.push(body); const ba = body._a = play(body, open ? [folded, flat] : [flat, folded], 420, '--soft');
-  ba.finished.then(() => { if (!open) body.hidden = true; ba.cancel(); body._a = null; flips.splice(flips.indexOf(body), 1); }, () => {});
-  after.forEach((f, i) => {
-    const d = y1[i] - y0[i]; if (!d) return;
-    const a = f._a = play(f, open ? [{ transform: `translateY(${-d}px)` }, { transform: 'none' }] : [{ transform: 'none' }, { transform: `translateY(${d}px)` }], 420, '--soft');
-    a.finished.then(() => { if (!open) body.hidden = true; a.cancel(); f._a = null; }, () => {});
-  });
-  if (!open && !after.some((f, i) => y1[i] - y0[i])) body.hidden = true;
+/* ── Project popups ──────────────────────────────────────────────────
+   The picture you clicked becomes the picture in the popup: the whole panel
+   starts exactly over it, unfolds on a spring, and folds back on close. */
+let openD = null, busy = false;
+const tileOf = d => $('#p-' + d.id.slice(2)), firstPic = d => $('.figs .ph', d);
+function foldTo(d, el) {                                   // keyframe that makes the dialog sit exactly on el
+  const t = el.getBoundingClientRect(), D = d.getBoundingClientRect(), m = firstPic(d).getBoundingClientRect(), s = t.width / m.width;
+  const hv = Math.min(m.height, t.height / s);
+  return { transform: `translate(${t.left - D.left - (m.left - D.left) * s}px, ${t.top - D.top - (m.top - D.top) * s}px) scale(${s})`, clipPath: `inset(${m.top - D.top}px ${D.right - m.right}px ${D.bottom - m.top - hv}px ${m.left - D.left}px)` };
 }
-$$('.pj, .pm').forEach(card => {
-  const btn = $('.more, .pm-head', card), body = $('.pj-body', card), todo = root.classList.contains('todo');
-  body.hidden = true;
-  if ([...body.children].some(c => todo || !c.hasAttribute('data-todo'))) btn.addEventListener('click', () => toggleBody(btn, body));
-  else if (btn.classList.contains('more')) btn.remove();
-  else { const d = document.createElement('div'); d.className = 'pm-head'; d.append(...$$('.n,.d', btn)); btn.replaceWith(d); }
+const OPEN = { transform: 'translate(0px, 0px) scale(1)', clipPath: 'inset(0px 0px 0px 0px)' };
+function ready(d) { $$('.ph', d).forEach(b => { if (!b._seen) { b._seen = 1; handoff(b, imgReady($('img', b))); } }); }
+function openProject(slug, from) {
+  const d = $('#d-' + slug); if (!d || busy || openD) return; const tile = tileOf(d), pic = $('.ph', tile);
+  d.classList.remove('bye'); d.showModal(); d.scrollTop = 0; root.classList.add('modal'); openD = d; d._from = from; $('h2', d).focus({ preventScroll: true }); ready(d);
+  if (calm()) return;
+  const src = from || pic, k = foldTo(d, src); d.style.transformOrigin = '0 0';
+  if (!from) tile.classList.add('away');
+  const a = play(d, [from ? { ...k, opacity: 0 } : k, ...(from ? [{ opacity: 1, offset: .15 }] : []), { ...OPEN, ...(from ? { opacity: 1 } : {}) }], 480, '--spring'); a.finished.then(() => a.cancel(), () => {});
+}
+function closeProject() {
+  const d = openD; if (!d || busy) return; const tile = tileOf(d), pic = $('.ph', tile);
+  const end = () => { d.close(); d.classList.remove('bye', 'still', 'over'); $$('.tile.away').forEach(t => t.classList.remove('away')); root.classList.remove('modal'); openD = null; busy = false; (d._from?.isConnected && d._from.offsetParent ? d._from : $('button', tile)).focus({ preventScroll: true }); };
+  if (calm()) return end();
+  busy = true; d.scrollTop = 0; root.classList.remove('modal');
+  const r = pic.getBoundingClientRect(), seen = r.bottom > 40 && r.top < innerHeight - 40; d.classList.add('bye'); d.style.transformOrigin = '0 0';
+  if (seen) tile.classList.add('away');
+  const a = seen ? play(d, [OPEN, foldTo(d, pic)], 360, '--soft-ease') : (d.style.transformOrigin = '50% 50%', play(d, [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.9)', opacity: 0 }], 200, 'ease-in'));
+  a.finished.then(() => { end(); a.cancel(); }, end);
+}
+function swapProject(slug, dir) {
+  const old = openD, d = $('#d-' + slug); if (!old || busy || d === old) return;
+  $$('.tile.away').forEach(t => t.classList.remove('away')); d.classList.remove('bye'); d.classList.add('over', 'still'); d.showModal(); d.scrollTop = 0; d._from = null; openD = d; $('h2', d).focus({ preventScroll: true }); ready(d);
+  const settle = () => { old.close(); old.classList.remove('still'); d.classList.remove('over'); };
+  if (calm()) return settle(); busy = true;
+  const a = play(d, [{ clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], 420, '--soft-ease');
+  a.finished.then(() => { settle(); a.cancel(); busy = false; }, () => { busy = false; });
+}
+$$('[data-open]').forEach(b => b.addEventListener('click', () => openProject(b.dataset.open)));
+$$('dialog.pop').forEach(d => {
+  $('.x', d).addEventListener('click', closeProject);
+  d.addEventListener('cancel', e => { e.preventDefault(); closeProject(); });
+  d.addEventListener('click', e => { if (e.target === d) closeProject(); });      // click outside the content
+  $$('[data-go]', d).forEach(b => b.addEventListener('click', () => swapProject(b.dataset.go, +b.dataset.dir)));
+  d.addEventListener('keydown', e => { const n = { ArrowRight: 1, ArrowLeft: 0 }[e.key]; if (n !== undefined) $$('[data-go]', d)[n].click(); });
 });
 
-/* ── 9. Velocity tilt: the dial ─────────────────────────────────────
-   Drag it, flick it, tap a label, or use the arrow keys. Each label hangs
-   from the ring by a pin; how far it swings comes from how fast that pin is
-   moving sideways, through its own under-damped spring. */
-const dial = $('.dial'), gonds = $$('.gond'), panels = $$('.panel'), ticks = $('.ring g'), R = 104, N = gonds.length, STEP = 360 / N;
-for (let i = 0; i < 60; i++) {
-  const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'), d = i % (60 / N) === 0;
-  l.setAttribute('y1', -R); l.setAttribute('y2', -R + (d ? 0 : 7)); l.setAttribute('transform', `rotate(${i * 6})`);
-  if (!d) ticks.append(l);
-}
-const spin = new Spring(0, 120, .66), swing = gonds.map(() => new Spring(0, 250, .36)); let held = false, handV = 0;
+/* ── The wheel: labels hang from the rim and swing with its speed ── */
+const dial = $('.dial'), gonds = $$('.gond'), panels = $$('.panel'), ticks = $('.ring g'), R = 118, CX = 160, CY = 142, N = gonds.length, STEP = 360 / N;
+for (let i = 0; i < 60; i++) { const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); l.setAttribute('y1', -R + 5); l.setAttribute('y2', -R + (i % 5 ? 11 : 18)); l.setAttribute('transform', `rotate(${i * 6})`); ticks.append(l); }
+const spin = new Spring(0, 110, .66), swing = gonds.map(() => new Spring(0, 250, .36)); let held = false, handV = 0;
 const wheel = {
-  step(h) {
-    if (!held) spin.step(h); else handV *= 1 - 9 * h;
-    const w = (held ? handV : spin.v) * Math.PI / 180;
-    swing.forEach((s, i) => { const f = (i * STEP + spin.x) * Math.PI / 180; s.to = rm.matches ? 0 : clamp(w * R * Math.cos(f) * .06, -40, 40); s.step(h); });
-  },
-  idle: () => !held && spin.done && swing.every(s => s.done),
-  rest() { spin.snap(); swing.forEach(s => s.snap(0)); },
-  draw() {
-    ticks.setAttribute('transform', `rotate(${spin.x.toFixed(2)})`);
-    gonds.forEach((g, i) => {
-      const f = (i * STEP + spin.x) * Math.PI / 180;
-      g.style.transform = `translate(calc(-50% + ${(R * Math.sin(f)).toFixed(2)}px), ${(-R * Math.cos(f)).toFixed(2)}px) rotate(${swing[i].x.toFixed(2)}deg)`;
-    });
-  }
+  step(h) { if (!held) spin.step(h); else handV *= 1 - 9 * h; const w = (held ? handV : spin.v) * Math.PI / 180;
+    swing.forEach((s, i) => { const f = (i * STEP + spin.x) * Math.PI / 180; s.to = calm() ? 0 : clamp(w * R * Math.cos(f) * .055, -42, 42); s.step(h); }); },
+  idle: () => !held && spin.done && swing.every(s => s.done), rest() { spin.snap(); swing.forEach(s => s.snap(0)); },
+  draw() { ticks.setAttribute('transform', `rotate(${spin.x.toFixed(2)})`); gonds.forEach((g, i) => { const f = (i * STEP + spin.x) * Math.PI / 180; g.style.transform = `translate(calc(-50% + ${(R * Math.sin(f)).toFixed(2)}px), ${(-R * Math.cos(f)).toFixed(2)}px) rotate(${swing[i].x.toFixed(2)}deg)`; }); }
 };
-wheel.draw();
-const mod = (a, n) => ((a % n) + n) % n;
-let shownTab = 0, wipe = null;
-function mark(i) { gonds.forEach((g, j) => { g.setAttribute('aria-selected', j === i); g.tabIndex = j === i ? 0 : -1; }); }
+wheel.draw(); let shownTab = 0, wipe = null;
+const mark = i => gonds.forEach((g, j) => { g.setAttribute('aria-selected', j === i); g.tabIndex = j === i ? 0 : -1; });
 function showPanel(i, dir) {
-  if (i === shownTab) return;
-  wipe?.finish();
-  const out = panels[shownTab], inn = panels[i]; shownTab = i;
-  inn.classList.add('live'); inn.inert = false; out.inert = true;
-  inn.style.zIndex = 1; out.style.zIndex = 0;
-  const end = () => { out.classList.remove('live'); inn.style.zIndex = ''; };
-  if (i === 2) loadPlayer();
-  if (i === 1) $('.board')._replay?.();
-  playClips();
-  if (rm.matches) return end();
-  // the new panel is uncovered in the direction the dial turned
-  const a = wipe = play(inn, [{ clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], 380, '--soft');
+  if (i === shownTab) return; wipe?.finish(); const out = panels[shownTab], inn = panels[i]; shownTab = i;
+  inn.classList.add('live'); inn.inert = false; out.inert = true; inn.style.zIndex = 1; out.style.zIndex = 0;
+  const end = () => { if (panels[shownTab] !== out) out.classList.remove('live'); inn.style.zIndex = ''; };
+  if (i === 2) loadPlayer(); if (i === 1) $('.board')._replay?.(); syncClips(); if (calm()) return end();
+  const a = wipe = play(inn, [{ clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], 380, '--soft-ease');
   a.finished.then(() => { end(); a.cancel(); if (wipe === a) wipe = null; }, () => {});
 }
 panels.forEach((p, i) => p.inert = i > 0);
-function turnTo(angle) {                                 // angle: a multiple of STEP
-  const dir = Math.sign(spin.x - angle) || 1, i = mod(Math.round(-angle / STEP), N);
-  spin.to = angle; mark(i); showPanel(i, dir);
-  if (rm.matches) { wheel.rest(); wheel.draw(); } else run(wheel);
-}
-function choose(i) {                                     // shortest way round
-  let d = mod(-i * STEP - spin.to, 360); if (d > 180) d -= 360;
-  turnTo(spin.to + d);
-}
+function turnTo(angle) { const dir = Math.sign(spin.x - angle) || 1, i = mod(Math.round(-angle / STEP), N); spin.to = angle; mark(i); showPanel(i, dir); if (calm()) { wheel.rest(); wheel.draw(); } else run(wheel); }
+function choose(i) { let d = mod(-i * STEP - spin.to, 360); if (d > 180) d -= 360; turnTo(spin.to + d); }
 const stepBy = n => turnTo(spin.to - n * STEP);
-gonds.forEach((g, i) => {
-  g.addEventListener('click', () => choose(i));
-  g.addEventListener('keydown', e => {
-    const n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (n) stepBy(n); else if (e.key === 'Home') choose(0); else if (e.key === 'End') choose(N - 1); else return;
-    e.preventDefault(); gonds.find(x => x.tabIndex === 0).focus({ preventScroll: true });
-  });
-});
+gonds.forEach((g, i) => { g.addEventListener('click', () => choose(i)); g.addEventListener('keydown', e => {
+  const n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (n) stepBy(n); else if (e.key === 'Home') choose(0); else if (e.key === 'End') choose(N - 1); else return;
+  e.preventDefault(); gonds.find(x => x.tabIndex === 0).focus({ preventScroll: true }); }); });
 $$('.hub button').forEach(b => b.addEventListener('click', () => stepBy(+b.dataset.step)));
 let grab = null, swallow = false;
-const angleAt = e => { const r = dial.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - 126, e.clientX - r.left - 150) * 180 / Math.PI; };
+const angleAt = e => { const r = dial.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - CY, e.clientX - r.left - CX) * 180 / Math.PI; };
 dial.addEventListener('pointerdown', e => { if (e.button || e.target.closest('.hub')) return; swallow = false; grab = { id: e.pointerId, x: e.clientX, y: e.clientY, a: angleAt(e), t: e.timeStamp, moved: false }; });
 dial.addEventListener('pointermove', e => {
   if (!grab || e.pointerId !== grab.id) return;
-  if (!grab.moved) {
-    if (Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 5) return;
-    grab.moved = held = true; handV = spin.v = 0; dial.setPointerCapture(e.pointerId); dial.classList.add('drag'); grab.a = angleAt(e); grab.t = e.timeStamp; run(wheel); return;
-  }
-  const a = angleAt(e); let d = a - grab.a; if (d > 180) d -= 360; if (d < -180) d += 360;
-  const dt = Math.max(1, e.timeStamp - grab.t) / 1000;
-  spin.x += d; spin.to = spin.x; handV = handV * .55 + clamp(d / dt, -1400, 1400) * .45;
-  grab.a = a; grab.t = e.timeStamp;
-  mark(mod(Math.round(-spin.x / STEP), N));
+  if (!grab.moved) { if (Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 5) return; grab.moved = held = true; handV = spin.v = 0; dial.setPointerCapture(e.pointerId); dial.classList.add('drag'); grab.a = angleAt(e); grab.t = e.timeStamp; run(wheel); return; }
+  const a = angleAt(e); let d = a - grab.a; if (d > 180) d -= 360; if (d < -180) d += 360; const dt = Math.max(1, e.timeStamp - grab.t) / 1000;
+  spin.x += d; spin.to = spin.x; handV = handV * .55 + clamp(d / dt, -1400, 1400) * .45; grab.a = a; grab.t = e.timeStamp; mark(mod(Math.round(-spin.x / STEP), N));
 });
-function letGo() {
-  if (!grab) return; const m = grab.moved; grab = null; if (!m) return;
-  held = false; swallow = true; setTimeout(() => swallow = false, 0); dial.classList.remove('drag');
-  spin.v = handV; turnTo(Math.round((spin.x + handV * .16) / STEP) * STEP);   // a flick carries on to the next stop
-}
-dial.addEventListener('pointerup', letGo); dial.addEventListener('pointercancel', letGo); dial.addEventListener('lostpointercapture', letGo);
+function letGo() { if (!grab) return; const m = grab.moved; grab = null; if (!m) return; held = false; swallow = true; setTimeout(() => swallow = false, 0); dial.classList.remove('drag'); spin.v = handV; turnTo(Math.round((spin.x + handV * .18) / STEP) * STEP); }
+for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) dial.addEventListener(t, letGo);
 dial.addEventListener('click', e => { if (swallow) { e.stopPropagation(); e.preventDefault(); } }, true);
 
-/* ── Clips, with 1. toggle squash on the sound switch ───────────── */
-const reels = $$('.reel').map((el, i) => {
-  const v = $('video', el), tap = $('.tap', el), snd = $('.snd', el), put = makeSwitch($('.sw i', el));
-  const o = { el, v, i, inView: false, stopped: rm.matches };
-  o.sound = on => { if ((snd.getAttribute('aria-checked') === 'true') === on) return; snd.setAttribute('aria-checked', on); v.muted = !on; put(on); };
-  o.sync = () => { const go = o.inView && !o.stopped && shownTab === 0; el.classList.toggle('paused', o.stopped); tap.setAttribute('aria-label', (o.stopped ? 'Play' : 'Pause') + ` clip ${i + 1}`); go ? v.play().catch(() => {}) : v.pause(); };
-  tap.addEventListener('click', () => { o.stopped = !o.stopped; o.sync(); });
-  snd.addEventListener('click', () => { const on = snd.getAttribute('aria-checked') !== 'true'; reels.forEach(x => x !== o && x.sound(false)); o.sound(on); if (on) { o.stopped = false; o.sync(); } });
-  return o;
-});
-function playClips() { reels.forEach(o => o.sync()); }
-const vio = new IntersectionObserver(es => es.forEach(e => { const o = reels.find(r => r.el === e.target); o.inView = e.isIntersecting; o.sync(); }), { threshold: .35 });
-reels.forEach(o => vio.observe(o.el));
+/* ── Clips: one after another. Pick any to jump there; it carries on from that one ── */
+const reelBox = $('.reels'), reels = $$('.reel'), vids = reels.map(r => $('video', r)), barEl = $('.bar'), barFill = $('i', barEl);
+let clip = 0, paused = calm(), inView = false, watch = 0;
+const prog = new Glide((l, r) => { barFill.style.clipPath = `inset(0 ${Math.max(0, barEl.offsetWidth - r)}px 0 ${Math.max(0, l)}px)`; }, [420, .9], [120, .9]);
+reels.forEach((r, i) => { const im = new Image(); im.src = vids[i].poster; handoff($('.ph', r), imgReady(im)); });
+const left = i => reels[i].offsetLeft - barEl.offsetLeft;
+function follow() {                                         // the red bar is the progress of the clip above it
+  watch = 0; const v = vids[clip], l = left(clip), w = reels[clip].offsetWidth; prog.to(l, l + Math.max(6, w * (v.duration ? v.currentTime / v.duration : 0)));
+  if (!v.paused) watch = requestAnimationFrame(follow);
+}
+function syncClips() {
+  barEl.style.width = matchMedia('(max-width:700px)').matches ? left(vids.length - 1) + reels.at(-1).offsetWidth + 'px' : '';
+  const go = inView && !paused && shownTab === 0;
+  reels.forEach((r, i) => { r.classList.toggle('on', i === clip); r.setAttribute('aria-label', (i === clip && !paused ? 'Pause' : 'Play') + ' climb ' + (i + 1)); if (i !== clip) vids[i].pause(); });
+  if (go) { vids[clip].play().then(() => { vids[(clip + 1) % vids.length].preload = 'auto'; if (!watch) follow(); }).catch(() => {}); } else vids[clip].pause();
+}
+function toClip(i, byHand) {
+  const old = vids[clip]; old.pause(); if (i !== clip) old.currentTime = 0; clip = i; vids[i].currentTime = 0; if (byHand) paused = false; syncClips();
+  if (reelBox.scrollWidth > reelBox.clientWidth + 4) reelBox.scrollTo({ left: reels[i].offsetLeft - parseFloat(getComputedStyle(reelBox).paddingLeft), behavior: calm() ? 'auto' : 'smooth' });
+}
+vids.forEach((v, i) => { v.muted = true; v.addEventListener('ended', () => i === clip && toClip((i + 1) % vids.length)); });
+reels.forEach((r, i) => r.addEventListener('click', () => { if (i !== clip) toClip(i, true); else { paused = !paused; syncClips(); } }));
+new IntersectionObserver(es => { inView = es.at(-1).isIntersecting; syncClips(); }, { threshold: .3 }).observe(reelBox);
+document.addEventListener('visibilitychange', () => document.hidden ? vids[clip].pause() : syncClips());
+syncClips();
 
-/* ── Animations switch: overrides the system setting for this site ── */
-const motion = $$('.motion').map(b => { const put = makeSwitch($('.sw i', b)); b.addEventListener('click', () => setMotion(rm.matches)); return { b, put }; });
-function showMotion(jump) { motion.forEach(({ b, put }) => { b.setAttribute('aria-checked', !rm.matches); put(!rm.matches, jump); }); }
-showMotion(true);
-addEventListener('motionchange', () => { showMotion(); reels.forEach(o => { o.stopped = rm.matches; o.sync(); }); });
-
-/* ── Beli board, from beli.json ─────────────────────────────────── */
+/* ── Beli board, from beli.json ── */
 fetch('beli.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
   const rows = (d?.rankings || []).filter(x => x && x.name && isFinite(x.score)).sort((a, b) => b.score - a.score); if (!rows.length) return;
-  const board = $('.board'), seg = $('.seg'), ol = $('ol', board), lists = [...new Set(rows.map(x => x.list || 'Restaurants'))];
+  const board = $('.board'), seg = $('.seg'), ol = $('ol', board), nameOf = x => x.list || 'Restaurants', lists = [...new Set(rows.map(nameOf))]; let cur = 0;
   const put = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
-  const show = name => {
-    ol.replaceChildren(...rows.filter(x => (x.list || 'Restaurants') === name).slice(0, d.show || 8).map((x, i) => {
-      const li = document.createElement('li'), pl = put('div', x.name, 'pl'), b = put('div', '', 'bar'), f = b.appendChild(document.createElement('i'));
-      if (x.place) pl.append(put('small', x.place));
-      const at = `scaleX(${clamp(x.score / 10, 0, 1)})`; f.style.transform = at;
-      if (!rm.matches) f.animate([{ transform: 'scaleX(0)' }, { transform: at }], { duration: 420, delay: i * 22, easing: 'cubic-bezier(.25,1.2,.4,1)', fill: 'backwards' });
-      li.append(put('b', i + 1), pl, b, put('span', Number(x.score).toFixed(1), 'sc')); return li;
-    }));
-  };
-  board.hidden = false; board._replay = () => show(lists[cur]); let cur = 0;
-  if (d.updated) $('.asof').textContent = 'Updated ' + d.updated; else $('.asof').remove();
-  show(lists[0]);
-  if (lists.length < 2) return;
+  const show = name => ol.replaceChildren(...rows.filter(x => nameOf(x) === name).slice(0, d.show || 8).map((x, i) => {
+    const li = document.createElement('li'), pl = put('div', x.name, 'pl'), b = put('div', '', 'meter'), f = b.appendChild(document.createElement('i')), at = `scaleX(${clamp(x.score / 10, 0, 1)})`;
+    if (x.place) pl.append(put('small', x.place)); f.style.transform = at;
+    if (!calm()) f.animate([{ transform: 'scaleX(0)' }, { transform: at }], { duration: 420, delay: i * 22, easing: 'cubic-bezier(.25,1.2,.4,1)', fill: 'backwards' });
+    li.append(put('b', i + 1), pl, b, put('span', Number(x.score).toFixed(1), 'sc')); return li; }));
+  board.hidden = false; board._replay = () => show(lists[cur]); if (d.updated) $('.asof').textContent = 'Updated ' + d.updated; else $('.asof').remove(); show(lists[0]); if (lists.length < 2) return;
   seg.hidden = false; const back = document.createElement('i'); seg.append(back);
   const g = new Glide((l, r) => { const thin = clamp(((r - l) - (g.r.to - g.l.to)) * .07, -2, 8); back.style.clipPath = `inset(${4 + thin}px ${seg.offsetWidth - r}px ${4 + thin}px ${l}px round 99px)`; }, [560, .74], [170, .66]);
   const tabs = lists.map((n, i) => { const b = put('button', n); b.type = 'button'; b.setAttribute('role', 'tab'); b.addEventListener('click', () => pick(i)); seg.append(b); return b; });
   const pick = (i, jump) => { cur = i; tabs.forEach((t, j) => { t.setAttribute('aria-selected', i === j); t.tabIndex = i === j ? 0 : -1; }); const t = tabs[i]; g.to(t.offsetLeft + 4, t.offsetLeft + t.offsetWidth - 4, jump); if (!jump) show(lists[i]); };
-  seg.addEventListener('keydown', e => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (n) { pick((cur + n + tabs.length) % tabs.length); tabs[cur].focus(); e.preventDefault(); } });
+  seg.addEventListener('keydown', e => { const n = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (n) { pick(mod(cur + n, tabs.length)); tabs[cur].focus(); e.preventDefault(); } });
   pick(0, true); document.fonts?.ready.then(() => pick(cur, true)); addEventListener('resize', () => pick(cur, true));
 }).catch(() => {});
 
-/* ── 3. Magnetic button: mouse and trackpad only ────────────────── */
-const mag = $('.mag'), lab = $('span', mag), fine = matchMedia('(hover: hover) and (pointer: fine)');
-const mx = new Spring(0, 210, .52), my = new Spring(0, 210, .52), REACH = 90;
-const pull = {
-  step(h) { mx.step(h); my.step(h); }, idle: () => mx.done && my.done, rest() { mx.snap(); my.snap(); },
-  draw() { mag.style.transform = `translate(${mx.x.toFixed(2)}px,${my.x.toFixed(2)}px)`; lab.style.transform = `translate(${(mx.x * .6).toFixed(2)}px,${(my.x * .6).toFixed(2)}px)`; }
-};
+/* ── Magnetic button: mouse and trackpad only ── */
+const mag = $('.mag'), lab = $('span', mag), fine = matchMedia('(hover: hover) and (pointer: fine)'), mx = new Spring(0, 190, .5), my = new Spring(0, 190, .5), REACH = 110;
+const pull = { step(h) { mx.step(h); my.step(h); }, idle: () => mx.done && my.done, rest() { mx.snap(); my.snap(); },
+  draw() { mag.style.transform = `translate(${mx.x.toFixed(2)}px,${my.x.toFixed(2)}px)`; lab.style.transform = `translate(${(mx.x * .6).toFixed(2)}px,${(my.x * .6).toFixed(2)}px)`; } };
 $('#contact').addEventListener('pointermove', e => {
-  if (e.pointerType === 'touch' || !fine.matches || rm.matches) return;
-  const b = mag.getBoundingClientRect(), x0 = b.left - mx.x, y0 = b.top - my.x;      // resting box
-  const dx = e.clientX - (x0 + b.width / 2), dy = e.clientY - (y0 + b.height / 2);
-  const gap = Math.hypot(Math.max(0, Math.abs(dx) - b.width / 2), Math.max(0, Math.abs(dy) - b.height / 2));
-  const f = clamp(1 - gap / REACH, 0, 1);
-  const tx = clamp(dx * .16, -15, 15) * f, ty = clamp(dy * .24, -12, 12) * f;
-  if (tx === mx.to && ty === my.to) return;
-  mx.to = tx; my.to = ty; run(pull);
+  if (e.pointerType === 'touch' || !fine.matches || calm()) return;
+  const b = mag.getBoundingClientRect(), dx = e.clientX - (b.left - mx.x + b.width / 2), dy = e.clientY - (b.top - my.x + b.height / 2), f = clamp(1 - Math.max(0, Math.hypot(dx, dy) - b.width / 2) / REACH, 0, 1);
+  mx.to = clamp(dx * .17, -24, 24) * f; my.to = clamp(dy * .17, -24, 24) * f; run(pull);
 });
 $('#contact').addEventListener('pointerleave', () => { mx.to = my.to = 0; run(pull); });
 })();
