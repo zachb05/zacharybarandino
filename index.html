@@ -56,7 +56,7 @@ ul{list-style:none}
 .todo [data-todo]{outline:1px dashed var(--acc-off);outline-offset:4px;color:var(--grey);font-style:italic}
 .skip{position:absolute;left:-999px;top:0;z-index:100;background:var(--ink);color:#fff;padding:12px 18px}
 .skip:focus{left:12px;top:12px}
-:root:not(.js) :is(.dial,.see,.drop,.try,.copy){display:none}
+:root:not(.js) :is(.dial,.see,.drop,.copy){display:none}
 .wrap{max-width:calc(var(--maxw) + 2*var(--gut));margin-inline:auto;padding-inline:var(--gut)}
 
 /* ───────── Top bar: pill glide with toggle squash ───────── */
@@ -166,30 +166,6 @@ h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.7vw,33px);l
 .pj .with{margin-top:12px;font-size:15px;color:var(--grey)}
 .chev{width:12px;height:12px;flex:none;transition:transform .42s var(--spring)}
 [aria-expanded=true]>.chev{transform:rotate(180deg)}
-.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px clamp(32px,6vw,88px);align-items:center;padding:40px 0;border-bottom:1px solid var(--line)}
-.try p{text-wrap:pretty;margin-top:12px;color:var(--ink-soft);max-width:44ch}
-.try .note{font-size:15px;color:var(--grey)}
-.rig{--bad:#a3281e;background:var(--paper-2);border-radius:14px;padding:clamp(14px,2vw,24px)}
-.rig svg{display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none}
-.shell{fill:var(--ink)}
-.cams rect{fill:var(--ink)}.cams circle{fill:var(--accent);transition:fill .2s}
-.sight path{fill:none;stroke:var(--accent);stroke-width:1.2;stroke-dasharray:4 5;transition:stroke .2s}
-.fail .cams circle{fill:#e0675b}.fail .sight path{stroke:var(--bad)}
-.pin{cursor:ew-resize;touch-action:pan-y;outline:none}
-.pin rect{fill:transparent}
-.pin line{stroke-linecap:round;pointer-events:none}
-.pin .true{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 5;opacity:0;transition:opacity .2s}
-.pin .metal{stroke:#6f6e67;stroke-width:9;transition:stroke .2s}
-.pin.off .metal{stroke:var(--bad)}.pin.off .true{opacity:.5}
-.pin:focus-visible rect{stroke:var(--accent);stroke-width:2.5}
-@media (hover:hover){.pin:not(.off):hover .metal{stroke:var(--ink)}}
-.call{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;margin-top:16px;min-height:44px}
-.try .verdict{margin:0;color:var(--ink);line-height:1.35}
-.verdict b{display:inline-block;margin-right:6px;padding:3px 12px;border-radius:99px;background:var(--accent);color:#fff}
-.fail .verdict b{background:var(--bad)}
-.again{flex:none;height:44px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--grey);font-weight:600;font-size:16px;transition:transform .42s var(--spring),background-color .18s}
-.again:active{transform:scale(.95)}
-@media (hover:hover){.again:hover{background:var(--paper)}}
 .copy{margin-left:4px;padding:6px 8px;font-weight:600;font-size:15px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .pm{background:var(--paper);border-bottom:1px solid var(--line)}
 .pm-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 20px;gap:4px 24px;align-items:center;width:100%;min-height:68px;padding:14px 4px 14px 0;text-align:left}
@@ -358,7 +334,7 @@ footer .wrap{align-items:center;display:flex;justify-content:space-between;flex-
   .xp li{display:block}
   .xp h3{margin:2px 0}
   .xp .job{display:block}
-  .pj-grid,.edu,.try{grid-template-columns:minmax(0,1fr)}
+  .pj-grid,.edu{grid-template-columns:minmax(0,1fr)}
   .pj:nth-child(n){grid-column:auto}
   .pj:nth-child(n)::before{content:none}.pj:nth-child(n)::after{left:0;right:0}
   .pm-head{grid-template-columns:minmax(0,1fr) 20px}
@@ -423,7 +399,7 @@ footer .wrap{align-items:center;display:flex;justify-content:space-between;flex-
       </p>
     </div>
   </div>
-  <div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAALCAIAAADN+VtyAAABFklEQVR42gXB3UrCUAAA4J2/nXPcj27aykyi1DTzprIioi4CLyPoFaPHiK68LiioLkScjGZUOqdnenSu7wM3rRam0DD19mNbxvFkGnGKhZjhnVKBEzQMprtFZz6fhVO+mc8PEoRpejkLf+ZhBFUUjaODeg1ioBAVqxqLEVWHv4tomCiAJDKlQj1nocNqkWqk2dDuLmsAMHcg1vZqMMVQ0ba3CEdLy+tKGYjmxVGGgw9/hKCCq1m7UkhjApmWsmT0/N576/bhyPecasXIO9Tg3F7P7p8HlvktJLi9Pitvl0Tg50y2WCKx4jEVmSyBx1enX747GYeNk5JprPqfr3/dXtx5wQVdKuUNr+M+3D/pDNQrTgIVyvR/bZNrTZOgM9UAAAAASUVORK5CYII=)"><img class="real" src="assets/hero.jpg" width="1125" height="1500" alt="Zachary at a restaurant table, grinning and holding up two peace signs"></div>
+  <div class="ph" style="background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAUABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDMvNuwBuNpBP41Uit0lDSEZXoox1Nba+SYz5kLOewA4H1PaoY7eJXaTe0a7hiMgkAfX0rJSNOUvf6tURQAvp61Fc4exlDDPOKKKFuN7H//2Q==)"><img class="real" src="assets/hero.jpg" width="820" height="1025" alt="Zachary at a restaurant table, grinning and holding up two peace signs"></div>
 </header>
 
 <section id="work"><div class="wrap">
@@ -446,17 +422,6 @@ footer .wrap{align-items:center;display:flex;justify-content:space-between;flex-
 <article class="pj" id="p-onewheel"><button class="shot" type="button" aria-haspopup="dialog" data-open="onewheel" aria-label="See project: Custom OneWheel"><span class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AYZ9bQcLESY3SwL88SQbEurx+ejt7RMREQL//v0CAwQREBDa3OPCx9H/+/sRDxMOFCEEDgkENSkV6NCwk4mW8PDwdmhUDwkGBxswBMzT2ba/yBseJQ8PDRwdGhAkPQQHChQTEAMcEwn49vT8+vb17+cRDQoRERISDw4H//YDKx4OCgX9BwL3GBEIDwkA+vPp+fLt+/Xvh+Q744M+WQcAAAAASUVORK5CYII=)"><img class="real" src="assets/onewheel-2.jpg" width="807" height="605" alt="" loading=lazy></span><span class="see"><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="ne" d="M9.5 2.5h4v4M13.5 2.5 9.3 6.7"/><path class="sw" d="M6.5 13.5h-4v-4M2.5 13.5l4.2-4.2"/></g></svg>See project</span></button><h3>Custom OneWheel</h3><p class="spec">16S2P pack, 600 W motor, under $1000</p><p class="txt">I led a student team of 12 building a OneWheel from scratch: the frame, the battery pack, the motor control and the underglow (very important).</p><p class="with">SolidWorks, battery and BMS, spot welding, machining</p></article>
 <article class="pj" id="p-caliper"><button class="shot" type="button" aria-haspopup="dialog" data-open="caliper" aria-label="See project: Digital Caliper"><span class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAALCAIAAADN+VtyAAABHElEQVR42gXBvU7CQAAA4N61pT/X2pKCCiQSEykBJMafMDjqc/kU7q4uxsTFGEYbFweNiUQjZVCwLSmIAuWuLdz5feDi/Myu724US3c314NPV0Nou1wCgIMkTm/bj08vH82DliDpS8oYxyhjUMwIa1rGuX+AEJpmVpXFJE7pikFL5KEg9bpd3/Ps5qGSr8jIIBhD8trBneevbz8hJEjkK6eHV4jES7ieN06PGiZShoGPo7S1X+MATZcUjub4su1EmEx+Z9Nx6L67SGRI4fm3/lDQ1dEsyZmyqbG/0NMlilRZyBXz9b2qPggtU6lVCtNJiBdzy1BhdWfLLm+eHDc4AMc/0xUDCxJzgBOyBormmDLqBWHfD6OIFCw9jtN/BmGIt60oaF8AAAAASUVORK5CYII=)"><img class="real" src="assets/caliper-1.jpg" width="1125" height="1500" alt="" loading=lazy></span><span class="see"><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="ne" d="M9.5 2.5h4v4M13.5 2.5 9.3 6.7"/><path class="sw" d="M6.5 13.5h-4v-4M2.5 13.5l4.2-4.2"/></g></svg>See project</span></button><h3>Digital Caliper</h3><p class="spec">±1 mm, calibrated from 4.7 to 123.3 mm</p><p class="txt">A digital caliper made from a slide potentiometer, an ESP32 and a 3D printer. Slide the jaw and the reading updates live.</p><p class="with">ESP32, C++, I²C, SolidWorks, 3D printing</p></article>
 <article class="pj" id="p-maze"><button class="shot" type="button" aria-haspopup="dialog" data-open="maze" aria-label="See project: Maze Runner"><span class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AVZTVhUJ+QIE+Qb7Avjp7vgFDA0yK/8I+QJNLiXu4f3P7SACEjA1S1v6FiMnEfkqFBwDHio/2fsh5dLJ7/foIygh9fHu8Orj9ubqA30XEy8H5vQQDCwxLtzc3BcXGN/BzyT9/wLjKgnaEPglGhAdITnf5PAFBP9YTk8jBRIDXyQmHusAC9rjDRIUL1FQPkE+IEBC5fzwYgBAN/JWdtUAAAAASUVORK5CYII=)"><img class="real" src="assets/maze-1.jpg" width="1500" height="1125" alt="" loading=lazy></span><span class="see"><svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="ne" d="M9.5 2.5h4v4M13.5 2.5 9.3 6.7"/><path class="sw" d="M6.5 13.5h-4v-4M2.5 13.5l4.2-4.2"/></g></svg>See project</span></button><h3>Maze Runner</h3><p class="spec">67% success rate with very basic sensors</p><p class="txt">A search and rescue robot in miniature. Drop it anywhere in a rectangular maze and it works out a route, finds the object and carries it out.</p><p class="with">C, SolidWorks, 3D printing, laser cutting</p></article>
-  </div>
-  <div class="try">
-    <div>
-      <h3>Can you pass inspection?</h3>
-      <p>The Image Logger looks for bent connector pins. One of these is bent. Drag it straight until the station passes it.</p>
-      <p class="muted note">Simplified for the browser. Here a pin fails at 1.5° or more.</p>
-    </div>
-    <div class="rig">
-      <svg viewBox="0 0 400 190" role="group" aria-label="Connector with six pins"><g class="sight" aria-hidden="true"><path/><path/></g><g class="cams" aria-hidden="true"><rect x="16" y="6" width="34" height="22" rx="5"/><circle cx="33" cy="17" r="6"/><rect x="350" y="6" width="34" height="22" rx="5"/><circle cx="367" cy="17" r="6"/></g><g class="pins"></g><rect class="shell" x="24" y="150" width="352" height="34" rx="7" aria-hidden="true"/></svg>
-      <div class="call"><p class="verdict"><b></b> <span class="tnum"></span></p><button class="again" type="button">Bend another</button></div>
-    </div>
   </div>
   <div class="pj-more">
 <article class="pm" id="p-suspension"><button class="pm-head" type="button" aria-haspopup="dialog" data-open="suspension"><span class="n">Suspension Mount</span><span class="d muted">The steel link that gives an electric scooter its suspension.</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
@@ -795,42 +760,6 @@ function fromAddress() {   // someone was sent straight to a project
 if (document.readyState === 'complete') fromAddress(); else addEventListener('load', fromAddress);
 addEventListener('hashchange', fromAddress);
 
-/* ── Pin check: drag a pin, it bends and stays bent, the station calls it ── */
-{
-  const rig = $('.rig'), svg = $('svg', rig), box = $('.pins', rig), sight = $$('.sight path', rig), LIMIT = 1.5, MAX = 16, LEN = 96, BASE = 152, N = 6;
-  const word = $('.verdict b', rig), say = $('.verdict span', rig), NS = 'http://www.w3.org/2000/svg', X = i => 62 + i * 55.2, tip = (i, a) => [X(i) + LEN * Math.sin(a * Math.PI / 180), BASE - LEN * Math.cos(a * Math.PI / 180)];
-  let watch = 0, held = null, verdict = '';
-  const eye = new Spring(0, 260, .8), up = new Spring(0, 260, .8);
-  const pins = Array.from({ length: N }, (_, i) => {
-    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'pin'); g.innerHTML = `<rect x="${X(i) - 26}" y="38" width="52" height="112" rx="6"/><line class="true" x1="${X(i)}" y1="${BASE}" x2="${X(i)}" y2="${BASE - LEN - 8}"/><line class="metal" x1="${X(i)}" y1="${BASE}"/>`;
-    for (const [k, v] of Object.entries({ role: 'slider', tabindex: 0, 'aria-label': 'Pin ' + (i + 1), 'aria-valuemin': -MAX, 'aria-valuemax': MAX })) g.setAttribute(k, v);
-    box.append(g); return { g, metal: $('.metal', g), a: new Spring(0, 900, .28) };
-  });
-  const sim = { step(h) { pins.forEach(p => p.a.step(h)); eye.step(h); up.step(h); }, idle: () => pins.every(p => p.a.done) && eye.done && up.done, rest() { pins.forEach(p => p.a.snap()); eye.snap(); up.snap(); },
-    draw() { pins.forEach((p, i) => { const [x, y] = tip(i, p.a.x); p.metal.setAttribute('x2', x.toFixed(2)); p.metal.setAttribute('y2', y.toFixed(2)); }); sight.forEach((s, k) => s.setAttribute('d', `M${k ? 367 : 33} 23 L${eye.x.toFixed(1)} ${up.x.toFixed(1)}`)); } };
-  const go = () => { if (calm()) { sim.rest(); sim.draw(); } else run(sim); };
-  function judge() {
-    const off = pins.map((p, i) => [i, Math.abs(p.a.to)]).filter(q => q[1] >= LIMIT), names = off.map(q => q[0] + 1);
-    pins.forEach((p, i) => { p.g.classList.toggle('off', names.includes(i + 1)); p.g.setAttribute('aria-valuenow', p.a.to.toFixed(1)); p.g.setAttribute('aria-valuetext', `${Math.abs(p.a.to).toFixed(1)} degrees, ${names.includes(i + 1) ? 'fails' : 'passes'}`); });
-    if (held === null && off.length) watch = off.reduce((m, q) => q[1] > m[1] ? q : m)[0];
-    const [x, y] = tip(watch, pins[watch].a.to); eye.to = x; up.to = y;
-    const v = off.length ? 'Fail' : 'Pass'; rig.classList.toggle('fail', !!off.length); word.textContent = v;
-    say.textContent = !off.length ? 'All straight!' : off.length === 1 ? `Pin ${names[0]}, ${off[0][1].toFixed(1)}° off` : `${off.length} bent pins`;
-    if (verdict && v !== verdict && !calm()) { const pop = play(word, [{ transform: 'scale(.8)' }, { transform: 'scale(1)' }], 420, '--spring'); pop.finished.then(() => pop.cancel(), () => {}); }
-    verdict = v; go();
-  }
-  pins.forEach((p, i) => {
-    let x0 = 0, a0 = 0;
-    p.g.addEventListener('pointerdown', e => { if (e.button) return; held = watch = i; x0 = e.clientX; a0 = p.a.to; p.g.setPointerCapture(e.pointerId); p.a.tune(1600, .9); judge(); });
-    p.g.addEventListener('pointermove', e => { if (held !== i) return; const k = 400 / svg.getBoundingClientRect().width; p.a.to = clamp(a0 + (e.clientX - x0) * k / LEN * 180 / Math.PI, -MAX, MAX); judge(); });
-    const drop = () => { if (held !== i) return; held = null; p.a.tune(900, .28); p.a.v += 60 * Math.sign(p.a.v || 0); judge(); };
-    p.g.addEventListener('pointerup', drop); p.g.addEventListener('pointercancel', drop); p.g.addEventListener('lostpointercapture', drop);
-    p.g.addEventListener('keydown', e => { const by = { ArrowLeft: -.5, ArrowDown: -.5, ArrowRight: .5, ArrowUp: .5 }[e.key]; if (!by) { if (e.key !== 'Home') return; p.a.to = 0; } else p.a.to = clamp(p.a.to + by, -MAX, MAX); e.preventDefault(); watch = i; judge(); });
-  });
-  const bend = (i, a) => { pins[i].a.tune(900, .28); pins[i].a.to = a; watch = i; judge(); };
-  $('.again', rig).addEventListener('click', () => { const free = pins.map((p, i) => i).filter(i => Math.abs(pins[i].a.to) < LIMIT); const i = free.length ? free[Math.floor(Math.random() * free.length)] : 0; bend(i, (Math.random() < .5 ? -1 : 1) * (5 + Math.random() * 8)); });
-  bend(3, 9); sim.rest(); sim.draw();
-}
 $$('dialog.pop').forEach(d => {
   $('.x', d).addEventListener('click', closeProject);
   d.addEventListener('cancel', e => { e.preventDefault(); closeProject(); });
