@@ -127,10 +127,18 @@ h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.7vw,33px);l
 .xp p{grid-column:2/-1;max-width:62ch;color:var(--ink-soft)}
 
 /* ───────── Projects ───────── */
-.pj-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
-.pj{background:var(--paper);padding:34px 0 30px;border-bottom:1px solid var(--line)}
-.pj:nth-child(odd){padding-right:clamp(20px,3.4vw,44px);border-right:1px solid var(--line)}
-.pj:nth-child(even){padding-left:clamp(20px,3.4vw,44px)}
+.pj-grid{--g:clamp(16px,2.6vw,34px);column-gap:calc(2*var(--g));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line)}
+.pj{background:var(--paper);padding:34px 0 30px}
+.pj:nth-child(-n+2){grid-column:span 3}
+.pj:nth-child(n+3){grid-column:span 2}
+.pj{position:relative}
+.pj::after{content:"";position:absolute;bottom:0;left:calc(-1*var(--g));right:calc(-1*var(--g));border-bottom:1px solid var(--line)}
+.pj:is(:nth-child(1),:nth-child(3))::after{left:0}.pj:is(:nth-child(2),:nth-child(5))::after{right:0}
+.pj:is(:nth-child(2),:nth-child(4),:nth-child(5))::before{content:"";position:absolute;top:0;bottom:0;left:calc(-1*var(--g));border-left:1px solid var(--line)}
+.pj>.ph{aspect-ratio:3/2;margin-bottom:22px;cursor:pointer}
+.pj:nth-child(n+3)>.ph{aspect-ratio:4/3}
+.pj:nth-child(n+3) h3{font-size:clamp(22px,2.1vw,27px)}
+.pj.away>.ph{visibility:hidden}
 .pj .spec{margin-top:8px;font-weight:600;color:var(--accent)}
 .pj .txt{margin-top:14px;color:var(--ink-soft);max-width:58ch}
 .pj .with{margin-top:12px;font-size:15px;color:var(--grey)}
@@ -147,7 +155,7 @@ button.pm-head:hover .n{color:var(--accent)}
 .pm .pm 
 /* ───────── Project popups ───────── */
 html.modal{overflow:hidden}
-.pop{--accent:var(--acc-projects);position:fixed;inset:0;margin:auto;width:min(1120px,calc(100vw - 48px));max-width:none;height:min(840px,calc(100dvh - 48px));max-height:none;border:0;border-radius:22px;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.pop{--accent:var(--acc-projects);position:fixed;inset:0;margin:auto;width:min(1120px,calc(100vw - 48px));max-width:none;height:min(840px,calc(100dvh - 48px));max-height:none;border:0;border-radius:22px;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a9a79d transparent}
 .pop::backdrop{background:rgba(26,26,22,.55)}
 .js:not(.calm) .pop[open]::backdrop{animation:veil .22s both}
 .js:not(.calm) .pop.bye::backdrop{animation:veil .22s reverse both}
@@ -305,7 +313,8 @@ footer .wrap{align-items:center;display:flex;justify-content:space-between;flex-
   .xp li{grid-template-columns:minmax(0,1fr);gap:2px}
   .xp p{grid-column:auto}
   .pj-grid,.edu{grid-template-columns:minmax(0,1fr)}
-  .pj:nth-child(n){padding-inline:0;border-right:0}
+  .pj:nth-child(n){grid-column:auto}
+  .pj:nth-child(n)::before{content:none}.pj:nth-child(n)::after{left:0;right:0}
   .pm-head{grid-template-columns:minmax(0,1fr) 20px}
   .pm-head .d{grid-row:2;grid-column:1}
   .pm-head .chev{grid-row:1/3;grid-column:2}
@@ -379,13 +388,13 @@ footer .wrap{align-items:center;display:flex;justify-content:space-between;flex-
 <section id="projects"><div class="wrap">
   <h2>Things I've built</h2>
   <div class="pj-grid">
-<article class="pj" id="p-logger"><h3>Image Logger</h3><p class="spec">74% less inspection time, repeatable to 0.24° (1σ)</p><p class="txt">Checking connector pins by eye is slow, and no two people do it quite the same way. This station does it with two cameras and a Raspberry Pi 5, and gives the operator a clear pass or fail. It handles pneumatic fittings and sheet metal defects too.</p><p class="with">Python, OpenCV, Raspberry Pi 5, 3D printing</p><button class="more" type="button" aria-haspopup="dialog" data-open="logger" aria-label="See Image Logger"><span>See the project</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
-<article class="pj" id="p-trailer"><h3>Universal Trailer Tool</h3><p class="spec">±0.254 mm hole-pattern marking, under $5K</p><p class="txt">Trailers come in all shapes, and plenty have been knocked around. This tool clamps onto the kingpin and marks out a hole pattern accurately anyway, even out in a corrosive yard.</p><p class="with">SolidWorks, lead screws, inductive sensing, 304 stainless</p><button class="more" type="button" aria-haspopup="dialog" data-open="trailer" aria-label="See Universal Trailer Tool"><span>See the project</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
-<article class="pj" id="p-onewheel"><h3>Custom OneWheel</h3><p class="spec">16S2P pack, 600 W motor, under $1000</p><p class="txt">I led a student team of 12 building a OneWheel from scratch: the frame, the battery pack, the motor control and the underglow (very important).</p><p class="with">SolidWorks, battery and BMS, spot welding, machining</p><button class="more" type="button" aria-haspopup="dialog" data-open="onewheel" aria-label="See Custom OneWheel"><span>See the project</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
-<article class="pj" id="p-caliper"><h3>Digital Caliper</h3><p class="spec">±1 mm, calibrated from 4.7 to 123.3 mm</p><p class="txt">A digital caliper made from a slide potentiometer, an ESP32 and a 3D printer. Slide the jaw and the reading updates live.</p><p class="with">ESP32, C++, I²C, SolidWorks, 3D printing</p><button class="more" type="button" aria-haspopup="dialog" data-open="caliper" aria-label="See Digital Caliper"><span>See the project</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
+<article class="pj" id="p-logger"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AXJpYwT8+Pv7+QYRDtHMyf3z+BUaIN7f1wIsMC5bYGM6QEHf8vPtAwVTXFtbYGAICAcDQj88yMzM/f7/CgILDAIJBggJysS85+vxAwAEDNHLxwz+8xYUDuXq6tPR0BcLA+z0/AL9BPpN/A84ByHqDwf69u8QCQfs8vn39fQDRD83LvUH7Q4EBRYNJhIP+/v6+wAFBfvzqE9Fv/FcJ8gAAAAASUVORK5CYII=)"><img class="real" src="assets/logger-1.jpg" width="864" height="648" alt="" loading=lazy></div><h3>Image Logger</h3><p class="spec">74% less inspection time, repeatable to 0.24° (1σ)</p><p class="txt">Checking connector pins by eye is slow, and no two people do it quite the same way. This station does it with two cameras and a Raspberry Pi 5, and gives the operator a clear pass or fail. It handles pneumatic fittings and sheet metal defects too.</p><p class="with">Python, OpenCV, Raspberry Pi 5, 3D printing</p><button class="more" type="button" aria-haspopup="dialog" data-open="logger" aria-label="See Image Logger"><span>See the project</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
+<article class="pj" id="p-trailer"><div class="ph fit"><img class="real" src="assets/trailer-1.jpg" width="487" height="223" alt="" loading=lazy></div><h3>Universal Trailer Tool</h3><p class="spec">±0.254 mm hole-pattern marking, under $5K</p><p class="txt">Trailers come in all shapes, and plenty have been knocked around. This tool clamps onto the kingpin and marks out a hole pattern accurately anyway, even out in a corrosive yard.</p><p class="with">SolidWorks, lead screws, inductive sensing, 304 stainless</p><button class="more" type="button" aria-haspopup="dialog" data-open="trailer" aria-label="See Universal Trailer Tool"><span>See the project</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
+<article class="pj" id="p-onewheel"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AYZ9bQcLESY3SwL88SQbEurx+ejt7RMREQL//v0CAwQREBDa3OPCx9H/+/sRDxMOFCEEDgkENSkV6NCwk4mW8PDwdmhUDwkGBxswBMzT2ba/yBseJQ8PDRwdGhAkPQQHChQTEAMcEwn49vT8+vb17+cRDQoRERISDw4H//YDKx4OCgX9BwL3GBEIDwkA+vPp+fLt+/Xvh+Q744M+WQcAAAAASUVORK5CYII=)"><img class="real" src="assets/onewheel-2.jpg" width="807" height="605" alt="" loading=lazy></div><h3>Custom OneWheel</h3><p class="spec">16S2P pack, 600 W motor, under $1000</p><p class="txt">I led a student team of 12 building a OneWheel from scratch: the frame, the battery pack, the motor control and the underglow (very important).</p><p class="with">SolidWorks, battery and BMS, spot welding, machining</p><button class="more" type="button" aria-haspopup="dialog" data-open="onewheel" aria-label="See Custom OneWheel"><span>See the project</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
+<article class="pj" id="p-caliper"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAALCAIAAADN+VtyAAABHElEQVR42gXBvU7CQAAA4N61pT/X2pKCCiQSEykBJMafMDjqc/kU7q4uxsTFGEYbFweNiUQjZVCwLSmIAuWuLdz5feDi/Myu724US3c314NPV0Nou1wCgIMkTm/bj08vH82DliDpS8oYxyhjUMwIa1rGuX+AEJpmVpXFJE7pikFL5KEg9bpd3/Ps5qGSr8jIIBhD8trBneevbz8hJEjkK6eHV4jES7ieN06PGiZShoGPo7S1X+MATZcUjub4su1EmEx+Z9Nx6L67SGRI4fm3/lDQ1dEsyZmyqbG/0NMlilRZyBXz9b2qPggtU6lVCtNJiBdzy1BhdWfLLm+eHDc4AMc/0xUDCxJzgBOyBormmDLqBWHfD6OIFCw9jtN/BmGIt60oaF8AAAAASUVORK5CYII=)"><img class="real" src="assets/caliper-1.jpg" width="1125" height="1500" alt="" loading=lazy></div><h3>Digital Caliper</h3><p class="spec">±1 mm, calibrated from 4.7 to 123.3 mm</p><p class="txt">A digital caliper made from a slide potentiometer, an ESP32 and a 3D printer. Slide the jaw and the reading updates live.</p><p class="with">ESP32, C++, I²C, SolidWorks, 3D printing</p><button class="more" type="button" aria-haspopup="dialog" data-open="caliper" aria-label="See Digital Caliper"><span>See the project</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
+<article class="pj" id="p-maze"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AVZTVhUJ+QIE+Qb7Avjp7vgFDA0yK/8I+QJNLiXu4f3P7SACEjA1S1v6FiMnEfkqFBwDHio/2fsh5dLJ7/foIygh9fHu8Orj9ubqA30XEy8H5vQQDCwxLtzc3BcXGN/BzyT9/wLjKgnaEPglGhAdITnf5PAFBP9YTk8jBRIDXyQmHusAC9rjDRIUL1FQPkE+IEBC5fzwYgBAN/JWdtUAAAAASUVORK5CYII=)"><img class="real" src="assets/maze-1.jpg" width="1500" height="1125" alt="" loading=lazy></div><h3>Maze Runner</h3><p class="spec">67% success rate with very basic sensors</p><p class="txt">A search and rescue robot in miniature. Drop it anywhere in a rectangular maze and it works out a route, finds the object and carries it out.</p><p class="with">C, SolidWorks, 3D printing, laser cutting</p><button class="more" type="button" aria-haspopup="dialog" data-open="maze" aria-label="See Maze Runner"><span>See the project</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
   </div>
   <div class="pj-more">
-<article class="pm" id="p-maze"><button class="pm-head" type="button" aria-haspopup="dialog" data-open="maze"><span class="n">Maze Runner</span><span class="d muted">A robot that solves a maze, grabs its target and heads for the exit.</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
 <article class="pm" id="p-suspension"><button class="pm-head" type="button" aria-haspopup="dialog" data-open="suspension"><span class="n">Suspension Mount</span><span class="d muted">The steel link that gives an electric scooter its suspension.</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
 <article class="pm" id="p-clamp"><button class="pm-head" type="button" aria-haspopup="dialog" data-open="clamp"><span class="n">Spring-Loaded Part Clamp</span><span class="d muted">Holds a part steady with nothing but springs.</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
 <article class="pm" id="p-press"><button class="pm-head" type="button" aria-haspopup="dialog" data-open="press"><span class="n">Bushing Press</span><span class="d muted">A whole machine modelled before it arrived.</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
@@ -664,37 +673,47 @@ function loadPlayer() {
 }
 
 /* ── Project popups ──────────────────────────────────────────────────
-   Each one unfolds out of the button you pressed and folds back into it. */
+   With a photo on the page, that photo becomes the photo in the popup.
+   Without one, the popup unfolds out of the row you pressed. */
 let openD = null, busy = false;
-const btnOf = d => $(`[data-open="${d.id.slice(2)}"]`);
-function foldTo(d, el) {
-  const t = el.getBoundingClientRect(), D = d.getBoundingClientRect();
-  d.style.transformOrigin = '0 0';
-  return { transform: `translate(${t.left - D.left}px, ${t.top - D.top}px) scale(${(t.width / D.width).toFixed(4)}, ${(t.height / D.height).toFixed(4)})`, opacity: 0 };
+const btnOf = d => $(`[data-open="${d.id.slice(2)}"]`), cardOf = d => $('#p-' + d.id.slice(2)), picOf = d => $('.ph', cardOf(d));
+const OPEN = { transform: 'translate(0px, 0px) scale(1, 1)', clipPath: 'inset(0px 0px 0px 0px round 22px)', opacity: 1 };
+function foldTo(d, el, asPhoto) {
+  const t = el.getBoundingClientRect(), D = d.getBoundingClientRect(); d.style.transformOrigin = '0 0';
+  if (!asPhoto) return { transform: `translate(${t.left - D.left}px, ${t.top - D.top}px) scale(${(t.width / D.width).toFixed(4)}, ${(t.height / D.height).toFixed(4)})`, clipPath: OPEN.clipPath, opacity: 0 };
+  const m = $('.figs .ph', d).getBoundingClientRect(), k = t.width / m.width, h = Math.min(m.height, t.height / k), y = (m.height - h) / 2;
+  return { transform: `translate(${t.left - D.left - (m.left - D.left) * k}px, ${t.top - D.top - (m.top - D.top + y) * k}px) scale(${k}, ${k})`, clipPath: `inset(${m.top - D.top + y}px ${D.right - m.right}px ${D.bottom - m.top - y - h}px ${m.left - D.left}px round 0px)`, opacity: 1 };
 }
-const OPEN = { transform: 'translate(0px, 0px) scale(1, 1)', opacity: 1 };
 function ready(d) { $$('.ph', d).forEach(b => { if (!b._seen) { b._seen = 1; handoff(b, imgReady($('img', b))); } }); }
+const unhide = () => $$('.pj.away').forEach(c => c.classList.remove('away'));
 function openProject(slug, from) {
-  const d = $('#d-' + slug); if (!d || busy || openD) return;
+  const d = $('#d-' + slug); if (!d || busy || openD) return; const pic = !from && picOf(d);
   d.classList.remove('bye'); d.showModal(); d.scrollTop = 0; root.classList.add('modal'); openD = d; $('h2', d).focus({ preventScroll: true }); ready(d);
   if (calm()) return;
-  const a = play(d, [foldTo(d, from || btnOf(d)), { opacity: 1, offset: .16 }, OPEN], 460, '--spring'); a.finished.then(() => a.cancel(), () => {});
+  const start = foldTo(d, pic || from || btnOf(d), !!pic); if (pic) cardOf(d).classList.add('away');
+  const a = play(d, pic ? [start, OPEN] : [start, { opacity: 1, offset: .16 }, OPEN], 470, '--spring'); a.finished.then(() => a.cancel(), () => {});
 }
 function closeProject() {
-  const d = openD; if (!d || busy) return; const btn = btnOf(d);
-  const end = () => { d.close(); d.classList.remove('bye', 'still', 'over'); root.classList.remove('modal'); openD = null; busy = false; btn.focus({ preventScroll: true }); };
+  const d = openD; if (!d || busy) return; const btn = btnOf(d), pic = picOf(d), target = pic || btn;
+  const end = () => { d.close(); d.classList.remove('bye', 'still', 'over'); unhide(); root.classList.remove('modal'); openD = null; busy = false; btn.focus({ preventScroll: true }); };
   if (calm()) return end();
-  busy = true; root.classList.remove('modal'); d.classList.add('bye');
-  const r = btn.getBoundingClientRect(), seen = r.bottom > 40 && r.top < innerHeight - 40, to = seen ? foldTo(d, btn) : (d.style.transformOrigin = '50% 50%', { transform: 'scale(.9)', opacity: 0 });
-  const a = play(d, [seen ? OPEN : { transform: 'scale(1)', opacity: 1 }, ...(seen ? [{ opacity: 1, offset: .72 }] : []), to], 280, 'cubic-bezier(.45,0,.75,.45)');
+  busy = true; d.scrollTop = 0; root.classList.remove('modal'); d.classList.add('bye');
+  const r = target.getBoundingClientRect(), seen = r.bottom > 40 && r.top < innerHeight - 40; let frames;
+  if (!seen) { d.style.transformOrigin = '50% 50%'; frames = [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.9)', opacity: 0 }]; }
+  else if (pic) { frames = [OPEN, foldTo(d, pic, true)]; cardOf(d).classList.add('away'); }
+  else frames = [OPEN, { opacity: 1, offset: .72 }, foldTo(d, btn)];
+  const a = play(d, frames, seen && pic ? 340 : 280, seen && pic ? '--soft' : 'cubic-bezier(.45,0,.75,.45)');
   a.finished.then(() => { end(); a.cancel(); }, end);
 }
+$$('.pj > .ph').forEach(p => { p.addEventListener('click', () => openProject(p.parentNode.id.slice(2))); });
+const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); handoff(e.target, imgReady($('img', e.target))); } }), { rootMargin: '300px' });
+$$('.pj > .ph').forEach(p => near.observe(p));
 function swapProject(slug, dir) {
   const old = openD, d = $('#d-' + slug); if (!old || busy || d === old) return;
-  d.classList.remove('bye'); d.classList.add('over', 'still'); d.showModal(); d.scrollTop = 0; openD = d; $('h2', d).focus({ preventScroll: true }); ready(d);
+  unhide(); d.classList.remove('bye'); d.classList.add('over', 'still'); d.showModal(); d.scrollTop = 0; openD = d; $('h2', d).focus({ preventScroll: true }); ready(d);
   const settle = () => { old.close(); old.classList.remove('still'); d.classList.remove('over'); };
   if (calm()) return settle(); busy = true;
-  const a = play(d, [{ clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], 420, '--soft-ease');
+  const a = play(d, [{ clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], 420, '--soft');
   a.finished.then(() => { settle(); a.cancel(); busy = false; }, () => { busy = false; });
 }
 $$('[data-open]').forEach(b => b.addEventListener('click', () => openProject(b.dataset.open)));
@@ -723,7 +742,7 @@ function showPanel(i, dir) {
   inn.classList.add('live'); inn.inert = false; out.inert = true; inn.style.zIndex = 1; out.style.zIndex = 0;
   const end = () => { if (panels[shownTab] !== out) out.classList.remove('live'); inn.style.zIndex = ''; };
   if (i === 2) loadPlayer(); if (i === 1) $('.board')._replay?.(); syncClips(); if (calm()) return end();
-  const a = wipe = play(inn, [{ clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], 380, '--soft-ease');
+  const a = wipe = play(inn, [{ clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], 380, '--soft');
   a.finished.then(() => { end(); a.cancel(); if (wipe === a) wipe = null; }, () => {});
 }
 panels.forEach((p, i) => p.inert = i > 0);
