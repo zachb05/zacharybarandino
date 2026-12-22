@@ -5,230 +5,250 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Zachary Barandino, Mechatronics Engineering</title>
 <meta name="description" content="Zachary Barandino designs products where the mechanics, electronics and code work together. Mechatronics Engineering at Waterloo, on exchange at HKU in 2027." />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e60023'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239c4a1d'/%3E%3Ctext x='32' y='43.5' font-family='Arial, Helvetica, sans-serif' font-weight='700' font-size='28' fill='%23eeede7' text-anchor='middle' letter-spacing='-1.5'%3EZB%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet" />
 <!-- Anything marked data-todo is hidden until you fill it in. Open the page with ?todo on the end to see those spots. -->
 <style>
 :root{
   color-scheme:light;
-  --white:#fff;--ink:#000;--soft:#3d3d3d;--grey:#6a6a6a;--line:#d6d6d6;--pale:#f3f3f3;--red:#e60023;
-  --gut:max(4vw,20px);--col:20px;
-  --jp:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
-  --spring:cubic-bezier(.3,1.3,.5,1);--soft-ease:cubic-bezier(.22,.8,.3,1);
+  --paper:#ECEBE6;
+  --paper-2:#E1E0DA;
+  --ink:#1a1a16;
+  --ink-soft:#46453d;
+  --grey:#605e56;
+  --line:rgba(26,26,22,.18);
+
+  /* one accent per section: used by the nav pill and that section's controls */
+  --acc-work:#2e5c8a;
+  --acc-projects:#2f6b5e;
+  --acc-education:#6a3f7a;
+  --acc-off:#9c4a1d;
+  --acc-contact:#8a3b3b;
+  --accent:#9c4a1d;
+
+  --maxw:1180px;
+  --gut:max(5vw,20px);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+
+  /* Real spring curves, sampled. SPRING overshoots ~5% and settles; SOFT is critically damped. */
+  --spring:cubic-bezier(.3,1.3,.5,1);
+  --soft:cubic-bezier(.22,.8,.3,1);
 }
-@supports (transition-timing-function:linear(0,1)){:root{
-  --spring:linear(0,.03,.106,.21,.328,.449,.565,.671,.764,.843,.907,.957,.995,1.022,1.04,1.05,1.054,1.054,1.051,1.046,1.04,1.033,1.027,1.02,1.015,1.01,1);
-  --soft-ease:linear(0,.027,.093,.177,.27,.362,.45,.53,.602,.666,.721,.768,.808,.841,.87,.893,.913,.929,.942,.953,.962,.969,.975,.98,.984,.987,1);
-}}
+@supports (transition-timing-function:linear(0,1)){
+  :root{
+    --spring:linear(0,.03,.106,.21,.328,.449,.565,.671,.764,.843,.907,.957,.995,1.022,1.04,1.05,1.054,1.054,1.051,1.046,1.04,1.033,1.027,1.02,1.015,1.01,1);
+    --soft:linear(0,.027,.093,.177,.27,.362,.45,.53,.602,.666,.721,.768,.808,.841,.87,.893,.913,.929,.942,.953,.962,.969,.975,.98,.984,.987,1);
+  }
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
-html.modal{overflow:hidden}
-body{background:var(--white);color:var(--ink);font:17px/1.5 "Schibsted Grotesk","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 img,video,iframe{display:block;max-width:100%}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
-ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+ul{list-style:none}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
 :root:not(.todo) [data-todo]{display:none!important}
-.todo [data-todo]{outline:1px dashed var(--red);outline-offset:4px;color:var(--grey)}
-:root:not(.js) :is(.dial,.drop,.menu-btn){display:none!important}
-.skip{position:absolute;left:-999px;z-index:100;background:#000;color:#fff;padding:12px 18px}.skip:focus{left:12px;top:12px}
-h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.05}
-.where{color:var(--grey)}
-.link{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
-.link:hover{color:var(--red)}
+.todo [data-todo]{outline:1px dashed var(--acc-off);outline-offset:4px;color:var(--grey);font-style:italic}
+.skip{position:absolute;left:-999px;top:0;z-index:100;background:var(--ink);color:#fff;padding:12px 18px}
+.skip:focus{left:12px;top:12px}
+:root:not(.js) :is(.dial,.more,.drop){display:none}
+.wrap{max-width:calc(var(--maxw) + 2*var(--gut));margin-inline:auto;padding-inline:var(--gut)}
 
-/* ───────── Top bar ───────── */
+/* ───────── Top bar: pill glide with toggle squash ───────── */
 .nav{position:fixed;z-index:50;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;display:flex;justify-content:center;pointer-events:none}
-.track{position:relative;pointer-events:auto;background:#fff;border-radius:99px;box-shadow:0 0 0 1px #000;will-change:transform}
+.track{position:relative;pointer-events:auto;background:var(--paper);border-radius:99px;box-shadow:0 0 0 1px var(--line),0 6px 20px -8px rgba(26,26,22,.28);will-change:transform}
 .track ul{display:flex;padding:5px}
 .track li{display:flex;position:relative}
-.track a,.track .t{display:block;padding:9px 17px;font-size:15px;font-weight:600;line-height:24px;text-decoration:none;white-space:nowrap}
+.track a,.track .t{display:block;padding:9px 17px;font-size:15px;font-weight:500;line-height:24px;text-decoration:none;white-space:nowrap;border-radius:99px}
 .track li.has a,.track li.has .t{padding-right:32px}
 .track>ul{position:relative;z-index:1}
-.drop{position:absolute;right:3px;top:4px;width:30px;height:34px;display:grid;place-items:center;border-radius:99px}
-.chev{width:10px;height:10px;transition:transform .42s var(--spring)}
-.track-on .chev{position:absolute;right:13px;top:16px}
+.track a{color:var(--ink-soft)}
+.track a:hover{color:var(--ink)}
+.drop{position:absolute;right:3px;top:4px;width:30px;height:34px;display:grid;place-items:center;border-radius:99px;color:var(--ink-soft)}
+.drop .chev,.track-on .chev{width:10px;height:10px}
+.track-on .chev{position:absolute;right:13px;top:16px;transform:none}
 .track li.open .chev{transform:rotate(180deg)}
 .ghost,.track-on{position:absolute;inset:0;border-radius:99px;pointer-events:none;opacity:0}
-.ghost{background:#e8e8e8;clip-path:inset(5px 100% 5px 0 round 99px);transition:opacity .18s}
-.track-on{z-index:2;color:#fff;background:var(--red);clip-path:inset(5px 100% 5px 0 round 99px);transition:opacity .16s}
+.ghost{background:var(--paper-2);clip-path:inset(5px 100% 5px 0 round 99px);transition:opacity .18s}
+.track-on{z-index:2;color:#fff;background:var(--accent);clip-path:inset(5px 100% 5px 0 round 99px);transition:opacity .16s,background-color .3s}
 .ghost.on,.track-on.on{opacity:1}
-.menu{position:absolute;z-index:-1;top:58px;pointer-events:auto;background:#000;color:#fff;padding:8px}
-.menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
-.menu a{display:block;padding:9px 14px;text-decoration:none;font-size:16px;font-weight:500}
-.menu a:hover,.menu a:focus-visible{background:var(--red)}
-.menu a:focus-visible{outline-color:#fff;outline-offset:-3px}
-.sub{width:max-content;min-width:200px}
-#menu{right:var(--gut);width:min(260px,calc(100vw - 2*var(--gut)))}
-#menu a{font-size:19px;padding:12px 14px}
-.menu-btn{display:none;pointer-events:auto;height:46px;padding:0 20px;border-radius:99px;background:var(--red);color:#fff;font-weight:600;align-items:center;gap:10px;transition:transform .3s var(--spring)}
+
+/* ───────── Origin-aware menus: top bar and phone ───────── */
+.menu-btn{display:none;pointer-events:auto;height:46px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500;font-size:16px;align-items:center;gap:10px;transition:transform .3s var(--spring)}
 .menu-btn:active{transform:scale(.95)}
 .menu-btn i{position:relative;width:14px;height:10px}
-.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:2px;background:currentColor;transition:transform .36s var(--spring)}
+.menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .36s var(--spring)}
 .menu-btn i::before{top:1px}.menu-btn i::after{bottom:1px}
 .menu-btn[aria-expanded=true] i::before{transform:translateY(3px) rotate(45deg)}
 .menu-btn[aria-expanded=true] i::after{transform:translateY(-3px) rotate(-45deg)}
+.menu{position:absolute;z-index:-1;top:58px;pointer-events:auto;background:var(--ink);color:#fff;border-radius:22px;padding:8px;box-shadow:0 18px 44px -14px rgba(26,26,22,.55)}
+.menu::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+#menu{right:var(--gut);width:min(260px,calc(100vw - 2*var(--gut)))}
+.menu a{display:block;padding:11px 15px;border-radius:14px;text-decoration:none;font-size:18px;font-weight:500}
+.sub{width:max-content;min-width:200px}
+.sub a{font-size:16px;padding:9px 14px}
+.menu a:hover,.menu a:focus-visible{background:rgba(255,255,255,.13)}
+.menu a:focus-visible{outline-color:#fff;outline-offset:-3px}
 
 /* ───────── Hero ───────── */
-.wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--gut)}
-.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col);padding-top:104px}
-h1{grid-area:1/1/2/10;position:relative;z-index:2;font-weight:700;font-size:clamp(58px,11.9vw,174px);line-height:.99;letter-spacing:-.055em;margin-left:-.05em;margin-top:-.08em}
-h1 span{display:block}
-.shot{grid-area:1/9/3/13;position:relative;align-self:start}
-.shot .ph{aspect-ratio:3/4}
-.shot img{filter:grayscale(1) contrast(1.06);object-position:58% 70%}
-.seal{position:absolute;width:clamp(190px,22vw,300px);aspect-ratio:1;right:70%;bottom:-3%}
-i.seal{border-radius:50%;background:var(--red);mix-blend-mode:multiply}   /* prints over the photo like ink */
-.seal b{position:absolute;inset:0;display:grid;place-content:center;writing-mode:vertical-rl;font:700 clamp(27px,3.1vw,43px)/1.34 var(--jp);letter-spacing:.06em;color:#fff}
-.pitch{grid-area:2/1/3/7;align-self:end;padding-top:56px}
-.pitch p{font-size:clamp(19px,1.72vw,23px);line-height:1.42;letter-spacing:-.012em;max-width:27em}
-.pitch p+p{margin-top:.8em}
-.facts{grid-area:3/1/4/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col);margin-top:44px;border-top:2px solid #000;padding-top:12px}
-.facts div{grid-column:span 4}
-.facts dt{color:var(--grey)}
+.hero{padding-top:104px;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);column-gap:clamp(24px,4vw,56px)}
+.hero-text{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding-bottom:4px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(50px,10.3vw,134px);line-height:.93;letter-spacing:-.03em;margin-left:-.04em}
+h1 span{display:block;transform-origin:0 86%}
+.role{font-size:clamp(18px,1.75vw,21px);line-height:1.5;max-width:33em;color:var(--ink-soft)}
+.role b{color:var(--ink);font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:16px 34px;margin-top:30px}
+.facts dt{font-size:15px;color:var(--grey)}
 .facts dd{font-weight:600}
-.js:not(.calm) .seal{animation:stamp .5s var(--spring) .12s backwards}
-@keyframes stamp{from{transform:scale(1.7);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+.hero .ph{aspect-ratio:4/5}
+.hero img{object-position:58% 78%}
+/* the name is extruded up from its baseline, one line then the other */
+.js:not(.calm) h1 span{animation:extrude .52s var(--spring) both}
+.js:not(.calm) h1 span+span{animation-delay:.09s}
+@keyframes extrude{from{transform:scaleY(0)}to{transform:none}}
 
-/* ───────── Section grid ───────── */
-.sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col);padding-top:clamp(88px,11vw,160px)}
-.sec>header{grid-column:1/4;display:flex;gap:14px;align-items:flex-start;align-self:start;position:sticky;top:96px}
-.sec>header h2{font-size:clamp(28px,2.7vw,38px)}
-.sec>header span{writing-mode:vertical-rl;font:700 15px/1 var(--jp);letter-spacing:.22em;color:var(--red);padding-top:5px}
-.sec>.body{grid-column:4/13}
+/* ───────── Sections ───────── */
+section{padding-block:clamp(72px,9vw,120px) 0;background:var(--paper)}
+#work{--accent:var(--acc-work)}#projects{--accent:var(--acc-projects)}#education{--accent:var(--acc-education)}#off{--accent:var(--acc-off)}#contact{--accent:var(--acc-contact)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(36px,5vw,58px);line-height:1;letter-spacing:-.035em;margin-bottom:clamp(28px,4vw,48px)}
+h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,2.7vw,33px);line-height:1.08;letter-spacing:-.025em}
+.muted{color:var(--grey)}
+.tnum{font-variant-numeric:tabular-nums}
+.about{font-size:clamp(20px,2.3vw,26px);line-height:1.45;max-width:32em}
 
-/* experience */
-.xp li{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--col);padding:22px 0;border-top:1px solid var(--line)}
-.xp li:first-child{border-top:2px solid #000}
-.xp li>*{grid-column:span 3}
-.xp .when{grid-column:span 2;color:var(--grey);font-variant-numeric:tabular-nums}
-.xp h3{font-size:22px;margin-bottom:4px}
-.xp li>p{grid-column:span 4;color:var(--soft)}
+/* ───────── Experience ───────── */
+.xp li{display:grid;grid-template-columns:190px minmax(0,1.25fr) minmax(0,1fr);gap:4px 32px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line)}
+.xp li:last-child{border-bottom:1px solid var(--line)}
+.xp p{grid-column:2/-1;max-width:62ch;color:var(--ink-soft)}
 
-/* projects and off the clock use the full width */
-:is(#projects,#off) .body{grid-column:1/13;margin-top:36px}
-:is(#projects,#off)>header{position:static;grid-column:1/13;border-top:2px solid #000;padding-top:18px}
-.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px var(--col)}
-.tile{position:relative;grid-column:span 4}
-.tile:nth-child(-n+2),.tile:nth-child(n+9){grid-column:span 6}
-.tile .ph{aspect-ratio:4/3}
-.tile:nth-child(-n+2) .ph,.tile:nth-child(n+9) .ph{aspect-ratio:3/2}
-.tile img{filter:grayscale(1)}
-.tile:hover img,.tile:has(:focus-visible) img{filter:none}
-.tile h3{font-size:24px;margin-top:14px}
-.tile p{color:var(--soft);margin-top:4px;max-width:36em}
-.tile button{font-weight:inherit;letter-spacing:inherit}
-.tile button::after{content:"";position:absolute;inset:0;z-index:4}
-.tile button:focus-visible{outline:0}.tile button:focus-visible::after{outline:3px solid var(--red);outline-offset:4px}
-.plus{position:absolute;z-index:3;right:12px;top:12px;width:44px;height:44px;border-radius:50%;background:var(--red);transition:transform .38s var(--spring)}
-.plus::before,.plus::after{content:"";position:absolute;left:14px;top:21px;width:16px;height:2px;background:#fff}
-.plus::after{transform:rotate(90deg)}
-.tile:hover .plus,.tile:has(:focus-visible) .plus{transform:scale(1.28) rotate(90deg)}
-.tile.away .ph,.tile.away .plus{visibility:hidden}
-
-/* project popups */
-.pop{position:fixed;inset:0;margin:auto;width:min(1180px,calc(100vw - 48px));max-width:none;height:min(860px,calc(100dvh - 48px));max-height:none;border:0;background:#fff;color:#000;overflow:auto;overscroll-behavior:contain}
-.pop::backdrop{background:rgba(0,0,0,.62)}
+/* ───────── Projects ───────── */
+.pj-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.pj{background:var(--paper);padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.pj:nth-child(odd){padding-right:clamp(20px,3.4vw,44px);border-right:1px solid var(--line)}
+.pj:nth-child(even){padding-left:clamp(20px,3.4vw,44px)}
+.pj .spec{margin-top:8px;font-weight:600;color:var(--accent)}
+.pj .txt{margin-top:14px;color:var(--ink-soft);max-width:58ch}
+.pj .with{margin-top:12px;font-size:15px;color:var(--grey)}
+.more{display:inline-flex;align-items:center;gap:10px;margin-top:18px;height:44px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;font-weight:500;transition:transform .3s var(--spring),background-color .2s}
+.more:hover{background:var(--paper-2)}
+.more:active{transform:scale(.96)}
+.chev{width:12px;height:12px;flex:none;transition:transform .42s var(--spring)}
+[aria-expanded=true]>.chev{transform:rotate(180deg)}
+.pm{background:var(--paper);border-bottom:1px solid var(--line)}
+.pm-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 20px;gap:4px 24px;align-items:center;width:100%;min-height:68px;padding:14px 4px 14px 0;text-align:left}
+.pm-head .n{font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.015em}
+.pm-head .chev{justify-self:end}
+button.pm-head:hover .n{color:var(--accent)}
+.pm .pm 
+/* ───────── Project popups ───────── */
+html.modal{overflow:hidden}
+.pop{--accent:var(--acc-projects);position:fixed;inset:0;margin:auto;width:min(1120px,calc(100vw - 48px));max-width:none;height:min(840px,calc(100dvh - 48px));max-height:none;border:0;border-radius:22px;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.pop::backdrop{background:rgba(26,26,22,.55)}
 .js:not(.calm) .pop[open]::backdrop{animation:veil .22s both}
 .js:not(.calm) .pop.bye::backdrop{animation:veil .22s reverse both}
 @keyframes veil{from{opacity:0}}
 .js .pop.over::backdrop{background:none;animation:none}.js .pop.still[open]::backdrop{animation:none}
 .pop-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 36px;padding-right:36px}
-.figs{display:grid;gap:18px;align-content:start}
+.figs{display:grid;gap:18px;align-content:start;padding-bottom:20px}
+.figs figure .ph{aspect-ratio:3/2}
 .figs figure:first-child .ph{aspect-ratio:4/3}
-.figs figure+figure .ph{aspect-ratio:3/2}
 .figs figcaption{font-size:15px;color:var(--grey);padding:8px 0 0 24px}
-.txt{padding:40px 0 40px;align-self:start}
-.txt h2{font-size:clamp(32px,3.6vw,50px);padding-right:44px;outline:0}
-.txt .where{margin-top:10px}
-.txt .lead{font-size:19px;line-height:1.45;margin-top:22px}
-.txt h3{font-size:17px;letter-spacing:-.01em;margin:26px 0 8px;padding-top:12px;border-top:2px solid #000}
-.txt li{padding:5px 0 5px 20px;position:relative;color:var(--soft)}
-.txt li::before{content:"";position:absolute;left:0;top:14px;width:8px;height:8px;border-radius:50%;background:#000}
-.txt .res li{color:#000;font-weight:600}.txt .res li::before{background:var(--red)}
-.x{position:sticky;z-index:6;top:16px;margin:16px 16px -64px auto;width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;transition:transform .34s var(--spring)}
-.x svg{width:18px;height:18px}
-.x:hover{transform:rotate(90deg) scale(1.08)}
-.x:focus-visible{outline-color:#000}
-.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
-.pn button{border-top:1px solid #000;padding:10px 0;font-weight:600;line-height:1.25}
+.ph.fit{background-color:#fff}
+.ph.fit>img{object-fit:contain;padding:6%}
+.pop .txt{padding:36px 0 40px;align-self:start}
+.pop .txt h2{font-size:clamp(32px,3.5vw,46px);margin-bottom:0;padding-right:44px;outline:0}
+.where{color:var(--grey)}
+.pop .txt .where{margin-top:8px}
+.pop .txt .lead{font-size:19px;line-height:1.45;margin-top:20px}
+.pop .txt h3{font:600 17px/1.4 "Hanken Grotesk",system-ui,sans-serif;letter-spacing:0;margin:24px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.pop .txt li{padding:4px 0 4px 18px;position:relative;color:var(--ink-soft)}
+.pop .txt li::before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:50%;background:var(--grey)}
+.pop .txt .res li{color:var(--ink);font-weight:600}.pop .txt .res li::before{background:var(--accent)}
+.x{position:sticky;z-index:6;top:16px;margin:16px 16px -64px auto;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:transform .34s var(--spring)}
+.x svg{width:17px;height:17px}
+.x:hover{transform:rotate(90deg) scale(1.06)}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.pn button{border-top:1px solid var(--line);padding:10px 0;font-weight:600;line-height:1.25;text-align:left}
 .pn button:last-child{text-align:right}
 .pn span{display:block;font-weight:400;color:var(--grey);font-size:15px}
-.pn button:hover{color:var(--red)}
+.pn button:hover{color:var(--accent)}
 
-/* education */
-.edu>li{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px var(--col);padding:22px 0;border-top:1px solid var(--line)}
-.edu>li:first-child{border-top:2px solid #000}
-.edu .when{grid-column:span 2;color:var(--grey);font-variant-numeric:tabular-nums}
-.edu .what{grid-column:span 7}
-.edu h3{font-size:26px;margin-bottom:6px}
-.edu .what p{color:var(--soft);max-width:38em}
-.stack{display:grid;gap:10px}
+/* ───────── Education ───────── */
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:44px clamp(32px,6vw,88px);border-top:1px solid var(--line);padding-top:32px}
+.edu dl>div,.stack>div{padding:14px 0;border-top:1px solid var(--line)}
+.edu dl{margin-top:26px}
+.edu dl>div{display:flex;justify-content:space-between;gap:20px}
+.edu dt{color:var(--grey)}
+.edu dd{font-weight:600;text-align:right}
+.stack>div:first-child{border-top:0;padding-top:4px}
+.stack h4{font-size:17px;font-weight:600}
+.stack p{color:var(--ink-soft)}
+.link{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.link:hover{color:var(--accent)}
 
-/* ───────── Off the clock ───────── */
-.off{display:grid;grid-template-columns:320px minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start}
-.dial{position:relative;width:320px;height:322px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+/* ───────── Off the clock: the dial ───────── */
+.off{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(28px,4.5vw,64px);align-items:start}
+.dial{position:relative;width:300px;height:290px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .dial.drag{cursor:grabbing}
-.dial svg.ring{position:absolute;left:32px;top:14px;width:256px;height:256px;overflow:visible}
-.ring circle{fill:var(--red)}
-.ring line{stroke:#fff;stroke-width:1.5}
-.gond{position:absolute;left:160px;top:142px;height:46px;padding:0 16px;font-weight:700;letter-spacing:-.01em;background:#fff;box-shadow:inset 0 0 0 2px #000;transform-origin:50% 0;will-change:transform;cursor:inherit}
-.gond::before{content:"";position:absolute;left:50%;top:-5px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#000;box-shadow:0 0 0 2px #fff}
-.gond[aria-selected=true]{background:#000;color:#fff}
-.gond:focus-visible{outline-color:#000}
-.hub{position:absolute;left:160px;top:142px;transform:translate(-50%,-50%);display:flex;gap:2px;color:#fff}
-.hub button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;transition:transform .3s var(--spring)}
-.hub button:hover{background:rgba(0,0,0,.16)}
-.hub button:active{transform:scale(.86)}
-.hub button:focus-visible{outline-color:#fff;outline-offset:-4px}
-.hub svg{width:17px;height:17px}
+.dial svg.ring{position:absolute;left:36px;top:12px;width:228px;height:228px;overflow:visible}
+.ring line{stroke:var(--ink);stroke-width:1.5;opacity:.34}
+.ring line.det{opacity:1;stroke-width:3}
+.ring path{fill:var(--accent)}
+.gond{position:absolute;left:150px;top:126px;height:44px;padding:0 15px;margin-top:0;border-radius:99px;font-size:16px;font-weight:600;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);transform-origin:50% 0;will-change:transform;transition:background-color .18s,color .18s,box-shadow .18s;cursor:inherit}
+.gond::before{content:"";position:absolute;left:50%;top:-4px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--ink)}
+.gond[aria-selected=true]{background:var(--accent);color:#fff;box-shadow:none}
+.hub{position:absolute;left:150px;top:126px;transform:translate(-50%,-50%);display:flex;gap:4px}
+.hub button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:transform .3s var(--spring),background-color .2s}
+.hub button:hover{background:var(--paper-2)}
+.hub button:active{transform:scale(.88)}
+.hub svg{width:16px;height:16px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr)}
-.panel{background:#fff}
+.panel{background:var(--paper)}
 .js .stage>.panel{grid-area:1/1}
 .js .panel:not(.live){visibility:hidden}
-.panel h3{font-size:clamp(30px,3.4vw,46px);margin-bottom:8px}
-.panel>p{color:var(--soft);max-width:34em;margin-bottom:24px}
-.big{display:block;border-top:2px solid #000;padding-top:16px;text-decoration:none}
-.big strong{display:block;font-size:clamp(38px,6vw,84px);line-height:.95;letter-spacing:-.055em}
-.big:hover strong{color:var(--red)}
-.big span{display:inline-block;margin-top:12px;color:var(--grey)}
-
-/* clips: one plays at a time, the red bar glides under it */
-.reelbox{position:relative}
-.reels{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--col);padding-bottom:18px}
-.reel{position:relative;display:block;width:100%}
-.reel .ph{aspect-ratio:9/16}
-.reel video{filter:grayscale(1)}
-.reel.on video{filter:none}
-.reel:not(.on):hover video{filter:grayscale(.4)}
-.bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--pale)}
-.bar i{position:absolute;inset:0;background:var(--red);clip-path:inset(0 100% 0 0)}
+.panel h3{margin-bottom:6px}
+.panel>p{color:var(--grey);max-width:56ch;margin-bottom:26px}
+.big{display:block;padding:20px 0;border-top:1px solid var(--line);text-decoration:none}
+.big:last-of-type,.big.only{border-bottom:1px solid var(--line)}
+.big strong{display:block;font-family:var(--display);font-weight:700;font-size:clamp(32px,4.6vw,56px);line-height:1.04;letter-spacing:-.035em}
+a.big:hover strong{color:var(--accent)}
 
 /* Beli board */
-.board{margin-bottom:28px}
-.seg{position:relative;display:inline-flex;margin-bottom:14px;border-radius:99px;box-shadow:inset 0 0 0 1px #000}
-.seg button{position:relative;z-index:1;height:44px;padding:0 18px;font-weight:600}
+.board{margin-bottom:22px}
+.seg{position:relative;display:inline-flex;margin-bottom:14px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{position:relative;z-index:1;height:44px;padding:0 18px;border-radius:99px;font-size:16px;font-weight:500;transition:color .2s}
 .seg button[aria-selected=true]{color:#fff}
-.seg i{position:absolute;inset:0;background:var(--red)}
+.seg i{position:absolute;inset:0;border-radius:99px;background:var(--accent)}
+.board ol{list-style:none}
 .board li{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(60px,26%) 40px;gap:2px 14px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
-.board li>b{font-size:20px}
+.board li>b{font-family:var(--display);font-size:20px}
 .board .pl{font-weight:600;line-height:1.3}
 .board .pl small{display:block;font-size:15px;font-weight:400;color:var(--grey)}
-.board .meter{height:8px;background:var(--pale)}
-.board .meter i{display:block;height:100%;background:var(--red);transform-origin:0 50%}
-.board .sc{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
-.asof{font-size:15px;margin-top:12px;color:var(--grey)}
+.board .meter{height:8px;border-radius:9px;background:var(--paper-2);overflow:hidden}
+.board .meter i{display:block;height:100%;border-radius:9px;background:var(--accent);transform-origin:0 50%}
+.board .sc{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.asof{font-size:15px;margin-top:12px}
+@media (max-width:520px){.board li{grid-template-columns:28px minmax(0,1fr) 40px}.board .meter{display:none}}
+
+/* clips */
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.reels{position:relative;padding-bottom:18px}
+.reel{position:relative;display:block;width:100%}
+.reel .ph{display:block;aspect-ratio:9/16}
+.reel video{opacity:.62;transition:opacity .25s}
+.reel.on video,.reel:hover video{opacity:1}
+.bar{position:absolute;left:0;right:0;bottom:0;height:6px;border-radius:6px;overflow:hidden;background:var(--paper-2)}
+.bar i{position:absolute;inset:0;background:var(--accent);clip-path:inset(0 100% 0 0)}
 
 /* ───────── Skeleton handoff ───────── */
-.ph{position:relative;isolation:isolate;overflow:hidden;background-color:var(--pale);background-size:100% 100%}
-.tile .ph,.shot .ph,.reel .ph{filter:none}
+.ph{position:relative;isolation:isolate;overflow:hidden;background-color:var(--paper-2);background-size:100% 100%}
 .ph>img,.ph>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph.fit>img{object-fit:contain;padding:7%;mix-blend-mode:multiply}
-.ph::after{content:"";position:absolute;z-index:2;inset:0;width:44%;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55) 72%,rgba(255,255,255,.92) 98%,transparent)}
+.ph::after{content:"";position:absolute;z-index:2;inset:0;width:44%;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55) 72%,rgba(255,255,255,.9) 98%,transparent)}
 .ph.loading>.real{clip-path:inset(0 100% 0 0)}
 .ph.loading::after{opacity:1;animation:shim 1.25s cubic-bezier(.45,.1,.5,.95) infinite}
 .ph.handoff>.real{animation:wipe .44s cubic-bezier(.45,.1,.4,1) both}
@@ -236,73 +256,71 @@ i.seal{border-radius:50%;background:var(--red);mix-blend-mode:multiply}   /* pri
 @keyframes shim{from{transform:translateX(-100%)}to{transform:translateX(228%)}}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes lastshim{from{transform:translateX(-100%)}to{transform:translateX(128%)}}
-.player{height:352px}
+/* player skeleton mirrors the Spotify embed: cover, title, track rows */
+.player{height:352px;border-radius:12px}
 .player>iframe{position:absolute;z-index:1;inset:0;width:100%;height:100%;border:0}
 .bones{position:absolute;inset:0;padding:16px;display:grid;grid-template-columns:96px 1fr;grid-auto-rows:min-content;gap:10px 16px;align-content:start}
-.bones b{height:18px;background:#d4d4d4}
-.bones b:first-child{grid-row:1/3;height:96px}
-.bones b:nth-child(2){width:58%;margin-top:22px}.bones b:nth-child(3){width:34%;height:14px}
+.bones b{height:18px;border-radius:5px;background:#c9c7bf}
+.bones b:first-child{grid-row:1/3;height:96px;border-radius:6px}
+.bones b:nth-child(2){width:58%;margin-top:22px}
+.bones b:nth-child(3){width:34%;height:14px}
 .bones b:nth-child(n+4){grid-column:1/-1;height:26px;margin-top:8px}
 .bones b:nth-child(4){width:92%}.bones b:nth-child(5){width:78%}.bones b:nth-child(6){width:86%}.bones b:nth-child(7){width:70%}.bones b:nth-child(8){width:82%}
 .player+p{margin-top:14px}
 
-/* ───────── Contact ───────── */
-.hello{padding-block:clamp(110px,14vw,210px) 72px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col);align-items:end}
-.hello h2{grid-column:1/13;font-size:clamp(76px,20.5vw,300px);line-height:1;letter-spacing:-.065em;margin-left:-.05em;white-space:nowrap}
-.hello .say{grid-column:1/7;margin-top:20px;align-self:start}
-.hello .say p{font-size:clamp(19px,1.72vw,23px);line-height:1.42;max-width:26em}
-.hello .say p+p{margin-top:14px;font-size:17px}
-.magbox{grid-column:8/13;justify-self:end;margin-top:28px}
-.mag{display:grid;place-items:center;width:clamp(170px,21vw,290px);aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;font-size:clamp(22px,2.3vw,32px);font-weight:700;letter-spacing:-.03em;text-decoration:none;will-change:transform}
+/* ───────── Contact: magnetic button ───────── */
+#contact{padding-bottom:clamp(72px,9vw,120px)}
+.big-line{font-size:clamp(58px,12vw,150px);font-weight:800;line-height:.93;letter-spacing:-.03em;margin-bottom:28px;margin-left:-.03em}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px;margin-top:36px}
+.mag{display:inline-flex;align-items:center;justify-content:center;height:68px;padding:0 38px;border-radius:99px;background:var(--accent);color:#fff;font-size:20px;font-weight:600;text-decoration:none;will-change:transform}
 .mag span{display:block;will-change:transform}
-.mag:focus-visible{border-radius:50%;outline-color:#000}
-.mag:active{background:#000}
-footer{border-top:2px solid #000;padding-block:16px calc(26px + env(safe-area-inset-bottom,0px))}
-footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+.mag:focus-visible{border-radius:99px}
+.mag:active{background:var(--ink)}
+footer{border-top:1px solid var(--line);padding-block:24px calc(28px + env(safe-area-inset-bottom,0px));background:var(--paper);color:var(--grey);font-size:15px}
+footer .wrap{align-items:center;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
 
 /* ───────── Narrower screens ───────── */
-@media (max-width:1080px){
-  .off{grid-template-columns:minmax(0,1fr)}.dial{margin-inline:auto}
+@media (max-width:980px){
+  .off{grid-template-columns:minmax(0,1fr)}
+  .dial{margin-inline:auto}
 }
 @media (max-width:900px){
-  .track{display:none}.js .menu-btn{display:inline-flex}.nav{justify-content:flex-end;padding-right:var(--gut)}
-  .sec>header{position:static;grid-column:1/13;margin-bottom:28px}
-  .sec>.body{grid-column:1/13}
-  .tile,.tile:nth-child(n){grid-column:span 6}
-  .tile .ph,.tile:nth-child(n) .ph{aspect-ratio:4/3}
+  .track{display:none}
+  .js .menu-btn{display:inline-flex}
+  .nav{justify-content:flex-end;padding-right:var(--gut)}
+}
+@media (max-width:760px){
+  .pop{width:100vw;height:100dvh;border-radius:0}
   .pop-in{grid-template-columns:minmax(0,1fr);padding-right:0}
-  .txt{padding:26px 24px 34px;grid-row:2}
+  .pop .txt{padding:26px 24px 34px;grid-row:2}
   .figs{display:contents}
   .figs figure{grid-row:3;margin-bottom:18px}
   .figs figure:first-child{grid-row:1;margin:0}.figs figure:first-child figcaption{display:none}
   .figs figure:nth-child(3){grid-row:4}.figs figure:nth-child(4){grid-row:5}.figs figure:nth-child(5){grid-row:6}
-}
-@media (max-width:700px){
-  :root{--col:14px}
   html{scroll-padding-top:76px}
-  .hero{padding-top:84px}
-  h1{grid-area:1/1/2/13;font-size:clamp(44px,19.4vw,136px);margin-bottom:24px}
-  .shot{grid-area:2/3/3/13}
-  .shot .ph{aspect-ratio:1/1.08}
-  .seal{width:44vw;right:auto;left:-20%;bottom:-13%}
-  .seal b{font-size:7vw}
-  .pitch{grid-area:3/1/4/13;padding-top:72px}
-  .facts{grid-area:4/1/5/13;display:block;margin-top:32px}
-  .facts div+div{margin-top:12px}
-  .xp li,.edu>li{display:block}
-  .xp li>*,.edu>li>*{display:block}
-  .xp h3{margin-top:4px}.xp li>p{margin-top:8px}.edu h3{margin-top:4px}
-  .tile,.tile:nth-child(n){grid-column:1/13}
-  .tiles{row-gap:34px}
-  .pop{width:100vw;height:100dvh}
+  .hero{padding-top:84px;grid-template-columns:minmax(0,1fr);row-gap:32px}
+  h1{font-size:clamp(50px,17.4vw,120px)}
+  .hero .ph{aspect-ratio:1/1;order:-1}
+  .hero-text{gap:24px}
+  .xp li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .xp p{grid-column:auto}
+  .pj-grid,.edu{grid-template-columns:minmax(0,1fr)}
+  .pj:nth-child(n){padding-inline:0;border-right:0}
+  .pm-head{grid-template-columns:minmax(0,1fr) 20px}
+  .pm-head .d{grid-row:2;grid-column:1}
+  .pm-head .chev{grid-row:1/3;grid-column:2}
+}
+@media (max-width:620px){
   .reels{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(-1*var(--gut));padding-inline:var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none}
   .reels::-webkit-scrollbar{display:none}
-  .reel{flex:0 0 62vw;scroll-snap-align:start}
+  .reel{flex:0 0 64vw;scroll-snap-align:start}
   .bar{left:var(--gut);right:auto}
-  .hello h2,.hello .say{grid-column:1/13}
-  .magbox{grid-column:1/13;grid-row:auto;margin-top:36px}
 }
-@media (max-width:365px){.dial{margin-inline:-20px}}
+@media (scripting:none) and (max-width:900px){
+  .nav{position:static;justify-content:flex-start;padding:16px var(--gut)}
+  .track{display:block;overflow-x:auto}
+}
+@media (max-width:345px){.dial{margin-inline:-10px}}
 .calm{scroll-behavior:auto}
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
 .calm .ph.loading::after{opacity:0}
@@ -331,70 +349,81 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
 
 <main id="main">
 <header class="hero wrap" id="top">
-  <h1><span>Zachary</span> <span>Barandino</span></h1>
-  <div class="shot"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAALCAIAAADN+VtyAAABFklEQVR42gXB3UrCUAAA4J2/nXPcj27aykyi1DTzprIioi4CLyPoFaPHiK68LiioLkScjGZUOqdnenSu7wM3rRam0DD19mNbxvFkGnGKhZjhnVKBEzQMprtFZz6fhVO+mc8PEoRpejkLf+ZhBFUUjaODeg1ioBAVqxqLEVWHv4tomCiAJDKlQj1nocNqkWqk2dDuLmsAMHcg1vZqMMVQ0ba3CEdLy+tKGYjmxVGGgw9/hKCCq1m7UkhjApmWsmT0/N576/bhyPecasXIO9Tg3F7P7p8HlvktJLi9Pitvl0Tg50y2WCKx4jEVmSyBx1enX747GYeNk5JprPqfr3/dXtx5wQVdKuUNr+M+3D/pDNQrTgIVyvR/bZNrTZOgM9UAAAAASUVORK5CYII=)"><img class="real" src="assets/hero.jpg" width="1125" height="1500" alt="Zachary at a restaurant table, grinning and holding up two peace signs"></div>
-    <!-- machinery, electricity, computing: read top to bottom, right to left -->
-    <i class="seal" aria-hidden="true"></i><div class="seal" role="img" aria-label="Red seal with the Japanese words for mechanical, electrical and computing"><b lang="ja" aria-hidden="true">機械<br>電気<br>情報</b></div>
+  <div class="hero-text">
+    <h1><span>Zachary</span> <span>Barandino</span></h1>
+    <div>
+      <p class="role">I love building things where the mechanics, electronics and code all have to get along.</p>
+      <p class="role" style="margin-top:.7em">My co-ops in manufacturing, process and design showed me how a product really gets made, so I think about the whole journey, from first prototype to production line.</p>
+      <dl class="facts">
+        <div><dt>Studying</dt><dd>Mechatronics, Waterloo</dd></div>
+        <div><dt>This fall</dt><dd>Base Power</dd></div>
+        <div><dt>Next up</dt><dd>HKU exchange, Jan to May 2027</dd></div>
+      </dl>
+    </div>
   </div>
-  <div class="pitch">
-    <p>I love building things where the mechanics, electronics and code all have to get along.</p>
-    <p>My co-ops in manufacturing, process and design showed me how a product really gets made, so I think about the whole journey, from first prototype to production line.</p>
-  </div>
-  <dl class="facts">
-    <div><dt>Studying</dt><dd>Mechatronics Engineering at Waterloo</dd></div>
-    <div><dt>This fall</dt><dd>Mechanical Test Intern at Base Power</dd></div>
-    <div><dt>Next up</dt><dd>On exchange at HKU, Jan to May 2027</dd></div>
-  </dl>
+  <div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAALCAIAAADN+VtyAAABFklEQVR42gXB3UrCUAAA4J2/nXPcj27aykyi1DTzprIioi4CLyPoFaPHiK68LiioLkScjGZUOqdnenSu7wM3rRam0DD19mNbxvFkGnGKhZjhnVKBEzQMprtFZz6fhVO+mc8PEoRpejkLf+ZhBFUUjaODeg1ioBAVqxqLEVWHv4tomCiAJDKlQj1nocNqkWqk2dDuLmsAMHcg1vZqMMVQ0ba3CEdLy+tKGYjmxVGGgw9/hKCCq1m7UkhjApmWsmT0/N576/bhyPecasXIO9Tg3F7P7p8HlvktJLi9Pitvl0Tg50y2WCKx4jEVmSyBx1enX747GYeNk5JprPqfr3/dXtx5wQVdKuUNr+M+3D/pDNQrTgIVyvR/bZNrTZOgM9UAAAAASUVORK5CYII=)"><img class="real" src="assets/hero.jpg" width="1125" height="1500" alt="Zachary at a restaurant table, grinning and holding up two peace signs"></div>
 </header>
 
-<section class="sec wrap" id="work">
-  <header><span lang="ja" aria-hidden="true">経歴</span><h2>Experience</h2></header>
-  <ul class="xp body">
-<li id="x-1"><span class="when">Sep to Dec 2026</span><div><h3>Base Power</h3><p class="where">Mechanical Test Intern</p></div><p>Test systems for high-voltage generators. I worked on the fixtures, the sensors and the scripts that run the tests.</p></li>
-<li id="x-2"><span class="when">Jan to Apr 2026</span><div><h3>Electrans Technologies</h3><p class="where">Mechatronics Intern</p></div><p>Took two ideas from a blank page to hardware: a camera station that cut inspection time by 74%, and a marking tool tough enough for corrosive trailer yards.</p></li>
-<li id="x-3"><span class="when">May to Aug 2025</span><div><h3>ATS Life Sciences Systems</h3><p class="where">Mechanical Designer</p></div><p>Designed a soft vacuum gripper that cut surface damage by over 90%, and reworked cell layouts to save $800K.</p></li>
-<li id="x-4"><span class="when">Jan to Apr 2025</span><div><h3>Electrium Mobility</h3><p class="where">Project Lead</p></div><p>Led 12 students building a OneWheel from scratch on a $1000 budget.</p></li>
-<li id="x-5"><span class="when">Sep to Dec 2024</span><div><h3>PWO Canada</h3><p class="where">Process Engineering</p></div><p>Designed sensing tooling for automated welding cells. Scrap dropped by a third.</p></li>
-<li id="x-6"><span class="when">Jan to Apr 2024</span><div><h3>Linamar</h3><p class="where">Manufacturing Engineering</p></div><p>Where it all started. I redesigned gripper fingers for engine shafts and made them 72% cheaper to produce.</p></li>
+<section id="work"><div class="wrap">
+  <h2>Experience</h2>
+  <ul class="xp">
+<li id="x-1"><span class="muted tnum">Sep to Dec 2026</span><h3>Base Power</h3><span>Manufacturing Test Intern</span><p>Test systems for high-voltage generators. I worked on the fixtures, the sensors and the scripts that run the tests.</p></li>
+<li id="x-2"><span class="muted tnum">Jan to Apr 2026</span><h3>Electrans Technologies</h3><span>Mechatronics Intern</span><p>Took two ideas from a blank page to hardware: a camera station that cut inspection time by 74%, and a marking tool tough enough for corrosive trailer yards.</p></li>
+<li id="x-3"><span class="muted tnum">May to Aug 2025</span><h3>ATS Life Sciences Systems</h3><span>Mechanical Designer</span><p>Designed a soft vacuum gripper that cut surface damage by over 90%, and reworked cell layouts to save $800K.</p></li>
+<li id="x-4"><span class="muted tnum">Jan to Apr 2025</span><h3>Electrium Mobility</h3><span>Project Lead</span><p>Led 12 students building a OneWheel from scratch on a $1000 budget.</p></li>
+<li id="x-5"><span class="muted tnum">Sep to Dec 2024</span><h3>PWO Canada</h3><span>Process Engineering</span><p>Designed sensing tooling for automated welding cells. Scrap dropped by a third.</p></li>
+<li id="x-6"><span class="muted tnum">Jan to Apr 2024</span><h3>Linamar</h3><span>Manufacturing Engineering</span><p>Where it all started. I redesigned gripper fingers for engine shafts and made them 72% cheaper to produce.</p></li>
   </ul>
-</section>
+</div></section>
 
-<section class="sec wrap" id="projects">
-  <header><span lang="ja" aria-hidden="true">作品</span><h2>Things I've built</h2></header>
-  <div class="tiles body">
-<article class="tile" id="p-logger"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AXJpYwT8+Pv7+QYRDtHMyf3z+BUaIN7f1wIsMC5bYGM6QEHf8vPtAwVTXFtbYGAICAcDQj88yMzM/f7/CgILDAIJBggJysS85+vxAwAEDNHLxwz+8xYUDuXq6tPR0BcLA+z0/AL9BPpN/A84ByHqDwf69u8QCQfs8vn39fQDRD83LvUH7Q4EBRYNJhIP+/v6+wAFBfvzqE9Fv/FcJ8gAAAAASUVORK5CYII=)"><img class="real" src="assets/logger-1.jpg" width="864" height="648" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="logger">Image Logger</button></h3><p>A camera station that checks connector pins in one glance.</p></article>
-<article class="tile" id="p-trailer"><div class="ph fit"><img class="real" src="assets/trailer-1.jpg" width="487" height="223" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="trailer">Universal Trailer Tool</button></h3><p>Marks a hole pattern on any trailer face to within 0.254 mm.</p></article>
-<article class="tile" id="p-onewheel"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AYZ9bQcLESY3SwL88SQbEurx+ejt7RMREQL//v0CAwQREBDa3OPCx9H/+/sRDxMOFCEEDgkENSkV6NCwk4mW8PDwdmhUDwkGBxswBMzT2ba/yBseJQ8PDRwdGhAkPQQHChQTEAMcEwn49vT8+vb17+cRDQoRERISDw4H//YDKx4OCgX9BwL3GBEIDwkA+vPp+fLt+/Xvh+Q744M+WQcAAAAASUVORK5CYII=)"><img class="real" src="assets/onewheel-2.jpg" width="807" height="605" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="onewheel">Custom OneWheel</button></h3><p>Frame, battery and electronics, all for under $1000.</p></article>
-<article class="tile" id="p-caliper"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAALCAIAAADN+VtyAAABHElEQVR42gXBvU7CQAAA4N61pT/X2pKCCiQSEykBJMafMDjqc/kU7q4uxsTFGEYbFweNiUQjZVCwLSmIAuWuLdz5feDi/Myu724US3c314NPV0Nou1wCgIMkTm/bj08vH82DliDpS8oYxyhjUMwIa1rGuX+AEJpmVpXFJE7pikFL5KEg9bpd3/Ps5qGSr8jIIBhD8trBneevbz8hJEjkK6eHV4jES7ieN06PGiZShoGPo7S1X+MATZcUjub4su1EmEx+Z9Nx6L67SGRI4fm3/lDQ1dEsyZmyqbG/0NMlilRZyBXz9b2qPggtU6lVCtNJiBdzy1BhdWfLLm+eHDc4AMc/0xUDCxJzgBOyBormmDLqBWHfD6OIFCw9jtN/BmGIt60oaF8AAAAASUVORK5CYII=)"><img class="real" src="assets/caliper-1.jpg" width="1125" height="1500" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="caliper">Digital Caliper</button></h3><p>A 3D-printed caliper with a live readout on a tiny screen.</p></article>
-<article class="tile" id="p-maze"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AVZTVhUJ+QIE+Qb7Avjp7vgFDA0yK/8I+QJNLiXu4f3P7SACEjA1S1v6FiMnEfkqFBwDHio/2fsh5dLJ7/foIygh9fHu8Orj9ubqA30XEy8H5vQQDCwxLtzc3BcXGN/BzyT9/wLjKgnaEPglGhAdITnf5PAFBP9YTk8jBRIDXyQmHusAC9rjDRIUL1FQPkE+IEBC5fzwYgBAN/JWdtUAAAAASUVORK5CYII=)"><img class="real" src="assets/maze-1.jpg" width="1500" height="1125" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="maze">Maze Runner</button></h3><p>A robot that solves a maze, grabs its target and heads for the exit.</p></article>
-<article class="tile" id="p-suspension"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAA00lEQVR42gHIADf/Af7+/v7+/gABAujn6AkLDQ0QDNvZ49DS2gT4+fv+/v/6+vq0tLT19PUE9fkBFiMAAAEE8fL2BgcJ2NfY9PX26unp69zfESf8AAAABPz9//jy89HS1uLg3gsOEhYwNxgUESwqKwQCAf+wsbjV1doUEQ8nJiUaHB8zMjECAwME4+Lk19fWAPzt5+b7cG9uFxcU+vr7AAEBBAoLB/f29fr5/TEyNBQUEv39/QUFBAAAAAH9/f25usDj5elTUEgTExD+/v8BAQEAAAD9U2S112Y3EQAAAABJRU5ErkJggg==)"><img class="real" src="assets/suspension-1.jpg" width="363" height="361" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="suspension">Suspension Mount</button></h3><p>The steel link that gives an electric scooter its suspension.</p></article>
-<article class="tile" id="p-clamp"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AbWxnAIBAQEA/gD+/fz9/QEDAwABA/79/QT8+vkHBgX9/v8BAgQKCAMBAgL9/gD3/P4EAwQE9Pb5m6a/+vsAGhoSIB4ZJB4THBcRAgUDA9/j7Pv/Av4A/9XZ5JeYqsXGzAcGBAT6+vwcFxEuHwoOERPn7PUaFAkfGxb3+PsE/v//FhYWSkhE7+7r+/TRER4LHhsWAwQH/0w/3KbJ0RkAAAAASUVORK5CYII=)"><img class="real" src="assets/clamp-1.jpg" width="545" height="436" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="clamp">Spring-Loaded Part Clamp</button></h3><p>Holds a part steady with nothing but springs.</p></article>
-<article class="tile" id="p-press"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAFCAIAAAD38zoCAAAAiElEQVR42gF9AIL/AP///////////6Ggn87Ozv///+vs8+Xn8AHGzdLRzcvf4uYA9ezq3NQTR2kLBANXQjYDEhMYuru36uXa8/Pu4ejuq9T11eDoDQcCAfT098XEvJ6gmuT0CBMjMks/OEs7LhYRDgH////09PXn6Ono8PU5MCkEBAQAAAD8/f7mC00GmMX+/QAAAABJRU5ErkJggg==)"><img class="real" src="assets/press-1.jpg" width="588" height="356" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="press">Bushing Press</button></h3><p>A whole machine modelled before it arrived.</p></article>
-<article class="tile" id="p-gauge"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AbOvqRYWFQQFBr/AwRsaGiAfHgEBAfLy8gQSERD9/f3r7ejc3t/7/Prt7uz5+f02NDAE9vf3AQIB19jYDA0M09TYBwgIIyAg////Av39/fr6+xoYF93d3fT19iYnKQAAAObn6QQAAQECAQISEhJFQ0Hy8vMRDgr7+wcEAwQEFBMSAwMG7O3sHx4fBAMDAAAABQUGCgkJ4dM9/Q0LpCkAAAAASUVORK5CYII=)"><img class="real" src="assets/gauge-1.jpg" width="807" height="605" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="gauge">4-Pin Gauge Mount</button></h3><p>An adjustable stand that cut operator error in half.</p></article>
-<article class="tile" id="p-gripper"><div class="ph" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAGCAIAAABxZ0isAAAAoUlEQVR42gGWAGn/AX58eUFAPBMTFgUHBvT09gD+/QICAe7u7gHU0cr6+vvu7/AAAgAHBgff3+IbGRkNDQsE6enssrW50NDOPj462dnb1dXVREJDT05MAv39+ggGARoZGfv7+wsKCCQjIhkZGPP09AT+/v5FREP09fX6+voYGRf+/f37+/3//gAEFBQV+vr6/v/9CQgH9vT1AAEBAP8AExMWT/NKUIkYPOYAAAAASUVORK5CYII=)"><img class="real" src="assets/gripper-1.jpg" width="807" height="605" alt="" loading=lazy></div><i class="plus" aria-hidden="true"></i><h3><button type="button" aria-haspopup="dialog" data-open="gripper">Custom Gripper Fingers</button></h3><p>Robot fingers that cost 72% less to make.</p></article>
+<section id="projects"><div class="wrap">
+  <h2>Things I've built</h2>
+  <div class="pj-grid">
+<article class="pj" id="p-logger"><h3>Image Logger</h3><p class="spec">74% less inspection time, repeatable to 0.24° (1σ)</p><p class="txt">Checking connector pins by eye is slow, and no two people do it quite the same way. This station does it with two cameras and a Raspberry Pi 5, and gives the operator a clear pass or fail. It handles pneumatic fittings and sheet metal defects too.</p><p class="with">Python, OpenCV, Raspberry Pi 5, 3D printing</p><button class="more" type="button" aria-haspopup="dialog" data-open="logger" aria-label="See Image Logger"><span>See the project</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
+<article class="pj" id="p-trailer"><h3>Universal Trailer Tool</h3><p class="spec">±0.254 mm hole-pattern marking, under $5K</p><p class="txt">Trailers come in all shapes, and plenty have been knocked around. This tool clamps onto the kingpin and marks out a hole pattern accurately anyway, even out in a corrosive yard.</p><p class="with">SolidWorks, lead screws, inductive sensing, 304 stainless</p><button class="more" type="button" aria-haspopup="dialog" data-open="trailer" aria-label="See Universal Trailer Tool"><span>See the project</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
+<article class="pj" id="p-onewheel"><h3>Custom OneWheel</h3><p class="spec">16S2P pack, 600 W motor, under $1000</p><p class="txt">I led a student team of 12 building a OneWheel from scratch: the frame, the battery pack, the motor control and the underglow (very important).</p><p class="with">SolidWorks, battery and BMS, spot welding, machining</p><button class="more" type="button" aria-haspopup="dialog" data-open="onewheel" aria-label="See Custom OneWheel"><span>See the project</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
+<article class="pj" id="p-caliper"><h3>Digital Caliper</h3><p class="spec">±1 mm, calibrated from 4.7 to 123.3 mm</p><p class="txt">A digital caliper made from a slide potentiometer, an ESP32 and a 3D printer. Slide the jaw and the reading updates live.</p><p class="with">ESP32, C++, I²C, SolidWorks, 3D printing</p><button class="more" type="button" aria-haspopup="dialog" data-open="caliper" aria-label="See Digital Caliper"><span>See the project</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
   </div>
-</section>
+  <div class="pj-more">
+<article class="pm" id="p-maze"><button class="pm-head" type="button" aria-haspopup="dialog" data-open="maze"><span class="n">Maze Runner</span><span class="d muted">A robot that solves a maze, grabs its target and heads for the exit.</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
+<article class="pm" id="p-suspension"><button class="pm-head" type="button" aria-haspopup="dialog" data-open="suspension"><span class="n">Suspension Mount</span><span class="d muted">The steel link that gives an electric scooter its suspension.</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
+<article class="pm" id="p-clamp"><button class="pm-head" type="button" aria-haspopup="dialog" data-open="clamp"><span class="n">Spring-Loaded Part Clamp</span><span class="d muted">Holds a part steady with nothing but springs.</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
+<article class="pm" id="p-press"><button class="pm-head" type="button" aria-haspopup="dialog" data-open="press"><span class="n">Bushing Press</span><span class="d muted">A whole machine modelled before it arrived.</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
+<article class="pm" id="p-gauge"><button class="pm-head" type="button" aria-haspopup="dialog" data-open="gauge"><span class="n">4-Pin Gauge Mount</span><span class="d muted">An adjustable stand that cut operator error in half.</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
+<article class="pm" id="p-gripper"><button class="pm-head" type="button" aria-haspopup="dialog" data-open="gripper"><span class="n">Custom Gripper Fingers</span><span class="d muted">Robot fingers that cost 72% less to make.</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1.5 8.5 6 4 10.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></article>
+  </div>
+</div></section>
 
-<section class="sec wrap" id="education">
-  <header><span lang="ja" aria-hidden="true">学歴</span><h2>Education</h2></header>
-  <ul class="edu body">
-    <li><span class="when">Jan to May 2027</span><div class="what"><h3>The University of Hong Kong</h3><p>I'm off on exchange! One term with the Department of Mechanical Engineering at HKU.</p></div></li>
-    <li><span class="when">Sep 2023 to May 2028</span><div class="what"><h3>University of Waterloo</h3><p>Honours Mechatronics Engineering, with options in Computing and AI. 4.0 GPA.</p></div></li>
-    <li><span class="when">Certified</span><div class="what"><h3>SolidWorks Professional</h3><p>CSWP. <a class="link" href="https://cv.virtualtester.com/qr/?b=SLDWRKS&amp;i=C-H2U8XV96ST" target="_blank" rel="noopener">See the certificate</a></p></div></li>
-    <li><span class="when">Toolkit</span><div class="what stack">
-      <p><b>Making things:</b> SolidWorks (CAD, FEA, PLM), GD&amp;T, DFM/A, tolerance analysis, root cause analysis, 3D printing, machining</p>
-      <p><b>Wiring things:</b> Raspberry Pi, Arduino, STM32, ESP32, I²C, SPI, UART, soldering, spot welding, oscilloscope</p>
-      <p><b>Coding things:</b> Python, C, C++, MATLAB, VHDL, ROS2, Linux, Bash, Git, Altium, Jira</p></div></li>
-    <!-- Awards: these titles were placeholders. Put the real ones in, then delete data-todo. -->
-    <li data-todo><span class="when">Awards</span><div class="what stack"><p>Add your real awards here: name, year, one line each.</p></div></li>
-  </ul>
-</section>
+<section id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div class="edu">
+    <div>
+      <h3>University of Waterloo</h3>
+      <p class="muted" style="margin-top:10px">Honours Mechatronics Engineering, with options in Computing and AI</p>
+      <dl>
+        <div><dt>Dates</dt><dd class="tnum">Sep 2023 to May 2028</dd></div>
+        <div><dt>GPA</dt><dd>4.0</dd></div>
+        <div><dt>SolidWorks</dt><dd><a class="link" href="https://cv.virtualtester.com/qr/?b=SLDWRKS&amp;i=C-H2U8XV96ST" target="_blank" rel="noopener">Certified Professional (CSWP)</a></dd></div>
+      </dl>
+      <h3 style="margin-top:44px">The University of Hong Kong</h3>
+      <p class="muted" style="margin-top:10px">I'm off on exchange! One term with the Department of Mechanical Engineering at HKU.</p>
+      <dl><div><dt>Dates</dt><dd class="tnum">Jan to May 2027</dd></div></dl>
+    </div>
+    <div class="stack">
+      <div><h4>Making things</h4><p>SolidWorks (CAD, FEA, PLM), GD&amp;T, DFM/A, tolerance analysis, root cause analysis, 3D printing, machining</p></div>
+      <div><h4>Wiring things</h4><p>Raspberry Pi, Arduino, STM32, ESP32, I²C, SPI, UART, soldering, spot welding, oscilloscope</p></div>
+      <div><h4>Coding things</h4><p>Python, C, C++, MATLAB, VHDL, ROS2, Linux, Bash, Git, Altium, Jira</p></div>
+      <!-- Awards: put the real ones in, then delete data-todo. -->
+      <div data-todo><h4>Awards</h4><p>Add your real awards here: name, year, one line each.</p></div>
+    </div>
+  </div>
+</div></section>
 
-<section class="sec wrap" id="off">
-  <header><span lang="ja" aria-hidden="true">余暇</span><h2>Off the clock</h2></header>
-  <div class="body off">
+<section id="off"><div class="wrap">
+  <h2>Off the clock</h2>
+  <div class="off">
     <div class="dial">
-      <svg class="ring" viewBox="-128 -128 256 256" aria-hidden="true"><circle r="118"/><g></g><path d="M-9 -140h18L0 -125z"/></svg>
+      <svg class="ring" viewBox="-114 -114 228 228" aria-hidden="true"><g></g><path d="M-8 -124h16L0 -111z"/></svg>
       <div role="tablist" aria-label="Interests">
         <button class="gond" type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true">Climbing</button>
         <button class="gond" type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Food</button>
@@ -410,9 +439,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
         <h3>Climbing</h3>
         <p>A few of my climbs. Pick any one to jump to it.</p>
         <div class="reels">
-          <button class="reel" type="button" aria-label="Play climb 1"><span class="ph" style="display:block"><video class="real" src="assets/climb-1.mp4" poster="assets/climb-1.jpg" muted playsinline preload="none"></video></span></button>
-          <button class="reel" type="button" aria-label="Play climb 2"><span class="ph" style="display:block"><video class="real" src="assets/climb-2.mp4" poster="assets/climb-2.jpg" muted playsinline preload="none"></video></span></button>
-          <button class="reel" type="button" aria-label="Play climb 3"><span class="ph" style="display:block"><video class="real" src="assets/climb-3.mp4" poster="assets/climb-3.jpg" muted playsinline preload="none"></video></span></button>
+          <button class="reel" type="button" aria-label="Play climb 1"><span class="ph"><video class="real" src="assets/climb-1.mp4" poster="assets/climb-1.jpg" muted playsinline preload="none"></video></span></button>
+          <button class="reel" type="button" aria-label="Play climb 2"><span class="ph"><video class="real" src="assets/climb-2.mp4" poster="assets/climb-2.jpg" muted playsinline preload="none"></video></span></button>
+          <button class="reel" type="button" aria-label="Play climb 3"><span class="ph"><video class="real" src="assets/climb-3.mp4" poster="assets/climb-3.jpg" muted playsinline preload="none"></video></span></button>
           <div class="bar" aria-hidden="true"><i></i></div>
         </div>
       </div>
@@ -420,8 +449,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
         <h3>Food</h3>
         <p>I keep a running list of everywhere I eat. Got a spot I need to try? Please tell me.</p>
         <!-- Reads beli.json. While that file is empty, only the link shows. -->
-        <div class="board" hidden><div class="seg" role="tablist" aria-label="Beli lists" hidden></div><ol></ol><p class="asof"></p></div>
-        <a class="big" href="https://beliapp.co/app/zachb_" target="_blank" rel="noopener"><strong>zachb_ on Beli</strong><span>Open my full list</span></a>
+        <div class="board" hidden><div class="seg" role="tablist" aria-label="Beli lists" hidden></div><ol></ol><p class="asof muted"></p></div>
+        <a class="big only" href="https://beliapp.co/app/zachb_" target="_blank" rel="noopener"><strong>zachb_ on Beli</strong><span class="muted">Open my full list</span></a>
       </div>
       <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2">
         <h3>Music</h3>
@@ -431,16 +460,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:w
       </div>
     </div>
   </div>
-</section>
+</div></section>
 
-<section class="hello wrap" id="contact">
-  <h2>Say hello</h2>
-  <div class="say">
-    <p>Building something physical? Know a good climbing gym in Hong Kong? I'd love to hear from you.</p>
-    <p>zachary.barandino@uwaterloo.ca<br><a class="link" href="https://www.linkedin.com/in/zachary-barandino/" target="_blank" rel="noopener">LinkedIn</a></p>
+<section id="contact"><div class="wrap">
+  <h2 class="big-line">Say hello</h2>
+  <p class="role">Building something physical? Know a good climbing gym in Hong Kong? I'd love to hear from you.</p>
+  <div class="cta">
+    <a class="mag" href="mailto:zachary.barandino@uwaterloo.ca"><span>Email me</span></a>
+    <a class="link" href="https://www.linkedin.com/in/zachary-barandino/" target="_blank" rel="noopener">LinkedIn</a>
+    <span class="muted">zachary.barandino@uwaterloo.ca</span>
   </div>
-  <div class="magbox"><a class="mag" href="mailto:zachary.barandino@uwaterloo.ca"><span>Email me</span></a></div>
-</section>
+</div></section>
 </main>
 <footer><div class="wrap"><span>Zachary Barandino</span><span>2026</span></div></footer>
 
@@ -548,9 +578,9 @@ function setSection(id, jump) {
   if (id === section && !jump) return;
   const first = !section; section = id;
   links.forEach((a, i) => ids[i] === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-  over.classList.toggle('on', !!id); if (!id || !track.offsetWidth) return;
+  over.classList.toggle('on', !!id); if (!id) return; root.style.setProperty('--accent', `var(--acc-${id})`); if (!track.offsetWidth) return;
   const [l, r] = box(ids.indexOf(id));
-  if (first && !jump) { const c = (l + r) / 2; pill.to(c - 19, c + 19, true); }     // starts as a red dot, then opens
+  if (first && !jump) { const c = (l + r) / 2; pill.to(c - 19, c + 19, true); }     // starts as a dot, then opens
   pill.to(l, r, jump); if (!jump && !calm()) run(bar);
 }
 function spy() {
@@ -601,7 +631,7 @@ const fill = (id, sec, els, act) => $(id).append(...els.map((el, i) => {
   a.addEventListener('click', e => { if (act) act(i, a, e); shutAll(); if (!e.defaultPrevented) headFor(sec); }); return a;
 }));
 fill('#s-work', 'work', $$('.xp > li'));
-fill('#s-projects', 'projects', $$('.tile'), (i, a, e) => { e.preventDefault(); openProject($$('.tile')[i].id.slice(2), a); });
+fill('#s-projects', 'projects', $$('.pj, .pm'), (i, a, e) => { e.preventDefault(); openProject($$('.pj, .pm')[i].id.slice(2), a); });
 fill('#s-off', 'off', $$('.gond'), i => choose(i));
 items.forEach((li, i) => {
   const btn = $('.drop', li); if (!btn) return;
@@ -625,8 +655,6 @@ function handoff(b, ready) {
 }
 const imgReady = im => (im.loading = 'eager', im.complete && im.naturalWidth) ? Promise.resolve() : new Promise(r => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); });
 handoff($('.hero .ph'), imgReady($('.hero img')));
-const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); handoff(e.target, imgReady($('img', e.target))); } }), { rootMargin: '300px' });
-$$('.tile .ph').forEach(b => near.observe(b));
 const player = $('.player');
 function loadPlayer() {
   if (!player.dataset.spotify) return; const f = document.createElement('iframe');
@@ -636,38 +664,34 @@ function loadPlayer() {
 }
 
 /* ── Project popups ──────────────────────────────────────────────────
-   The picture you clicked becomes the picture in the popup: the whole panel
-   starts exactly over it, unfolds on a spring, and folds back on close. */
+   Each one unfolds out of the button you pressed and folds back into it. */
 let openD = null, busy = false;
-const tileOf = d => $('#p-' + d.id.slice(2)), firstPic = d => $('.figs .ph', d);
-function foldTo(d, el) {                                   // keyframe that makes the dialog sit exactly on el
-  const t = el.getBoundingClientRect(), D = d.getBoundingClientRect(), m = firstPic(d).getBoundingClientRect(), s = t.width / m.width;
-  const hv = Math.min(m.height, t.height / s);
-  return { transform: `translate(${t.left - D.left - (m.left - D.left) * s}px, ${t.top - D.top - (m.top - D.top) * s}px) scale(${s})`, clipPath: `inset(${m.top - D.top}px ${D.right - m.right}px ${D.bottom - m.top - hv}px ${m.left - D.left}px)` };
+const btnOf = d => $(`[data-open="${d.id.slice(2)}"]`);
+function foldTo(d, el) {
+  const t = el.getBoundingClientRect(), D = d.getBoundingClientRect();
+  d.style.transformOrigin = '0 0';
+  return { transform: `translate(${t.left - D.left}px, ${t.top - D.top}px) scale(${(t.width / D.width).toFixed(4)}, ${(t.height / D.height).toFixed(4)})`, opacity: 0 };
 }
-const OPEN = { transform: 'translate(0px, 0px) scale(1)', clipPath: 'inset(0px 0px 0px 0px)' };
+const OPEN = { transform: 'translate(0px, 0px) scale(1, 1)', opacity: 1 };
 function ready(d) { $$('.ph', d).forEach(b => { if (!b._seen) { b._seen = 1; handoff(b, imgReady($('img', b))); } }); }
 function openProject(slug, from) {
-  const d = $('#d-' + slug); if (!d || busy || openD) return; const tile = tileOf(d), pic = $('.ph', tile);
-  d.classList.remove('bye'); d.showModal(); d.scrollTop = 0; root.classList.add('modal'); openD = d; d._from = from; $('h2', d).focus({ preventScroll: true }); ready(d);
+  const d = $('#d-' + slug); if (!d || busy || openD) return;
+  d.classList.remove('bye'); d.showModal(); d.scrollTop = 0; root.classList.add('modal'); openD = d; $('h2', d).focus({ preventScroll: true }); ready(d);
   if (calm()) return;
-  const src = from || pic, k = foldTo(d, src); d.style.transformOrigin = '0 0';
-  if (!from) tile.classList.add('away');
-  const a = play(d, [from ? { ...k, opacity: 0 } : k, ...(from ? [{ opacity: 1, offset: .15 }] : []), { ...OPEN, ...(from ? { opacity: 1 } : {}) }], 480, '--spring'); a.finished.then(() => a.cancel(), () => {});
+  const a = play(d, [foldTo(d, from || btnOf(d)), { opacity: 1, offset: .16 }, OPEN], 460, '--spring'); a.finished.then(() => a.cancel(), () => {});
 }
 function closeProject() {
-  const d = openD; if (!d || busy) return; const tile = tileOf(d), pic = $('.ph', tile);
-  const end = () => { d.close(); d.classList.remove('bye', 'still', 'over'); $$('.tile.away').forEach(t => t.classList.remove('away')); root.classList.remove('modal'); openD = null; busy = false; (d._from?.isConnected && d._from.offsetParent ? d._from : $('button', tile)).focus({ preventScroll: true }); };
+  const d = openD; if (!d || busy) return; const btn = btnOf(d);
+  const end = () => { d.close(); d.classList.remove('bye', 'still', 'over'); root.classList.remove('modal'); openD = null; busy = false; btn.focus({ preventScroll: true }); };
   if (calm()) return end();
-  busy = true; d.scrollTop = 0; root.classList.remove('modal');
-  const r = pic.getBoundingClientRect(), seen = r.bottom > 40 && r.top < innerHeight - 40; d.classList.add('bye'); d.style.transformOrigin = '0 0';
-  if (seen) tile.classList.add('away');
-  const a = seen ? play(d, [OPEN, foldTo(d, pic)], 360, '--soft-ease') : (d.style.transformOrigin = '50% 50%', play(d, [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.9)', opacity: 0 }], 200, 'ease-in'));
+  busy = true; root.classList.remove('modal'); d.classList.add('bye');
+  const r = btn.getBoundingClientRect(), seen = r.bottom > 40 && r.top < innerHeight - 40, to = seen ? foldTo(d, btn) : (d.style.transformOrigin = '50% 50%', { transform: 'scale(.9)', opacity: 0 });
+  const a = play(d, [seen ? OPEN : { transform: 'scale(1)', opacity: 1 }, ...(seen ? [{ opacity: 1, offset: .72 }] : []), to], 280, 'cubic-bezier(.45,0,.75,.45)');
   a.finished.then(() => { end(); a.cancel(); }, end);
 }
 function swapProject(slug, dir) {
   const old = openD, d = $('#d-' + slug); if (!old || busy || d === old) return;
-  $$('.tile.away').forEach(t => t.classList.remove('away')); d.classList.remove('bye'); d.classList.add('over', 'still'); d.showModal(); d.scrollTop = 0; d._from = null; openD = d; $('h2', d).focus({ preventScroll: true }); ready(d);
+  d.classList.remove('bye'); d.classList.add('over', 'still'); d.showModal(); d.scrollTop = 0; openD = d; $('h2', d).focus({ preventScroll: true }); ready(d);
   const settle = () => { old.close(); old.classList.remove('still'); d.classList.remove('over'); };
   if (calm()) return settle(); busy = true;
   const a = play(d, [{ clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], 420, '--soft-ease');
@@ -683,8 +707,8 @@ $$('dialog.pop').forEach(d => {
 });
 
 /* ── The wheel: labels hang from the rim and swing with its speed ── */
-const dial = $('.dial'), gonds = $$('.gond'), panels = $$('.panel'), ticks = $('.ring g'), R = 118, CX = 160, CY = 142, N = gonds.length, STEP = 360 / N;
-for (let i = 0; i < 60; i++) { const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); l.setAttribute('y1', -R + 5); l.setAttribute('y2', -R + (i % 5 ? 11 : 18)); l.setAttribute('transform', `rotate(${i * 6})`); ticks.append(l); }
+const dial = $('.dial'), gonds = $$('.gond'), panels = $$('.panel'), ticks = $('.ring g'), R = 104, CX = 150, CY = 126, N = gonds.length, STEP = 360 / N;
+for (let i = 0; i < 60; i++) if (i % (60 / N)) { const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); l.setAttribute('y1', -R); l.setAttribute('y2', -R + 7); l.setAttribute('transform', `rotate(${i * 6})`); ticks.append(l); }
 const spin = new Spring(0, 110, .66), swing = gonds.map(() => new Spring(0, 250, .36)); let held = false, handV = 0;
 const wheel = {
   step(h) { if (!held) spin.step(h); else handV *= 1 - 9 * h; const w = (held ? handV : spin.v) * Math.PI / 180;
@@ -734,7 +758,7 @@ function follow() {                                         // the red bar is th
   if (!v.paused) watch = requestAnimationFrame(follow);
 }
 function syncClips() {
-  barEl.style.width = matchMedia('(max-width:700px)').matches ? left(vids.length - 1) + reels.at(-1).offsetWidth + 'px' : '';
+  barEl.style.width = matchMedia('(max-width:620px)').matches ? left(vids.length - 1) + reels.at(-1).offsetWidth + 'px' : '';
   const go = inView && !paused && shownTab === 0;
   reels.forEach((r, i) => { r.classList.toggle('on', i === clip); r.setAttribute('aria-label', (i === clip && !paused ? 'Pause' : 'Play') + ' climb ' + (i + 1)); if (i !== clip) vids[i].pause(); });
   if (go) { vids[clip].play().then(() => { vids[(clip + 1) % vids.length].preload = 'auto'; if (!watch) follow(); }).catch(() => {}); } else vids[clip].pause();
@@ -769,13 +793,13 @@ fetch('beli.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then
 }).catch(() => {});
 
 /* ── Magnetic button: mouse and trackpad only ── */
-const mag = $('.mag'), lab = $('span', mag), fine = matchMedia('(hover: hover) and (pointer: fine)'), mx = new Spring(0, 190, .5), my = new Spring(0, 190, .5), REACH = 110;
+const mag = $('.mag'), lab = $('span', mag), fine = matchMedia('(hover: hover) and (pointer: fine)'), mx = new Spring(0, 190, .5), my = new Spring(0, 190, .5), REACH = 90;
 const pull = { step(h) { mx.step(h); my.step(h); }, idle: () => mx.done && my.done, rest() { mx.snap(); my.snap(); },
   draw() { mag.style.transform = `translate(${mx.x.toFixed(2)}px,${my.x.toFixed(2)}px)`; lab.style.transform = `translate(${(mx.x * .6).toFixed(2)}px,${(my.x * .6).toFixed(2)}px)`; } };
 $('#contact').addEventListener('pointermove', e => {
   if (e.pointerType === 'touch' || !fine.matches || calm()) return;
-  const b = mag.getBoundingClientRect(), dx = e.clientX - (b.left - mx.x + b.width / 2), dy = e.clientY - (b.top - my.x + b.height / 2), f = clamp(1 - Math.max(0, Math.hypot(dx, dy) - b.width / 2) / REACH, 0, 1);
-  mx.to = clamp(dx * .17, -24, 24) * f; my.to = clamp(dy * .17, -24, 24) * f; run(pull);
+  const b = mag.getBoundingClientRect(), dx = e.clientX - (b.left - mx.x + b.width / 2), dy = e.clientY - (b.top - my.x + b.height / 2), f = clamp(1 - Math.hypot(Math.max(0, Math.abs(dx) - b.width / 2), Math.max(0, Math.abs(dy) - b.height / 2)) / REACH, 0, 1);
+  mx.to = clamp(dx * .16, -15, 15) * f; my.to = clamp(dy * .24, -12, 12) * f; run(pull);
 });
 $('#contact').addEventListener('pointerleave', () => { mx.to = my.to = 0; run(pull); });
 })();
